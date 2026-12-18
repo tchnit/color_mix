@@ -842,6 +842,31 @@
     const miSndIco = document.getElementById("cfMiSndIco");
     const miSndTxt = document.getElementById("cfMiSndTxt");
     const miSndVal = document.getElementById("cfMiSndVal");
+    const miDark = document.getElementById("cfMiDark");
+    const darkLabel = document.getElementById("cfMiDarkTxt");
+    const darkSwitch = document.getElementById("cfMiDarkVal");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const darkLabels = {vi:"Chế độ tối", en:"Dark mode", ja:"ダークモード", zh:"深色模式", zht:"深色模式", ko:"다크 모드", es:"Modo oscuro", pt:"Modo escuro", fr:"Mode sombre", de:"Dunkelmodus", it:"Modalità scura", ru:"Тёмная тема", id:"Mode gelap", th:"โหมดมืด", tr:"Koyu mod"};
+    function applyDarkMode(on) {
+      document.documentElement.classList.toggle("dark", on);
+      themeMeta.content = on ? "#191a20" : "#ffffff";
+      miDark.setAttribute("aria-checked", String(on));
+      darkLabel.textContent = darkLabels[getLang2()] || darkLabels.en;
+      darkSwitch.classList.toggle("on", on);
+      darkSwitch.querySelector("b").textContent = on ? t2("sndOn") : t2("sndOff");
+    }
+    let darkMode = store.get("cm_dark_mode", false) === true;
+    miDark.addEventListener("click", () => {
+      darkMode = !darkMode;
+      store.set("cm_dark_mode", darkMode);
+      applyDarkMode(darkMode);
+    });
+    window.addEventListener("storage", e => {
+      if (e.key === "cm_dark_mode" || e.key === null) {
+        darkMode = store.get("cm_dark_mode", false) === true;
+        applyDarkMode(darkMode);
+      }
+    });
     const miHand = document.getElementById("cfMiHand");
     const miHandTxt = document.getElementById("cfMiHandTxt");
     const miHandVal = document.getElementById("cfMiHandVal");
@@ -911,6 +936,7 @@
         b.title = t2("menu");
       });
       paintSound();
+      applyDarkMode(darkMode);
       paintHand();
       paintAbout();
       langGridEl.innerHTML = LANGS.map(

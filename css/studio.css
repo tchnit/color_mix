@@ -63,3 +63,35 @@ header .pill { min-height:32px; }
 }
 
 .colorResult .resultComment { margin-top: 3px; font-size: 13px; line-height: 1.25; }
+
+:root.dark {
+  color-scheme: dark;
+  --paper: #191a20;
+  --panel: #25262d;
+  --surface: #33343d;
+  --surface-soft: #2b2c34;
+  --line: #51535f;
+  --border-soft: #434550;
+  --ink: #f2efeb;
+  --ink-strong: #fffaf4;
+  --muted: #c2bac2;
+  --muted-light: #afa8b2;
+}
+.dark .modeNav [aria-current] { color: #302315; }
+.dark :is(.card, #myQBtn, #rerollBtn, #ncHex, #mTarget .hx, #mAdded, #selScreen #photoPickBtn,
+  .sselBtn, .sopt, .moreBtn, .bulkBtn:not(.danger), #abCard p, #abCard li) { color: var(--ink); }
+.dark :is(#mTarget .best, #ncSeason, .empty, .bookSub, #mqNote:not(.bad, .reach), #cfMenu .cfMi svg,
+  #cfMenu .cfMi .cfVal, #cSort button, #bSort button, .palChips button:not(.on)) { color: var(--muted); }
+.dark :is(#cfMenu .cfMi:hover, #cfMenu .cfMi:focus-visible, #cfMenu .cfSeg, #cfMenu .cfSeg b.on,
+  #glossBtn, #sselPop, #cSort button.on, #bSort button.on, #bView button.on,
+  #restoreSteps .rStep, #rkBox .rkLine, #referenceRecipe .recipeColumn,
+  .sqPreview, .sqField input, .sqUrl, .photoDrop, .photoResult, .phRecParts span, .phStatus:not(.ok,.bad)) {
+  background: var(--surface);
+  color: var(--ink);
+}
+.dark :is(.photoDrop:hover, .photoDrop.over, #glossBtn.on, #hintBtn, #hintMsg) {
+  background: #453822; color: #ffe0a1;
+}
+.dark :is(#langMenu button.on, .sselBtn.on, .sopt.on, .sfamH.on, .palChips button.sel.on,
+  .jar .cnt, .psNew button, .psRow.on .ck, #toast, #warnBub) { background: #424451; color: #fff; }
+.dark .btn.ghost { box-shadow: 0 3px 0 #101116, 0 0 0 1px var(--line); }

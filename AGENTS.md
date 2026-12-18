@@ -10,6 +10,8 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 ## Trạng thái hiện tại
 
+- Menu ba gạch trên Pha tự do và Match có **Chế độ tối**, lưu chung bằng khóa `cm_dark_mode`. Hai trang mặc định dùng giao diện sáng.
+
 - BXH đang dùng Apps Script phiên bản 5. Tab `Players` lưu tổng điểm và số vòng theo người chơi. `MatchScores` lưu lịch sử và mã lượt để nhận biết yêu cầu gửi lại. Chạy `setupRanking()` để đối soát từng người.
 
 - Hai trang [index.html](./index.html) (Pha tự do) và [match.html](./match.html) (Match) đã được tách hoàn toàn HTML, CSS và JS thành các file độc lập không cần bước build (dùng `<link rel="stylesheet">` và `<script src>` thường với namespace `window.CM`, chạy trực tiếp cả offline `file://` lẫn GitHub Pages):
@@ -419,3 +421,12 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 - Đổi tên nút thu gọn thành “Chế độ chơi” trong match.html và js/match.js.
 - Đã kiểm tra nhãn mới và sáu lựa chọn trên Brave ở 375 và 1100 px. Bộ kiểm thử đạt 14/14. Chưa push.
+
+**2026-12-18 17:16 UTC+7 · Codex · Đã xong · Chế độ tối**
+
+- Thêm lựa chọn trong menu ba gạch của index.html và match.html, dùng chung logic js/modals.js và màu giao diện trong css/studio.css.
+- Đã thử trên Brave: bật ở Pha tự do, tải lại, sang Match, tắt bằng phím Space và kiểm tra tab kia cập nhật. Màu đích giữ cùng giá trị RGB. 14/14 kiểm thử đạt. Chưa push.
+
+**2026-12-18 17:55 UTC+7 · Codex · Đang làm · Xuất bản và kiểm tra chế độ tối trên Pages**
+
+- Thử bật, tắt ở từng trang, tải lại và chuyển giữa Pha tự do với Match.
