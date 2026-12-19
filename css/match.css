@@ -159,8 +159,26 @@
   #app.restoring #jars .jar { flex:0 1 44px; min-width:0; }
   #restoreArt { width:min(100%,52vh); }
 }
-#app.chaining :is(#mSeasonBtn,#myQBtn,#photoPickBtn,#shareChallengeBtn,#rescueToggle,#restoreToggle,#rkBox),
-#app:is(.restoring,.rescuing) #chainToggle { display:none; }
+#app.chaining :is(#mSeasonBtn,#myQBtn,#photoPickBtn,#shareChallengeBtn,#blendToggle,#rescueToggle,#restoreToggle,#rkBox),
+#app.blending :is(#mSeasonBtn,#myQBtn,#photoPickBtn,#shareChallengeBtn,#chainToggle,#rescueToggle,#restoreToggle,#rkBox),
+#app:is(.restoring,.rescuing) :is(#chainToggle,#blendToggle) { display:none; }
+.blendPair { display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:2px 0 3px; }
+.blendSwatch {
+  width:46px; height:46px; border-radius:10px; flex:none;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);
+  position:relative;
+}
+.blendRatio {
+  position:absolute; right:3px; bottom:3px; padding:1px 5px; border-radius:99px;
+  background:rgba(24,20,16,0.72); color:#fff; font:800 10px/1.2 var(--font-mono);
+}
+.blendOp { font-size:15px; font-weight:900; color:var(--muted-light); }
+.blendMystery {
+  width:46px; height:46px; border-radius:10px; flex:none;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--surface); border:1.5px dashed var(--border-soft);
+  font-size:20px; font-weight:900; color:var(--muted);
+}
 #chainProgress:not([hidden]) { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px 10px; font-size:13px; font-weight:700; }
 #chainProgress .leg { display:inline-flex; align-items:center; gap:4px; padding:2px 5px; border-radius:6px; }
 #chainProgress .leg[aria-current="step"] { outline:2px solid currentColor; }

@@ -245,10 +245,22 @@ test("Extracted round generators (Rescue, Restoration, Chain) produce 100% valid
   }
 
   const chain = CM.createChainRound(paints);
-  assert.equal(chain.targets.length, 3);
-  for (const leg of chain.targets) {
-    assert.equal(CM.isPerfectRecipe(leg.rgb, leg.rec, paints), true);
+  assert.ok(chain.targets.length >= 2);
+  let prevCounts = chain.targets[0].rec;
+  let prevRgb = chain.targets[0].rgb;
+  assert.equal(CM.isPerfectRecipe(prevRgb, prevCounts, paints), true);
+  // Extend continuously across 6 chained legs (beyond the old 3-target cap)
+  for (let leg = 1; leg <= 6; leg++) {
+    const next = CM.extendChainTarget(prevCounts, paints, prevRgb);
+    assert.equal(CM.isPerfectRecipe(next.rgb, next.rec, paints), true, `Chain leg ${leg} must be 100% achievable from current mix`);
+    prevCounts = next.rec;
+    prevRgb = next.rgb;
   }
+
+  const blend = CM.createBlendRound(paints);
+  assert.ok(blend && blend.a && blend.b && blend.rgb && blend.rec);
+  assert.equal(CM.isPerfectRecipe(blend.rgb, blend.rec, paints), true, "Blend target must be 100% achievable");
+  assert.ok(CM.deltaE(blend.a.rgb, blend.b.rgb) >= 15, "Blend samples A and B should differ clearly");
 });
 
 test("computeMatchHint handles start, add, perfect, halfAdd, and honest single-drop Rescue hints", () => {
@@ -388,7 +400,10 @@ test("apps-script/Code.gs: migrate and verify Players, archive logs, recover int
       getDataRange: () => tab.getRange(1, 1, data.length, 5),
       getRange(r,c,n,w) {
         return {
-          getValues() { sheetReads++; return data.slice(r-1,r-1+n).map(row => row.slice(c-1,c-1+w)); },
+          getValue() { return (data[r - 1] || [])[c - 1]; },
+          setValue(v) { if (!data[r - 1]) data[r - 1] = []; data[r - 1][c - 1] = v; },
+          clearContent() { data.splice(r - 1, n); },
+          getValues() { sheetReads++; return data.slice(r-1,r-1+n).map(row => row.slice(c-1,c-1+(w || 1))); },
           setValues(values) {
             if (name === interrupt) { interrupt = ''; throw Error('simulated interruption'); }
             values.forEach((row,i) => { data[r+i-1] = [...row]; });
@@ -515,6 +530,25 @@ test("apps-script/Code.gs: migrate and verify Players, archive logs, recover int
   const wDup = post({ token, name: "Merlin", scores: [{ id: r1, pct: 10 }] });
   assert.deepEqual(wDup.ack, [r1]);
   assert.equal(wDup.items[1].rounds, 3, "Duplicate score ID must not increment rounds");
+
+  // Mode-tagged submissions (chain / blend) log to MatchScores with Mode, keep main Players leaderboard unchanged, and split into Rank_<Mode> tabs
+  const wModes = post({
+    token,
+    name: "Merlin",
+    scores: [
+      { id: hex32(601), pct: 91, mode: "chain" },
+      { id: hex32(602), pct: 84, mode: "blend" }
+    ]
+  });
+  assert.equal(wModes.items[1].rounds, 3, "Non-match modes must not alter main Match leaderboard");
+  assert.equal(rows[rows.length - 2][5], "chain");
+  assert.equal(rows[rows.length - 1][5], "blend");
+  gsCtx.rebuildModeTabs();
+  const chainTab = mockSS.getSheetByName("Rank_Chain").getDataRange().getValues();
+  const blendTab = mockSS.getSheetByName("Rank_Blend").getDataRange().getValues();
+  assert.equal(chainTab.length, 2);
+  assert.equal(chainTab[1][4], 91);
+  assert.equal(blendTab[1][4], 84);
 
   // Cached read path: 0 locks and 0 sheet reads
   const locksBefore = lockCalls;

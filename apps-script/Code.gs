@@ -1,6 +1,17 @@
 // Run once from Extensions > Apps Script in the destination spreadsheet.
 const TAB = 'MatchScores';
-const HEADERS = ['Time', 'Player', 'Name', 'Score ID', 'Percent'];
+const BASE_HEADERS = ['Time', 'Player', 'Name', 'Score ID', 'Percent'];
+const HEADERS = ['Time', 'Player', 'Name', 'Score ID', 'Percent', 'Mode'];
+const MODES = ['match', 'chain', 'blend', 'rescue', 'restoration', 'custom'];
+const MODE_TABS = {
+  match: 'Rank_Match',
+  chain: 'Rank_Chain',
+  blend: 'Rank_Blend',
+  rescue: 'Rank_Rescue',
+  restoration: 'Rank_Restoration',
+  custom: 'Rank_Custom'
+};
+const MODE_HEAD = ['Rank', 'Player', 'Name', 'Score', 'Avg', 'Rounds'];
 const CACHE_KEY = 'ranking_players_v1';
 const CACHE_TTL = 45; // seconds
 const ARCHIVE_ROWS = 20000;
@@ -15,15 +26,27 @@ function bayesScore(total, count) {
 const PLAYER_HEAD = ['Player', 'Name', 'Total', 'Rounds', 'LastEvent'];
 const ARCHIVE_PREFIX = 'MatchScores_archive_';
 
+function normMode(mode) {
+  return MODES.includes(mode) ? mode : 'match';
+}
+
 function checkedTab(book, name, header) {
   const tab = book.getSheetByName(name) || book.insertSheet(name);
   if (!tab.getLastRow()) tab.appendRow(header);
+  if (name === TAB) {
+    const actual5 = tab.getRange(1, 1, 1, BASE_HEADERS.length).getValues()[0];
+    const legacyFirst = /^[A-Za-z0-9_-]{43}$/.test(actual5[1]) &&
+      /^r_[a-f0-9]{32}$/.test(actual5[3]) && Number.isInteger(actual5[4]);
+    if (!legacyFirst) {
+      if (!BASE_HEADERS.every((v, i) => actual5[i] === v)) throw Error('Unexpected columns: ' + name);
+      if (tab.getRange(1, 6).getValue() !== 'Mode') {
+        tab.getRange(1, 6).setValue('Mode');
+      }
+    }
+    return tab;
+  }
   const actual = tab.getRange(1, 1, 1, header.length).getValues()[0];
-  // The legacy reader always skipped row 1. Some live logs have a score there
-  // instead of headings. Preserve its old contribution (zero) and reserve its ID.
-  const legacyFirst = name === TAB && /^[A-Za-z0-9_-]{43}$/.test(actual[1]) &&
-    /^r_[a-f0-9]{32}$/.test(actual[3]) && Number.isInteger(actual[4]);
-  if (!legacyFirst && !header.every((v, i) => actual[i] === v)) throw Error('Unexpected columns: ' + name);
+  if (!header.every((v, i) => actual[i] === v)) throw Error('Unexpected columns: ' + name);
   return tab;
 }
 
@@ -56,7 +79,7 @@ function readPlayers(tab) {
 // Each Players row carries its last applied event. Replaying a partly saved batch is safe.
 function applyEvents(players, rows, offset) {
   const dirty = new Set();
-  rows.forEach(([, key, name, id, pct], i) => {
+  rows.forEach(([, key, name, id, pct, mode], i) => {
     const seq = offset + i + 1;
     if (!key || typeof name !== 'string' || (id && (!Number.isInteger(pct) || pct < 0 || pct > 100))) {
       throw Error('Invalid score history at event ' + seq);
@@ -68,11 +91,64 @@ function applyEvents(players, rows, offset) {
     }
     if (p.last >= seq) return;
     p.name = '\u200B' + name.replace(/^\u200B/, '');
-    if (id) { p.total += pct; p.rounds++; }
+    if (id && normMode(mode) === 'match') { p.total += pct; p.rounds++; }
     p.last = seq;
     dirty.add(p);
   });
   return [...dirty].sort((a,b) => a.row - b.row);
+}
+
+function rebuildModeLeaderboards(book, ledger) {
+  const byMode = Object.fromEntries(MODES.map(m => [m, new Map()]));
+  const latestName = new Map();
+  for (const log of [...ledger.archives.map(a => a.tab), ledger.active]) {
+    const lastRow = log.getLastRow();
+    for (let row = 2; row <= lastRow; row += 2000) {
+      const n = Math.min(2000, lastRow - row + 1);
+      const cols = Math.min(HEADERS.length, log.getLastColumn ? log.getLastColumn() : HEADERS.length);
+      const vals = log.getRange(row, 1, n, cols).getValues();
+      for (const [, key, storedName, id, pct, mode] of vals) {
+        if (!key) continue;
+        const cleanName = String(storedName || '').replace(/^\u200B/, '');
+        if (cleanName) latestName.set(key, cleanName);
+        if (!id || !Number.isInteger(pct)) continue;
+        const m = normMode(mode);
+        const map = byMode[m];
+        const entry = map.get(key) || { total: 0, rounds: 0 };
+        entry.total += pct;
+        entry.rounds++;
+        map.set(key, entry);
+      }
+    }
+  }
+  for (const mode of MODES) {
+    const tab = checkedTab(book, MODE_TABS[mode], MODE_HEAD);
+    const ranked = [...byMode[mode].entries()]
+      .filter(([, p]) => mode === 'match' ? p.rounds >= 3 : p.rounds >= 1)
+      .map(([key, p]) => ({
+        key,
+        name: latestName.get(key) || '',
+        score: Math.round(bayesScore(p.total, p.rounds) * 10) / 10,
+        avg: Math.round((p.total / p.rounds) * 10) / 10,
+        rounds: p.rounds
+      }))
+      .sort((a, b) => b.score - a.score || b.avg - a.avg || b.rounds - a.rounds || a.key.localeCompare(b.key));
+    const rows = ranked.map((p, idx) => [idx + 1, p.key, '\u200B' + p.name, p.score, p.avg, p.rounds]);
+    const oldRows = tab.getLastRow();
+    if (oldRows > 1) tab.getRange(2, 1, oldRows - 1, MODE_HEAD.length).clearContent();
+    if (rows.length) writeRows(tab, 2, rows);
+  }
+}
+
+function rebuildModeTabs() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    rebuildModeLeaderboards(book, openLedger(book));
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function savePlayers(tab, dirty) {
@@ -151,6 +227,7 @@ function setupRanking() {
         actual.name !== p.name || actual.last !== p.last;
     })) throw Error('Players does not match score history');
     props.setProperty('rankingBook', book.getId());
+    rebuildModeLeaderboards(book, ledger);
     CacheService.getScriptCache().remove(CACHE_KEY);
     console.log('Verified ' + stored.size + ' players against ' + offset + ' history rows.');
   } finally {
@@ -199,7 +276,8 @@ function doPost(e) {
         typeof data.name !== 'string' || [...data.name].length > 10 ||
         /[\p{Cc}\p{Cf}]/u.test(data.name) || !Array.isArray(data.scores) || data.scores.length > 64 ||
         !data.scores.every(s => s && typeof s.id === 'string' && idPattern.test(s.id) &&
-          Number.isInteger(s.pct) && s.pct >= 0 && s.pct <= 100)) throw Error('Malformed payload');
+          Number.isInteger(s.pct) && s.pct >= 0 && s.pct <= 100 &&
+          (s.mode === undefined || (typeof s.mode === 'string' && MODES.includes(s.mode))))) throw Error('Malformed payload');
     data.name = data.name.trim();
     if (!data.name && data.scores.length) throw Error('Scores require player name');
     return serveRanking(data);
@@ -253,10 +331,10 @@ function serveRanking(data) {
         const id = 'r_' + score.id;
         if (seen.has(id)) continue;
         seen.add(id);
-        additions.push([new Date(), mine, name, id, score.pct]);
+        additions.push([new Date(), mine, name, id, score.pct, normMode(score.mode)]);
       }
       if (!additions.length && players.get(mine)?.name !== name) {
-        additions.push([new Date(), mine, name, '', '']);
+        additions.push([new Date(), mine, name, '', '', '']);
       }
       if (additions.length) {
         if (ledger.active.getLastRow() - 1 + additions.length > ARCHIVE_ROWS) {

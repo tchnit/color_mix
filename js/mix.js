@@ -9,7 +9,15 @@
         "Màu này mà kể bí mật thì yên tâm, kín như bưng.",
         "Có chiều sâu đấy. Để tôi mang đèn pin.",
         "Bóng đổ xin đặt trước một lọ.",
-        "Đậm đà thế này, thêm nhạc jazz là đủ."
+        "Đậm đà thế này, thêm nhạc jazz là đủ.",
+        "Trầm đến mức cảm giác màu này đang suy tư về nhân sinh.",
+        "Sang trọng kiểu bí ẩn, hợp cho ai thích giữ khoảng cách.",
+        "Tối mà có gu, không phải kiểu tắt đèn quên bật đâu nha.",
+        "Màu này mà mặc đi tiệc thì khỏi cần giới thiệu nghề nghiệp.",
+        "Đậm sâu thế này chắc khuấy bằng cả tâm tư rồi.",
+        "Nhìn hơi u sầu xíu thôi, nhưng mà u sầu có tiền.",
+        "Cất nhẹ vào Sổ màu kẻo lát nó tự đi viết hồi ký.",
+        "Trầm lắng ghê, nói nhỏ chút kẻo làm mẻ sơn giật mình."
       ],
       [
         "Một gam dịu mắt, hợp làm nền tranh!",
@@ -17,7 +25,15 @@
         "Màu này bước vào phòng chắc còn gõ cửa.",
         "Nhẹ nhàng đến mức cây dao cũng khuấy khẽ lại.",
         "Xin giao vai nền tranh. Vai chính đừng có ghen.",
-        "Một mẻ sơn biết nói “sau bạn”."
+        "Một mẻ sơn biết nói “sau bạn”.",
+        "Hiền lành dễ thương quá, chắc không biết cãi nhau bao giờ.",
+        "Dịu dàng chuẩn gu người hướng nội, nhìn thôi đã thấy yên bình.",
+        "Nhạt nhòa? Không nha, đây gọi là sự tinh tế biết tiết chế!",
+        "Gam này pha trà sữa chắc bán chạy lắm luôn.",
+        "Mát mắt thật sự, ngắm xong tự dưng hết muốn cáu.",
+        "Lịch sự số một, đứng cạnh màu nào cũng nhường chỗ cho tỏa sáng.",
+        "Nhẹ như mây chiều, chỉ hơi khó tìm nếu để cạnh tờ giấy trắng.",
+        "Một sắc thái rất biết điều, không giành spotlight của ai hết."
       ],
       [
         "Màu nổi bật đấy! Thử dùng làm điểm nhấn nhé.",
@@ -25,7 +41,15 @@
         "Chưa kịp giới thiệu mà màu đã tự cầm mic.",
         "Màu này làm nền á? Ai còn nhìn nhân vật chính nữa!",
         "Chấm một giọt thôi. Nó biết tự quảng cáo.",
-        "Xin nhường sân khấu. Mẻ sơn đã sẵn sàng diễn."
+        "Xin nhường sân khấu. Mẻ sơn đã sẵn sàng diễn.",
+        "Chói chang quá trời, đứng cách ba tab vẫn thấy phát sáng.",
+        "Màu này không cần đèn rọi, bản thân nó đã là đèn pha rồi.",
+        "Rực rỡ thế này chắc định khiến mấy màu trầm phải đeo kính râm.",
+        "Nhìn phát tỉnh ngủ luôn, hiệu quả hơn cả ly cà phê sữa đá.",
+        "Khí chất ngút ngàn! Màu bên cạnh xin phép lui về hậu trường.",
+        "Cứ gọi là nổi bần bật, ai lướt qua cũng phải ngoái lại nhìn.",
+        "Chắc bạn đổ hơi tay màu rực rồi ha? Nhưng mà đẹp, tha thứ!",
+        "Mẻ sơn vừa tuyên bố: hôm nay không có khái niệm 'khiêm tốn'."
       ]
     ],
     en: [
@@ -35,7 +59,15 @@
         "Your secrets are safe with this shade.",
         "Such depth. Let me fetch a flashlight.",
         "The shadows would like to order a jar.",
-        "A little jazz would suit this mix."
+        "A little jazz would suit this mix.",
+        "So deep it looks like it’s contemplating the meaning of art.",
+        "Mysterious chic—perfect for keeping a polite distance.",
+        "Dark with taste, not 'forgot to turn the lights on' dark.",
+        "If this shade walked into a gala, nobody would ask its job.",
+        "That richness feels like you stirred some feelings into it.",
+        "A touch melancholic, in a very expensive way.",
+        "Save it quickly before it starts writing its own memoirs.",
+        "So quiet and brooding—even the canvas lowered its voice."
       ],
       [
         "A soft shade for a painted background!",
@@ -43,7 +75,15 @@
         "This shade knocks before it enters.",
         "Even the palette knife is tiptoeing.",
         "A lovely backdrop. The subject might get jealous.",
-        "This is paint that says “after you.”"
+        "This is paint that says “after you.”",
+        "Sweet and polite—clearly never starts drama on the palette.",
+        "Peak introvert energy. Looking at it already lowers stress.",
+        "Washed out? Excuse you, this is called 'restrained elegance.'",
+        "If this were a latte flavor, it would sell out every morning.",
+        "So soothing it practically apologizes for taking up pixels.",
+        "Ultra-diplomatic: stands next to any hue and lets it shine.",
+        "Light as a daydream—just don’t drop it on white paper.",
+        "Zero ego in this jar. Strictly here for good vibes."
       ],
       [
         "That color pops! Try it as an accent.",
@@ -51,7 +91,15 @@
         "The paint grabbed the mic before the introduction.",
         "A background color? Good luck to the foreground.",
         "One dab is plenty. It does its own publicity.",
-        "Clear the stage. This shade has an entrance planned."
+        "Clear the stage. This shade has an entrance planned.",
+        "So bright it’s practically glowing through three browser tabs.",
+        "Needs zero spotlight—this color brought its own stadium lights.",
+        "So vivid the muted tones just put on sunglasses.",
+        "Instant wake-up call. Stronger than a double espresso.",
+        "Main-character energy! Nearby swatches just stepped backstage.",
+        "Impossible to ignore—even people scrolling fast will stop.",
+        "Heavy hand on the bright jar? Worth it, looks fabulous.",
+        "This mix just announced that modesty is cancelled today."
       ]
     ]
   };

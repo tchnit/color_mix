@@ -22,7 +22,7 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 - Sau khi chấm trong Match, vùng lọ sơn hiển thị công thức màu đích cạnh công thức người chơi. Mỗi cột ghi số giọt từng màu, bước bỏ nửa nếu có và độ khớp. Màu thừa được tô cam ở cột người chơi, màu thiếu tô xanh ở cột tham chiếu, kèm số giọt lệch tính trên lượng còn lại. Chế độ Cứu màu hiển thị phần cần thêm, còn chuỗi ba đích hiển thị các bước tới chặng vừa chấm. Chỉ dùng công thức đạt 100% theo cách chấm Match. HEX tự chọn chỉ mở được khi tìm thấy công thức đạt 100%; đề lưu cũ được kiểm tra khi tải.
 
-- **Một hỗn hợp, ba đích** trong [match.html](./match.html) hiển thị trước ba màu. Sang đích tiếp giữ nguyên hỗn hợp thực tế, kể cả khi pha lệch. Người chơi được thêm sơn hoặc bỏ một nửa; điểm chuỗi là trung bình ba lần chấm và được tính riêng với Match thường.
+- **Chuỗi liên tục** (cải biên từ *Một hỗn hợp, ba đích*) trong [match.html](./match.html) cho pha nối tiếp vô tận (`#1, #2, #3, #4...`): mỗi lần bấm **Đích tiếp**, `extendChainTarget` sinh màu đích kế tiếp ngay từ hỗn hợp thực tế đang có trên khay (kể cả khi pha lệch, tự động xen kẽ `Bỏ một nửa` khi khay nhiều sơn), lưu kỷ lục chuỗi dài nhất ở `cm_chain_best` và tính điểm trung bình toàn chuỗi tách riêng với Match thường.
 
 - Trong [match.html](./match.html), **Ca phục chế** dùng năm tranh canvas ngoại tuyến (*Đồi chiều, Cánh buồm, Tĩnh vật gốm, Cửa sổ thu, Đêm trăng biển*). Mỗi tranh có 2 mảng khuyết liên tiếp (mảng 1 giữ màu người chơi vừa pha khi sang mảng 2), chấm xong mở thanh so Bản vá (trái) / Tranh gốc (phải) và nút tải tranh PNG kèm chữ ký + điểm trung bình. Điểm được tính riêng với Match thường.
 
@@ -431,3 +431,55 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 - Thử bật, tắt ở từng trang, tải lại và chuyển giữa Pha tự do với Match.
 - Đã push edd5cad. Brave trên Pages xác nhận bật và tắt ở mỗi trang, tải lại, chuyển trang và quay về đều giữ đúng màu nền và trạng thái nút. Khi push, 13/14 kiểm thử đạt; bài hiệu năng giải HEX cũng vượt ngưỡng trên bản trước thay đổi.
+
+
+**2026-12-19 13:44 UTC+7 · Antigravity · Đã xong · Bổ sung 104 câu khen/chê mỉa mai, thảo mai cho Match và Pha tự do**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/match.js](./js/match.js): bổ sung 80 câu khen/chê kiểu mỉa mai, thảo mai (20 câu/mức điểm × 4 mức) vào `MATCH_COMMENTS` cho cả `vi` và `en`, nâng tổng số câu Match lên **112 câu/ngôn ngữ** (`28` câu mỗi mức `100%`, `90–99%`, `70–89%`, `< 70%`).
+  - [js/mix.js](./js/mix.js): bổ sung 24 câu nhận xét kiểu thảo mai, cà khịa (8 câu/nhóm × 3 nhóm sắc độ) vào `MIX_COMMENTS` cho cả `vi` và `en`, nâng tổng số câu Pha tự do lên **42 câu/ngôn ngữ** (`14` câu mỗi nhóm trầm, dịu, nổi bật).
+  - [index.html](./index.html) & [match.html](./match.html): tăng `?v=20261219a`.
+- Kiểm tra —
+  - Kiểm tra Node xác nhận không trùng câu: Match `28×4 = 112` câu duy nhất (`vi` & `en`), Pha tự do `14×3 = 42` câu duy nhất (`vi` & `en`).
+  - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, dựng đủ 9 lọ sơn.
+  - `node test.js`: **13/14 pass** (bài hiệu năng `pickPaintsForHex("#00FF00")` mất `775 ms` so với ngưỡng `400 ms`, tương tự ghi nhận ở lượt trước trên cùng máy).
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+
+**2026-12-19 13:55 UTC+7 · Antigravity · Đã xong · Cải biên chế độ "Một hỗn hợp, ba đích" thành "Chuỗi liên tục" vô tận**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/match.js](./js/match.js): thêm và export `extendChainTarget(baseCounts, paints, prevRgb, forceHalf)` để sinh màu đích kế tiếp ngay từ hỗn hợp thực tế trên khay (chỉ bật `halved` khi mọi màu đều đang ở số nguyên để đảm bảo công thức luôn thỏa `isPerfectRecipe` ở bước vô hạn), bỏ trần 3 đích (`leg < 2`), hiển thị 5 chặng gần nhất + điểm TB + kỷ lục `🏆` (`cm_chain_best`) trên `#chainProgress`, cập nhật `renderRecipeColumns` (hiển thị tối đa 3 chặng gần nhất), `renderTarget` (`#N`), `updateControls` (`Chuỗi mới` / `Đích tiếp`), `revealResult` và `slideRound`.
+  - [index.html](./index.html) & [match.html](./match.html): tăng `?v=20261219b`.
+  - [test.js](./test.js): cập nhật test chuỗi nối tiếp kiểm tra liên hoàn 6 chặng (`leg = 1..6`) đều đạt `isPerfectRecipe === true`.
+- Kiểm tra —
+  - `node test.js`: **13/14 pass**, trong đó `Extracted round generators (Rescue, Restoration, Chain)` **PASS (6ms)** qua cả 6 chặng liên tiếp (chỉ có bài hiệu năng `pickPaintsForHex("#00FF00")` chạy `773 ms` so với ngưỡng `400 ms`).
+  - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, dựng đủ 9 lọ sơn.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+
+**2026-12-19 13:59 UTC+7 · Antigravity · Đã xong · Thêm chế độ "Trộn 2 màu mẫu" (ẩn màu kết quả để người chơi tự đoán và pha)**
+
+- Phạm vi và thay đổi thực tế —
+  - [match.html](./match.html) & [css/match.css](./css/match.css): thêm nút `#blendToggle` trong menu **Chế độ chơi** (`#matchToolList`), kiểu dáng `.blendPair` (`Ô màu A + Ô màu B = ?`, kèm nhãn tỉ lệ `.blendRatio` khi tỉ lệ `2:1`), ẩn các công cụ/chế độ xung đột khi `app.blending` bật.
+  - [js/match.js](./js/match.js): thêm và export `createBlendRound(paints)` sinh 2 màu mẫu A, B khác biệt rõ (`deltaE >= 18`) và công thức hợp nhất A+B đạt `isPerfectRecipe === true`; thêm trạng thái `blend`, nút `blendToggle` (`🧪 Trộn 2 màu mẫu`, 15 ngôn ngữ), hiển thị 2 ô mẫu + dấu `?` trên `#mTarget` (giấu màu đích tới khi bấm **Chấm điểm**, không ghi điểm vào BXH thường).
+  - [index.html](./index.html) & [match.html](./match.html): tăng `?v=20261219c`.
+  - [test.js](./test.js): bổ sung kiểm thử `createBlendRound` đạt 100% và tách biệt rõ giữa 2 màu mẫu.
+- Kiểm tra —
+  - `node test.js`: **13/14 pass**, trong đó `Extracted round generators` gồm `createBlendRound` **PASS (9ms)** (chỉ bài đo tốc độ `pickPaintsForHex("#00FF00")` chạy `832 ms` so với ngưỡng `400 ms`).
+  - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, có `#blendToggle` và dựng đủ 9 lọ sơn.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+
+**2026-12-19 14:06 UTC+7 · Antigravity · Đã xong · Ghi nhận chế độ chơi (`mode`) cho từng lượt và tách bảng xếp hạng riêng theo chế độ trong Apps Script**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/match-logic.js](./js/match-logic.js): cập nhật `createRanking.record(pct, id, mode)` gắn trường `mode` (`match`, `chain`, `blend`, `rescue`, `restoration`, `custom`) vào mỗi lượt gửi lên; chỉ cộng vào `p.n` / `p.sum` của BXH chung trên trang chính khi `mode === "match"`. Tương thích ngược hoàn toàn với Apps Script v5 hiện chưa redeploy.
+  - [js/match.js](./js/match.js): gọi `onScore` kèm `mode` tương ứng trong `revealResult()` cho cả 6 chế độ (`match`, `chain`, `blend`, `rescue`, `restoration`, `custom`), mỗi lượt ở Cứu màu / Trộn 2 màu / HEX tự chọn chỉ ghi 1 lần nhờ `T0.ranked`.
+  - [apps-script/Code.gs](./apps-script/Code.gs): thêm cột `Mode` vào `MatchScores` (tự thêm tiêu đề cột `F1` và mặc định `'match'` với các dòng cũ), giữ tab `Players` chỉ tính các lượt `match` để giữ nguyên BXH chung trên trang chính, và thêm `rebuildModeLeaderboards()` / `rebuildModeTabs()` xuất 6 tab BXH riêng (`Rank_Match`, `Rank_Chain`, `Rank_Blend`, `Rank_Rescue`, `Rank_Restoration`, `Rank_Custom`) khi chạy `setupRanking()` hoặc `rebuildModeTabs()`.
+  - [index.html](./index.html) & [match.html](./match.html): tăng `?v=20261219d`.
+  - [test.js](./test.js): bổ sung test kiểm tra gửi lượt `chain` / `blend` ghi đúng cột `Mode` trong `MatchScores`, giữ nguyên BXH chung `Players`, và tạo đúng các tab `Rank_Chain` / `Rank_Blend`.
+- Kiểm tra —
+  - `node test.js`: **13/14 pass**, trong đó test `apps-script/Code.gs` **PASS (200ms)** (chỉ bài đo tốc độ `pickPaintsForHex("#00FF00")` chạy `876 ms` so với ngưỡng `400 ms`).
+  - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, dựng đủ 9 lọ sơn.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push` và chưa deploy Apps Script theo đúng yêu cầu.

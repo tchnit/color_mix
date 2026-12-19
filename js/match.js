@@ -11,7 +11,27 @@
         "Xin chữ ký lên cán dao được không ạ?",
         "Cho hỏi màu nào là mẫu? Hỏi thật đấy.",
         "Xin phép cất kính lúp. Khớp rồi!",
-        "Pha thế này thì ban giám khảo biết bắt bẻ gì đây?"
+        "Pha thế này thì ban giám khảo biết bắt bẻ gì đây?",
+        "Trời ơi xuất sắc quá, chắc chắn không phải ăn may đâu ha?",
+        "Đỉnh nóc kịch trần, ban giám khảo xin phép đi pha trà đá.",
+        "Mắt bạn gắn máy đo quang phổ hay gì vậy trời?",
+        "Tuyệt vời đến mức tôi hơi nghi bạn dùng phần mềm soi mã HEX.",
+        "Giống nhau như hai giọt nước, mỗi tội đây là hai giọt sơn.",
+        "Không chê được chữ nào, dù bình thường tôi khó tính lắm luôn.",
+        "Xin bái phục! Hay bạn pha hộ luôn đề vòng sau đi?",
+        "Chuẩn không cần chỉnh, chỉnh nữa là lệch liền đó nha.",
+        "Đẹp quá trời quá đất, nhìn mà tức vì không bắt bẻ được gì!",
+        "Tưởng dễ lắm à? Ừ, qua tay bạn tự nhiên trông dễ thật.",
+        "Hoàn hảo 100%, chắc tối qua ngủ mơ thấy công thức hả?",
+        "Khen thật lòng luôn á, lần đầu tiên không cần nói giảm nói tránh.",
+        "Màu mẫu vừa khóc vì tìm thấy bản sao hoàn hảo của đời mình.",
+        "Thôi khỏi thi nữa, trao luôn cúp vàng cho bạn về sớm.",
+        "Tỉ lệ đẹp như sách giáo khoa, sách còn phải xin phép chép lại.",
+        "Mình không muốn khen quá đâu, nhưng mà đỉnh thật sự đấy!",
+        "Cầm dao trộn như cầm đũa phép, quẹt cái ra luôn 100%.",
+        "Trăm điểm không có nhưng, có nhưng cũng chẳng biết chê chỗ nào.",
+        "Xịn thế này chắc là chơi lại lần thứ mấy rồi đúng không? Nói thật đi!",
+        "Màu khớp đến mức máy chấm điểm tưởng mình bị đứng hình."
       ],
       [
         "Tinh mắt đấy, chỉ lệch chút thôi!",
@@ -21,7 +41,27 @@
         "Tôi đã định cho điểm tuyệt đối. Rồi tôi đeo kính.",
         "Màu mẫu vừa phải nhìn lại bảng tên của mình.",
         "Xích lại một tẹo là hai màu mặc đồ đôi được rồi.",
-        "Khen thật lòng nhé. Còn tí xíu kia để mai khen nốt."
+        "Khen thật lòng nhé. Còn tí xíu kia để mai khen nốt.",
+        "Ôi gần lắm rồi á, chỉ thiếu đúng một cái chớp mắt của sự hoàn hảo.",
+        "Đẹp xuất sắc luôn, nếu không đặt cạnh màu mẫu thì chắc 100% rồi!",
+        "Chín mươi mấy phần trăm lận, phần còn lại chắc để dành cho khiêm tốn.",
+        "Gần như hoàn hảo, chỉ hơi lệch đúng chỗ người khó tính hay nhìn.",
+        "Nhìn qua tưởng anh em sinh đôi, nhìn kỹ mới biết sinh khác năm.",
+        "Giỏi lắm rồi nha, còn 1-2% kia coi như thuế sáng tạo đi.",
+        "Chút xíu nữa thôi là hoàn hảo, tiếc ghê, suýt nữa được vỗ tay đứng dậy.",
+        "Màu đẹp quá trời, nhưng mà màu mẫu vẫn giữ thái độ xã giao.",
+        "Cố lên bạn ơi, chỉ còn cách 100% đúng một giọt 'biết thế lúc nãy'.",
+        "Hơi lệch nhẹ một milimét tâm hồn, nhưng tổng thể vẫn rất sang nha!",
+        "Thật ra giống lắm rồi, chỉ tại cái máy chấm nó sống nguyên tắc quá.",
+        "Tạm chấp nhận được chữ 'suýt', mà 'suýt' thì chưa lấy được điểm tối đa.",
+        "Cũng ra gì và này nọ đấy, mỗi tội giọt cuối hơi tự tin thái quá.",
+        "Nếu tắt đèn đi thì hai màu giống nhau y đúc luôn đó!",
+        "Mắt bạn tinh ghê, chỉ hơi ưu ái một tông màu hơn xíu thôi.",
+        "Gần chạm đỉnh rồi, tiếc là đỉnh núi hôm nay hơi trơn.",
+        "Khá khen cho sự nỗ lực! Tiếc là đề bài không chấm điểm nỗ lực.",
+        "Chơi hệ tâm linh thêm tí nữa là khéo khớp 100% rồi đấy.",
+        "Đẹp không tì vết… trừ đúng một vết nhỏ xíu ở chỗ so màu.",
+        "Chúc mừng bạn gia nhập câu lạc bộ 'biết thế đừng thêm giọt cuối'."
       ],
       [
         "Đúng hướng rồi, thử chỉnh từng giọt nhé.",
@@ -31,7 +71,27 @@
         "Màu mẫu gật đầu chào. Có quen, chưa thân.",
         "Đúng phố rồi đấy, tìm thêm số nhà nhé.",
         "Hai màu có hẹn. Một bên đến nhầm quán.",
-        "Cho hai màu đứng sát lại xem bên nào cần đổi áo."
+        "Cho hai màu đứng sát lại xem bên nào cần đổi áo.",
+        "Cũng có nét giống đó… nếu đứng xa ba mét và nheo mắt lại.",
+        "Ý tưởng rất tốt, mỗi tội tay pha hơi đi theo tiếng gọi con tim.",
+        "Cảm ơn bạn đã mang đến một góc nhìn mới mẻ cho màu mẫu.",
+        "Màu này nhìn cũng ổn áp đấy, chỉ là ổn áp cho một bức tranh khác.",
+        "Đúng tông rồi nha, chỉ hơi chệch nhẹ sang… hành tinh hàng xóm.",
+        "Bạn pha rất có cá tính! Cá tính đến mức màu mẫu hơi ngại làm quen.",
+        "Thôi cũng có cố gắng, ít ra hai màu vẫn cùng thuộc bảng tuần hoàn ánh sáng.",
+        "Nửa giống nửa lạ, kiểu người quen cũ lâu năm không gặp.",
+        "Nhìn kỹ thì thấy hai màu đang giữ khoảng cách an toàn với nhau.",
+        "Khen cho tinh thần lạc quan của bạn khi bấm nút chấm điểm!",
+        "Màu mẫu bảo: 'Chắc bạn nhớ nhầm mình hồi năm ngoái rồi.'",
+        "Đẹp theo kiểu trừu tượng! Chỉ hơi khó giải thích với người ra đề.",
+        "Có vẻ bạn thích màu này hơn màu đề bài đúng không? Nói nhỏ nghe nào.",
+        "Tạm ổn cho vòng khởi động, giờ mình bắt đầu pha thật nha?",
+        "Màu bạn pha rất dịu dàng, còn đề bài thì hơi nghiêm khắc quá đáng.",
+        "Trông cũng na ná, giống như trà sữa ít đường với trà sữa 100% đường vậy.",
+        "Cũng suýt thì nhận họ hàng, tiếc là xét nghiệm sắc độ chưa khớp.",
+        "Đường còn dài, nhưng ít nhất bạn không đi lùi là mừng rồi!",
+        "Gần tới đích rồi đó, chỉ cần quay đầu xe khoảng ba mươi độ thôi.",
+        "Màu này mang đi sơn tường đẹp lắm, còn đi thi thì… thôi mình thử lại ha."
       ],
       [
         "Màu còn lệch khá xa. Thử so từng lọ với màu đích nhé.",
@@ -41,7 +101,27 @@
         "Màu mẫu nhắn: “Ủa, mình có hẹn mà?”",
         "Tác phẩm rất có chính kiến. Đề bài cũng vậy.",
         "Màu này xứng đáng có đề riêng. Đề này thì hơi khó nhận họ.",
-        "Xin chúc mừng, bạn vừa tìm được màu cho vòng khác!"
+        "Xin chúc mừng, bạn vừa tìm được màu cho vòng khác!",
+        "Ôi sáng tạo quá trời! Tiếc là trò chơi lại chấm theo màu mẫu.",
+        "Cảm ơn bạn đã dũng cảm đi ngược lại mọi quy luật của đề bài.",
+        "Hai màu này đứng cạnh nhau nhìn như hai người lạ đi chung thang máy.",
+        "Thật ngưỡng mộ sự tự tin của bạn lúc bấm nút Chấm điểm luôn á!",
+        "Chắc bạn pha bằng trực giác? Trực giác hôm nay hơi đi chơi xa xíu.",
+        "Màu mẫu vừa xin phép rời khỏi cuộc trò chuyện này.",
+        "Không sao đâu, nghệ thuật chân chính thường hay bị hiểu lầm như vậy.",
+        "Bạn pha màu này chắc để thử lòng kiên nhẫn của ban giám khảo đúng không?",
+        "Đẹp theo một cách rất riêng… riêng đến mức không liên quan gì tới đề.",
+        "Ủa lúc khuấy bạn có nhắm mắt thử thách bản thân không vậy?",
+        "Ít ra bạn đã chứng minh được: cho đại nhiều giọt vẫn ra được một màu!",
+        "Màu này nhìn rất có câu chuyện, tiếc là lạc sang bộ truyện khác rồi.",
+        "Thôi đừng buồn, biết đâu ngày mai đề bài sẽ đổi ý theo màu của bạn.",
+        "Chắc màn hình nhà bạn đang bật chế độ lọc ánh sáng xanh đúng không?",
+        "Pha xong chắc bạn cũng bất ngờ lắm ha? Tôi cũng vậy nè.",
+        "Xin lỗi đã làm phiền, nhưng hình như bạn đang chơi chế độ Pha tự do ở tab Match.",
+        "Độ lệch này không tính bằng phần trăm nữa mà tính bằng cây số rồi.",
+        "Màu rất nổi bật! Chỉ là nổi bật theo hướng… hoàn toàn đối lập.",
+        "Không giống màu mẫu chút nào, nhưng khen cho tinh thần dám nghĩ dám pha!",
+        "Thôi mình bấm Chơi lại nhẹ nhàng như chưa có chuyện gì xảy ra nhé?"
       ]
     ],
     en: [
@@ -53,7 +133,27 @@
         "Could you sign my palette knife?",
         "Oh good, the swatch has found its twin.",
         "I had a whole critique ready. There goes that.",
-        "Even the judge ran out of nitpicks."
+        "Even the judge ran out of nitpicks.",
+        "Whoa, 100%! Totally skill and definitely not pure luck, right?",
+        "Flawless. The judges are quietly packing up their notebooks.",
+        "Do you have a spectrophotometer built into your eyeballs?",
+        "So exact I’m half-convinced you peeked at the HEX code.",
+        "Identical twins—one just happens to be wet paint.",
+        "Not a single flaw, and trust me, I looked really hard for one.",
+        "Respect. Want to mix the next round for us too?",
+        "Perfection! Don’t you dare add one more drop.",
+        "Suspiciously good. How many retries did that take? Be honest.",
+        "You made that look effortless, which is mildly annoying.",
+        "100%! Did the recipe visit you in a dream last night?",
+        "Genuine applause—for once I don’t need polite phrasing.",
+        "The target color just teared up finding its soulmate.",
+        "Pack it up, folks, give this artist the trophy already.",
+        "Textbook proportions. Even the textbook wants to copy your notes.",
+        "I hate admitting it, but that mix is ridiculously good.",
+        "Swirling that knife like a magic wand—bam, 100%.",
+        "Zero complaints. Not even a tiny passive-aggressive 'almost.'",
+        "The scoring engine froze for a second wondering if it copied itself.",
+        "Pure magic. Please teach my eyes whatever trick you just used."
       ],
       [
         "Sharp eye! Just a shade off.",
@@ -63,7 +163,27 @@
         "The sample just checked its own name tag.",
         "One tiny adjustment and they can swap outfits.",
         "Almost twins. I can spot the mischievous one.",
-        "I’ll save the last bit of applause for the last drop."
+        "I’ll save the last bit of applause for the last drop.",
+        "So close! Just one blink away from perfection.",
+        "Gorgeous! As long as nobody puts it next to the target, it’s 100%.",
+        "Ninety-something percent—saving that last sliver for humility, I see.",
+        "Nearly flawless, except right where nitpicky people always look.",
+        "Looks like twins at a glance, cousins upon closer inspection.",
+        "Great job! Let’s call that missing 2% an 'artistic signature.'",
+        "Ouch, just shy of a standing ovation. Still very classy though!",
+        "Super pretty mix, though the target is still keeping things polite.",
+        "Just one 'I knew I shouldn’t have added that' drop away from 100%.",
+        "Off by a millimeter of soul, yet still undeniably chic.",
+        "Honestly, they’re basically identical—the grading algorithm is just dramatic.",
+        "So close to 'nailed it,' yet stuck in the 'almost' waiting room.",
+        "Very impressive, though that final drop had main-character syndrome.",
+        "Turn the lights off and nobody will ever know the difference!",
+        "Great instincts—just slightly biased toward one jar.",
+        "Almost at the summit, pity the last step was a bit slippery.",
+        "A for effort! Too bad the score only counts pigment.",
+        "One tiny nudge and you’d have fooled even the palette.",
+        "Spotless… aside from that one tiny spot we’re ignoring.",
+        "Welcome to the 'wish I hadn’t added that last drop' club."
       ],
       [
         "Getting close. Try adjusting one drop at a time.",
@@ -73,7 +193,27 @@
         "They’ve met, but they’re not on first-name terms.",
         "The swatches had a date. One got the café wrong.",
         "These two could pass for cousins.",
-        "Hold them together. Who needs a change of outfit?"
+        "Hold them together. Who needs a change of outfit?",
+        "They really do look alike… from across the room if you squint.",
+        "Great concept! Your hand just followed its heart instead of the target.",
+        "Thank you for offering such a bold reinterpretation of the prompt.",
+        "Lovely shade! It would really shine in a completely different painting.",
+        "Right neighborhood, slightly parked in the neighbor’s driveway.",
+        "So much personality! The target seems a little shy around it.",
+        "At least both colors exist in the visible light spectrum. That’s a start!",
+        "Half familiar, half stranger—like bumping into an old classmate.",
+        "Look closely: the two swatches are politely keeping social distance.",
+        "I truly admire your optimism when you clicked Done.",
+        "The target says: 'I think you’re remembering how I looked last year.'",
+        "Abstract! Very brave, though slightly hard to defend to the judges.",
+        "Be honest—you just liked this color better than the prompt, didn’t you?",
+        "Solid warm-up round! Ready to mix the actual target now?",
+        "Such a gentle mix. Shame the target is in a stricter mood.",
+        "Similar, in the same way iced tea is similar to espresso.",
+        "Almost related, though the pigment DNA test came back inconclusive.",
+        "Still a way to go, but hey, at least you’re not going backwards!",
+        "Almost there—just a casual 30-degree U-turn needed.",
+        "Great wall paint! For this match round though… maybe another try?"
       ],
       [
         "Still a way off. Compare each paint with the target.",
@@ -83,7 +223,27 @@
         "The sample called. It thought you had plans.",
         "An independent artistic vision. Very independent.",
         "This shade deserves a challenge of its own.",
-        "Keep that one for a different round!"
+        "Keep that one for a different round!",
+        "So creative! Pity the game insists on grading against the sample.",
+        "Thank you for bravely defying every single hint of the target.",
+        "These two look like strangers sharing an awkward elevator ride.",
+        "I genuinely respect the confidence it took to hit Done.",
+        "Mixing by pure intuition today? Intuition seems to be on vacation.",
+        "The target swatch has politely left the chat.",
+        "Don’t worry, true avant-garde artists are rarely understood at first.",
+        "Did you mix this just to test the judge’s blood pressure?",
+        "Unique in its own special way… completely unrelated to the prompt.",
+        "Wait—did you do a blindfolded challenge for this round?",
+        "At least you proved that random drops definitely make a color!",
+        "A shade with a story! Just from an entirely different book.",
+        "Cheer up—maybe tomorrow’s target will change its mind to match yours.",
+        "Quick check: is your screen’s night-shift filter turned all the way up?",
+        "Bet you were surprised by the result too. Same here!",
+        "Sorry to interrupt, but I think Free-Mix mode is one tab over.",
+        "This gap isn’t measured in percentages anymore—it’s in zip codes.",
+        "Very bold! Boldly sprinting in the exact opposite direction.",
+        "Zero resemblance, 100% commitment to chaos. Respect.",
+        "Let’s quietly hit Retry and pretend this mix never happened."
       ]
     ]
   };
@@ -197,29 +357,122 @@
     };
   }
 
-  function createChainRound(paints) {
-    let best, bestGap = -1;
-    for (let attempt = 0; attempt < 16; attempt++) {
-      const pool = [...JAR_ORDER];
-      const pick = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
-      const recipe = { [pick()]: 1, [pick()]: 1 };
-      const targets = [];
-      // Each recipe extends the preceding mix; the final leg starts by discarding half.
-      for (let leg = 0; leg < 3; leg++) {
-        if (leg === 2) for (const key in recipe) recipe[key] /= 2;
-        if (leg > 0) recipe[pick()] = 2;
-        const rgb = mixColors(recipe, paints);
-        targets.push({ rgb, rec: { ...recipe }, hex: toHex(rgb).toUpperCase() });
+  function extendChainTarget(baseCounts, paints, prevRgb, forceHalf = null) {
+    const base = {};
+    let total = 0;
+    for (const k in baseCounts) {
+      if (baseCounts[k] > 0) {
+        base[k] = baseCounts[k];
+        total += baseCounts[k];
       }
-      const gap = Math.min(
-        deltaE(targets[0].rgb, targets[1].rgb),
-        deltaE(targets[1].rgb, targets[2].rgb),
-        deltaE(targets[0].rgb, targets[2].rgb)
-      );
-      if (gap > bestGap) { best = targets; bestGap = gap; }
-      if (gap > 14) break;
     }
-    return { targets: best, leg: 0, scores: [] };
+    if (!total) {
+      const a = JAR_ORDER[0];
+      const b = JAR_ORDER[1];
+      base[a] = 1;
+      base[b] = 1;
+      total = 2;
+    }
+    const baseRgb = prevRgb || mixColors(base, paints);
+    const canHalf = Object.values(base).every((v) => Number.isInteger(v));
+    const shouldHalf = forceHalf !== null ? (!!forceHalf && canHalf) : (canHalf && (total > 5 || (total >= 3 && Math.random() < 0.45)));
+    let best = null;
+    let bestGap = -1;
+    for (let attempt = 0; attempt < 24; attempt++) {
+      const recipe = {};
+      for (const k in base) recipe[k] = shouldHalf ? base[k] * 0.5 : base[k];
+      const pool = JAR_ORDER.filter((i) => !recipe[i]);
+      const src = pool.length ? pool : JAR_ORDER;
+      const p1 = src[Math.floor(Math.random() * src.length)];
+      const addDrops = total > 4 && !shouldHalf ? 2 : 1 + Math.floor(Math.random() * 2);
+      recipe[p1] = (recipe[p1] || 0) + addDrops;
+      if (attempt % 3 === 1) {
+        const rest = src.filter((i) => i !== p1);
+        if (rest.length) {
+          const p2 = rest[Math.floor(Math.random() * rest.length)];
+          recipe[p2] = (recipe[p2] || 0) + 1;
+        }
+      }
+      const rgb = mixColors(recipe, paints);
+      if (!isPerfectRecipe(rgb, recipe, paints)) continue;
+      const gap = deltaE(baseRgb, rgb);
+      if (gap > bestGap) {
+        bestGap = gap;
+        best = { rgb, rec: recipe, hex: toHex(rgb).toUpperCase(), halved: shouldHalf, base: { ...base } };
+      }
+      if (gap >= 14) break;
+    }
+    if (best) return best;
+    const p = JAR_ORDER[Math.floor(Math.random() * JAR_ORDER.length)];
+    const fallbackRec = {};
+    for (const k in base) fallbackRec[k] = shouldHalf ? base[k] * 0.5 : base[k];
+    fallbackRec[p] = (fallbackRec[p] || 0) + 2;
+    const rgb = mixColors(fallbackRec, paints);
+    return { rgb, rec: fallbackRec, hex: toHex(rgb).toUpperCase(), halved: shouldHalf, base: { ...base } };
+  }
+
+  function createBlendRound(paints) {
+    const makeSample = () => {
+      const i1 = JAR_ORDER[Math.floor(Math.random() * JAR_ORDER.length)];
+      const single = Math.random() < 0.45;
+      const rec = { [i1]: 1 };
+      if (!single) {
+        const rest = JAR_ORDER.filter((i) => i !== i1);
+        const i2 = rest[Math.floor(Math.random() * rest.length)];
+        rec[i2] = 1;
+      }
+      const rgb = mixColors(rec, paints);
+      return { rec, rgb, hex: toHex(rgb).toUpperCase() };
+    };
+    let best = null;
+    let bestScore = -1;
+    for (let attempt = 0; attempt < 32; attempt++) {
+      const a = makeSample();
+      const b = makeSample();
+      const gapAB = deltaE(a.rgb, b.rgb);
+      if (gapAB < 18) continue;
+      const ratioA = attempt % 4 === 1 ? 2 : 1;
+      const ratioB = 1;
+      const rec = {};
+      for (const k in a.rec) rec[k] = (rec[k] || 0) + a.rec[k] * ratioA;
+      for (const k in b.rec) rec[k] = (rec[k] || 0) + b.rec[k] * ratioB;
+      const rgb = mixColors(rec, paints);
+      if (!isPerfectRecipe(rgb, rec, paints)) continue;
+      const minGap = Math.min(deltaE(a.rgb, rgb), deltaE(b.rgb, rgb));
+      if (minGap > bestScore) {
+        bestScore = minGap;
+        best = {
+          a: { rgb: a.rgb, hex: a.hex, ratio: ratioA },
+          b: { rgb: b.rgb, hex: b.hex, ratio: ratioB },
+          rgb,
+          rec,
+          hex: toHex(rgb).toUpperCase()
+        };
+      }
+      if (minGap >= 14) break;
+    }
+    if (best) return best;
+    const iA = JAR_ORDER[0];
+    const iB = JAR_ORDER[1];
+    const rec = { [iA]: 1, [iB]: 1 };
+    const rgb = mixColors(rec, paints);
+    return {
+      a: { rgb: paints[iA].rgb, hex: paints[iA].hex.toUpperCase(), ratio: 1 },
+      b: { rgb: paints[iB].rgb, hex: paints[iB].hex.toUpperCase(), ratio: 1 },
+      rgb,
+      rec,
+      hex: toHex(rgb).toUpperCase()
+    };
+  }
+
+  function createChainRound(paints) {
+    const pool = [...JAR_ORDER];
+    const pick = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const firstRec = { [pick()]: 1, [pick()]: 1 };
+    const firstRgb = mixColors(firstRec, paints);
+    const t0 = { rgb: firstRgb, rec: firstRec, hex: toHex(firstRgb).toUpperCase(), halved: false };
+    const t1 = extendChainTarget(firstRec, paints, firstRgb, false);
+    return { targets: [t0, t1], leg: 0, scores: [] };
   }
 
   function generateRescueRound(paints, rescueLimit = 3) {
@@ -394,11 +647,16 @@
     }
     showParts(mine, added);
     if (chain) {
-      for (let leg = 0; leg <= chain.leg; leg++) {
-        const previous = chain.targets[leg - 1]?.rec || {};
-        const full = chain.targets[leg].rec;
-        if (leg > 0) reference.append(leg === 2 ? " → " + mt("half") + " → " : " → ");
-        showParts(reference, JAR_ORDER.map((i) => (full[i] || 0) - (previous[i] || 0) / (leg === 2 ? 2 : 1)));
+      const startLeg = Math.max(0, chain.leg - 2);
+      if (startLeg > 0) reference.append("… → ");
+      for (let leg = startLeg; leg <= chain.leg; leg++) {
+        const curTarget = chain.targets[leg];
+        const previous = curTarget.base || chain.targets[leg - 1]?.rec || {};
+        const full = curTarget.rec;
+        const halved = !!curTarget.halved;
+        if (leg > startLeg) reference.append(halved ? " → " + mt("half") + " → " : " → ");
+        else if (startLeg > 0 && halved) reference.append(mt("half") + " → ");
+        showParts(reference, JAR_ORDER.map((i) => Math.max(0, (full[i] || 0) - (previous[i] || 0) / (halved ? 2 : 1))));
       }
       return;
     }
@@ -412,7 +670,9 @@
 
   Object.assign(CM, {
     createRestorationRound,
+    createBlendRound,
     createChainRound,
+    extendChainTarget,
     generateRescueRound,
     computeMatchHint,
     renderRecipeColumns
@@ -577,7 +837,7 @@
       });
     }
     restoreToggle.addEventListener("click", () => {
-      if (busy || pendingDrops || rescue || chain) return;
+      if (busy || pendingDrops || rescue || chain || blend) return;
       cancelAutoMix();
       pointer.down = false;
       restoration = restoration ? null : createRestoration(Math.floor(Math.random() * RESTORE_SCENE_COUNT));
@@ -588,21 +848,21 @@
     const chainProgress = document.getElementById("chainProgress");
     let chain = null;
     const chainLabels = {
-      vi: ["Một hỗn hợp, ba đích","Giữ màu trên khay để pha tiếp. Có thể bỏ một nửa.","Chơi lại cả chuỗi","Chuỗi mới"],
-      en: ["One mix, three targets","Carry your mix forward. You can discard half.","Replay all three","New trio"],
-      ja: ["ひとつの絵の具、3つの目標","混ぜた色を次に使います。半分捨ててもOK。","最初から","新しい3色"],
-      zh: ["一盘三色","用现有混色继续调配，也可弃掉一半。","从头重玩","新一组"],
-      zht: ["一盤三色","沿用盤中顏色繼續調配，也可倒掉一半。","從頭重玩","新一組"],
-      ko: ["한 팔레트, 세 목표","섞은 색을 이어 쓰세요. 절반을 덜어도 됩니다.","처음부터","새 세트"],
-      es: ["Una mezcla, tres metas","Conserva la mezcla. Puedes retirar la mitad.","Repetir serie","Nueva serie"],
-      pt: ["Uma mistura, três alvos","Continue com a mistura. Pode retirar metade.","Repetir série","Nova série"],
-      fr: ["Un mélange, trois cibles","Gardez le mélange. Vous pouvez en retirer la moitié.","Rejouer la série","Nouvelle série"],
-      de: ["Eine Mischung, drei Ziele","Mische mit derselben Farbe weiter. Du kannst die Hälfte entfernen.","Serie wiederholen","Neue Serie"],
-      it: ["Una miscela, tre obiettivi","Conserva la miscela. Puoi toglierne metà.","Ripeti la serie","Nuova serie"],
-      ru: ["Одна смесь, три цели","Продолжайте с той же смесью. Можно убрать половину.","Начать заново","Новая серия"],
-      id: ["Satu campuran, tiga target","Lanjutkan dengan campuran yang sama. Boleh buang separuh.","Ulangi seri","Seri baru"],
-      th: ["สีผสมเดียว สามเป้าหมาย","ใช้สีที่ผสมต่อไป หรือแบ่งออกครึ่งหนึ่งได้","เริ่มชุดเดิมใหม่","ชุดใหม่"],
-      tr: ["Bir karışım, üç hedef","Aynı karışımla devam et. Yarısını atabilirsin.","Seriyi tekrarla","Yeni seri"]
+      vi: ["Chuỗi liên tục","Pha tiếp từ màu đang có trên khay. Có thể bỏ một nửa.","Chuỗi mới","Đích tiếp"],
+      en: ["Endless chain","Keep your mix to build the next shade. You can discard half.","New chain","Next target"],
+      ja: ["エンドレス連鎖","混ぜた色から次の色を作ろう。半分捨ててもOK。","新しい連鎖","次の目標"],
+      zh: ["无限接龙","用盘中现有混色继续调下一色，也可弃掉一半。","新接龙","下一目标"],
+      zht: ["無限接龍","沿用盤中混色繼續調下一色，也可倒掉一半。","新接龍","下一目標"],
+      ko: ["무한 연쇄","섞은 색을 이어서 다음 색을 만드세요. 절반 덜기 가능.","새 연쇄","다음 목표"],
+      es: ["Cadena infinita","Usa tu mezcla para el siguiente tono. Puedes retirar la mitad.","Nueva cadena","Siguiente meta"],
+      pt: ["Cadeia infinita","Use sua mistura para a próxima cor. Pode retirar metade.","Nova cadeia","Próximo alvo"],
+      fr: ["Chaîne infinie","Gardez le mélange pour la couleur suivante. Retrait moitié possible.","Nouvelle chaîne","Cible suivante"],
+      de: ["Endloskette","Mische aus deiner Farbe den nächsten Ton. Hälfte entfernen möglich.","Neue Kette","Nächstes Ziel"],
+      it: ["Catena infinita","Usa la tua miscela per il colore dopo. Puoi toglierne metà.","Nuova catena","Prossima meta"],
+      ru: ["Бесконечная цепь","Продолжайте с текущей смесью. Можно убрать половину.","Новая цепь","Следующая цель"],
+      id: ["Rantai tanpa batas","Lanjutkan dari campuran yang ada. Boleh buang separuh.","Rantai baru","Target berikut"],
+      th: ["ผสมต่อเนื่อง","ใช้สีในจานผสมต่อเป็นสีถัดไป แบ่งออกครึ่งหนึ่งได้","ชุดใหม่","เป้าหมายถัดไป"],
+      tr: ["Sonsuz zincir","Mevcut karışımdan yeni renge devam et. Yarısını atabilirsin.","Yeni zincir","Sonraki hedef"]
     };
     const chainText = () => chainLabels[getLang2()] || chainLabels.en;
     const createChain = () => createChainRound(state2.paints);
@@ -611,33 +871,69 @@
       chainToggle.setAttribute("aria-pressed", String(!!chain));
       chainProgress.hidden = !chain;
       if (!chain) return;
-      chainProgress.innerHTML = chain.targets.map((target, i) => {
+      const start = Math.max(0, chain.leg - 4);
+      const visible = chain.targets.slice(start, chain.leg + 1);
+      chainProgress.innerHTML = (start > 0 ? "<span>…</span>" : "") + visible.map((target, offset) => {
+        const i = start + offset;
         const score = chain.scores[i];
-        return `<span class="leg" aria-current="${i === chain.leg ? "step" : "false"}"><i style="background:${target.hex}"></i>${i+1}${score == null ? "" : " · "+score+"%"}</span>`;
+        return `<span class="leg" aria-current="${i === chain.leg ? "step" : "false"}"><i style="background:${target.hex}"></i>#${i + 1}${score == null ? "" : " · " + score + "%"}</span>`;
       }).join("");
-      if (chain.scores.length === 3) {
-        const avg = chain.scores.reduce((sum, score) => sum + score, 0) / 3;
-        chainProgress.append(mt2("avg") + " " + avg.toFixed(1) + "%");
+      const count = chain.scores.length;
+      if (count > 0) {
+        const avg = chain.scores.reduce((sum, score) => sum + score, 0) / count;
+        const bestLen = store.get("cm_chain_best", 0);
+        const bestTag = bestLen > 1 ? ` · 🏆 ${bestLen}` : "";
+        chainProgress.append(` ${mt2("avg")} ${avg.toFixed(1)}%${bestTag}`);
       }
       if (state2.revealed && chain.scores[chain.leg] != null) {
-        const pct = chain.scores.length === 3 ? chain.scores.reduce((a, b) => a + b, 0) / 3 : chain.scores[chain.leg];
-        chainProgress.append(" · " + matchComment(pct));
+        chainProgress.append(" · " + matchComment(chain.scores[chain.leg]));
       }
     }
     chainToggle.addEventListener("click", () => {
-      if (busy || pendingDrops || restoration || rescue) return;
+      if (busy || pendingDrops || restoration || rescue || blend) return;
       cancelAutoMix();
       pointer.down = false;
       chain = chain ? null : createChain();
       appEl.classList.toggle("chaining", !!chain);
       newRound();
     });
-    const getTarget = () => chain?.targets[chain.leg] || restoration || rescue || getStandardTarget();
+    const blendToggle = document.getElementById("blendToggle");
+    let blend = null;
+    const blendLabels = {
+      vi: ["Trộn 2 màu mẫu", "Đoán màu khi trộn 2 mẫu này rồi pha từ 9 lọ bên dưới"],
+      en: ["Two-color blend", "Imagine the blend of these two samples and mix it from the 9 paints"],
+      ja: ["2色ブレンド予想", "2色を混ぜた色を想像して、下の9色から作ろう"],
+      zh: ["双色盲混", "想象这两色混合后的颜色，用下方9罐颜料调出"],
+      zht: ["雙色盲混", "想像這兩色混合後的顏色，用下方9罐顏料調出"],
+      ko: ["두 색 섞기 추측", "두 색을 섞은 결과를 상상해 아래 9가지 물감으로 만드세요"],
+      es: ["Mezcla de dos colores", "Imagina la mezcla de ambos tonos y créala con los 9 botes"],
+      pt: ["Mistura de duas cores", "Imagine a mistura dessas duas cores e faça com os 9 potes"],
+      fr: ["Mélange de deux couleurs", "Imaginez le mélange de ces deux nuances et reproduisez-le"],
+      de: ["Zwei-Farben-Rätsel", "Stell dir die Mischung beider Farben vor und mische sie"],
+      it: ["Miscela di due colori", "Immagina il colore ottenuto mescolandoli e ricrealo"],
+      ru: ["Загадка двух цветов", "Представьте смесь этих двух цветов и подберите её"],
+      id: ["Tebak campur 2 warna", "Bayangkan hasil campuran dua warna ini lalu buat dari 9 cat"],
+      th: ["ทายสีผสม 2 สี", "จินตนาการสีที่ผสมได้จาก 2 สีนี้ แล้วผสมจาก 9 กระปุกด้านล่าง"],
+      tr: ["İki renk karışımı", "Bu iki rengin karışımını tahmin edip 9 boyadan oluştur"]
+    };
+    const blendText = () => blendLabels[getLang2()] || blendLabels.en;
+    const createBlend = () => createBlendRound(state2.paints);
+    if (blendToggle) {
+      blendToggle.addEventListener("click", () => {
+        if (busy || pendingDrops || restoration || rescue || chain) return;
+        cancelAutoMix();
+        pointer.down = false;
+        blend = blend ? null : createBlend();
+        appEl.classList.toggle("blending", !!blend);
+        newRound();
+      });
+    }
+    const getTarget = () => chain?.targets[chain.leg] || blend || restoration || rescue || getStandardTarget();
     const dropsLeft = () => startingDabs + rescueLimit - state2.totalDabs;
 
     const generateRescue = () => generateRescueRound(state2.paints, rescueLimit);
     rescueToggle.addEventListener("click", () => {
-      if (busy || pendingDrops) return;
+      if (busy || pendingDrops || restoration || chain || blend) return;
       cancelAutoMix();
       pointer.down = false;
       rescue = rescue ? null : generateRescue();
@@ -938,7 +1234,7 @@
       }
       retryBtn.textContent = chain ? chainText()[2] : mt2("again");
       const restoreWords = restoreCopy[getLang2()] || restoreCopy.en;
-      nextBtn.textContent = chain && chain.leg === 2
+      nextBtn.textContent = chain
         ? chainText()[3]
         : restoration
           ? (restoration.step === 0 ? (restoreWords[10] || "Next patch") : (restoreWords[12] || "New painting"))
@@ -991,6 +1287,10 @@
       renderChain();
       renderRestoration();
       renderSeasonButton();
+      if (blendToggle) {
+        blendToggle.textContent = blend ? "↩ " + rescueText()[1] : "🧪 " + blendText()[0];
+        blendToggle.setAttribute("aria-pressed", String(!!blend));
+      }
       rescueToggle.textContent = rescue ? "↩ " + rescueText()[1] : "🎨 " + rescueText()[0];
       rescueToggle.setAttribute("aria-pressed", String(!!rescue));
       rescueStatus.hidden = !rescue;
@@ -1001,9 +1301,27 @@
       const hintHtml = CONFIG.match.hint !== false
         ? `<button type="button" id="hintBtn">💡 ${esc(ht("btn"))}</button>`
         : "";
-      targetEl.innerHTML = `<i class="sq" style="background:${T0.hex}"></i><div class="tMain"><div class="lb">${mt2("make")}</div><div class="nm">${nm}</div><span class="hx" data-copy="${T0.hex}">${T0.hex}</span><div class="best">${customTag}${mt2("best")} ${T0.best != null ? T0.best + "%" : "—"}</div></div>${hintHtml}`;
+      if (blend) {
+        const ratioBadge = (r) => (blend.a.ratio !== blend.b.ratio || r > 1) ? `<span class="blendRatio">×${r}</span>` : "";
+        const aName = nameOf(blend.a.rgb)[getLang2()] || nameOf(blend.a.rgb).en;
+        const bName = nameOf(blend.b.rgb)[getLang2()] || nameOf(blend.b.rgb).en;
+        targetEl.innerHTML =
+          `<div class="tMain">` +
+            `<div class="lb">${esc(blendText()[0])}</div>` +
+            `<div class="blendPair">` +
+              `<i class="blendSwatch" style="background:${blend.a.hex}" title="${esc(aName)} (${blend.a.hex})">${ratioBadge(blend.a.ratio)}</i>` +
+              `<span class="blendOp">+</span>` +
+              `<i class="blendSwatch" style="background:${blend.b.hex}" title="${esc(bName)} (${blend.b.hex})">${ratioBadge(blend.b.ratio)}</i>` +
+              `<span class="blendOp">=</span>` +
+              `<span class="blendMystery">?</span>` +
+            `</div>` +
+            `<div class="best">${esc(blendText()[1])}</div>` +
+          `</div>${hintHtml}`;
+      } else {
+        targetEl.innerHTML = `<i class="sq" style="background:${T0.hex}"></i><div class="tMain"><div class="lb">${mt2("make")}</div><div class="nm">${nm}</div><span class="hx" data-copy="${T0.hex}">${T0.hex}</span><div class="best">${customTag}${mt2("best")} ${T0.best != null ? T0.best + "%" : "—"}</div></div>${hintHtml}`;
+      }
       if (chain) {
-        targetEl.querySelector(".lb").textContent = mt2("make") + " · " + (chain.leg + 1) + "/3";
+        targetEl.querySelector(".lb").textContent = mt2("make") + " · #" + (chain.leg + 1);
         targetEl.querySelector(".best").textContent = chainText()[1];
       }
       const hb = document.getElementById("hintBtn");
@@ -1178,7 +1496,10 @@
       const sc = scoreOf(T0.rgb, state2.current.rgb);
       if (chain) {
         chain.scores[chain.leg] = sc.pct;
+        const bestLen = store.get("cm_chain_best", 0);
+        if (chain.scores.length > bestLen) store.set("cm_chain_best", chain.scores.length);
         audio2.starSound(sc.pct >= 90 ? 2 : sc.pct >= 70 ? 1 : 0);
+        onScore(sc.pct, undefined, "chain");
         onSaveMixedColor(state2.current);
         renderTarget();
         return;
@@ -1189,6 +1510,7 @@
         divider.value = 50;
         renderRestoration();
         audio2.starSound(sc.pct >= 90 ? 2 : sc.pct >= 70 ? 1 : 0);
+        onScore(sc.pct, undefined, "restoration");
         onSaveMixedColor(state2.current);
         updateControls();
         layoutCanvas2();
@@ -1243,19 +1565,24 @@
           }, 400);
         }
       });
-      if (!rescue) {
+      if (rescue || blend) {
+        if (!T0.ranked) {
+          T0.ranked = true;
+          onScore(sc.pct, undefined, rescue ? "rescue" : "blend");
+        }
+      } else {
         const saved = store.get("cm_match_cur", null);
         if (saved?.roundId === T0.roundId && saved.ranked) T0.ranked = true;
         T0.best = Math.max(sc.pct, T0.best || 0, saved?.roundId === T0.roundId ? saved.best || 0 : 0);
-        if (!T0.custom && !T0.ranked) {
-          onScore(sc.pct, T0.roundId);
+        if (!T0.ranked) {
+          onScore(sc.pct, T0.custom ? undefined : T0.roundId, T0.custom ? "custom" : "match");
           T0.ranked = true;
         }
         store.set("cm_match_cur", T0);
       }
       drawLocalStats();
       onSaveMixedColor(state2.current);
-      if (!rescue) setTimeout(onPrepNext, 1200);
+      if (!rescue && !blend) setTimeout(onPrepNext, 1200);
       updateControls();
     }
     function newRound() {
@@ -1312,16 +1639,20 @@
       }
       if (chain) {
         if (!state2.revealed) return;
-        if (advanceStage && chain.leg < 2) {
+        if (advanceStage) {
           recipeActions.push("next");
+          const prevTarget = getTarget();
+          const baseCounts = Object.values(state2.counts).some((v) => v > 0) ? state2.counts : prevTarget.rec;
+          const nextTarget = extendChainTarget(baseCounts, state2.paints, prevTarget.rgb);
           chain.leg++;
+          chain.targets[chain.leg] = nextTarget;
           history = [];
           clearHint();
           hideResult();
           renderTarget();
           updateCoach();
         } else {
-          chain = advanceStage ? createChain() : { targets:chain.targets, leg:0, scores:[] };
+          chain = createChain();
           newRound();
         }
         return;
@@ -1336,6 +1667,7 @@
       dishBoxEl.style.opacity = ".4";
       setTimeout(() => {
         if (advanceStage && restoration) restoration = createRestoration((restoration.scene + 1) % RESTORE_SCENE_COUNT);
+        else if (advanceStage && blend) blend = createBlend();
         else if (advanceStage && rescue) rescue = generateRescue();
         else if (advanceStage) onNextStage();
         resEl.classList.remove("leave");
