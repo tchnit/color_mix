@@ -259,6 +259,8 @@ test("Extracted round generators (Rescue, Restoration, Chain) produce 100% valid
 
   const blend = CM.createBlendRound(paints);
   assert.ok(blend && blend.a && blend.b && blend.rgb && blend.rec);
+  assert.ok(Object.keys(blend.a.rec).length >= 2, "Blend sample A must be a mixed color (not a single jar)");
+  assert.ok(Object.keys(blend.b.rec).length >= 2, "Blend sample B must be a mixed color (not a single jar)");
   assert.equal(CM.isPerfectRecipe(blend.rgb, blend.rec, paints), true, "Blend target must be 100% achievable");
   assert.ok(CM.deltaE(blend.a.rgb, blend.b.rgb) >= 15, "Blend samples A and B should differ clearly");
 });

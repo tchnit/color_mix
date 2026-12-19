@@ -413,16 +413,20 @@
 
   function createBlendRound(paints) {
     const makeSample = () => {
-      const i1 = JAR_ORDER[Math.floor(Math.random() * JAR_ORDER.length)];
-      const single = Math.random() < 0.45;
-      const rec = { [i1]: 1 };
-      if (!single) {
-        const rest = JAR_ORDER.filter((i) => i !== i1);
-        const i2 = rest[Math.floor(Math.random() * rest.length)];
-        rec[i2] = 1;
+      for (let t = 0; t < 16; t++) {
+        const pool = [...JAR_ORDER];
+        const pick = () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        const k = Math.random() < 0.7 ? 2 : 3;
+        const rec = {};
+        for (let i = 0; i < k; i++) {
+          rec[pick()] = i === 0 && k === 2 && Math.random() < 0.35 ? 2 : 1;
+        }
+        const rgb = mixColors(rec, paints);
+        const notSingle = paints.every((p) => deltaE(rgb, p.rgb) >= 8);
+        if (notSingle || t === 15) {
+          return { rec, rgb, hex: toHex(rgb).toUpperCase() };
+        }
       }
-      const rgb = mixColors(rec, paints);
-      return { rec, rgb, hex: toHex(rgb).toUpperCase() };
     };
     let best = null;
     let bestScore = -1;
@@ -442,8 +446,8 @@
       if (minGap > bestScore) {
         bestScore = minGap;
         best = {
-          a: { rgb: a.rgb, hex: a.hex, ratio: ratioA },
-          b: { rgb: b.rgb, hex: b.hex, ratio: ratioB },
+          a: { rec: a.rec, rgb: a.rgb, hex: a.hex, ratio: ratioA },
+          b: { rec: b.rec, rgb: b.rgb, hex: b.hex, ratio: ratioB },
           rgb,
           rec,
           hex: toHex(rgb).toUpperCase()
@@ -452,13 +456,17 @@
       if (minGap >= 14) break;
     }
     if (best) return best;
-    const iA = JAR_ORDER[0];
-    const iB = JAR_ORDER[1];
-    const rec = { [iA]: 1, [iB]: 1 };
+    const recA = { [JAR_ORDER[0]]: 1, [JAR_ORDER[2]]: 1 };
+    const recB = { [JAR_ORDER[1]]: 1, [JAR_ORDER[5]]: 1 };
+    const rgbA = mixColors(recA, paints);
+    const rgbB = mixColors(recB, paints);
+    const rec = {};
+    for (const k in recA) rec[k] = (rec[k] || 0) + recA[k];
+    for (const k in recB) rec[k] = (rec[k] || 0) + recB[k];
     const rgb = mixColors(rec, paints);
     return {
-      a: { rgb: paints[iA].rgb, hex: paints[iA].hex.toUpperCase(), ratio: 1 },
-      b: { rgb: paints[iB].rgb, hex: paints[iB].hex.toUpperCase(), ratio: 1 },
+      a: { rec: recA, rgb: rgbA, hex: toHex(rgbA).toUpperCase(), ratio: 1 },
+      b: { rec: recB, rgb: rgbB, hex: toHex(rgbB).toUpperCase(), ratio: 1 },
       rgb,
       rec,
       hex: toHex(rgb).toUpperCase()
@@ -1309,11 +1317,11 @@
           `<div class="tMain">` +
             `<div class="lb">${esc(blendText()[0])}</div>` +
             `<div class="blendPair">` +
-              `<i class="blendSwatch" style="background:${blend.a.hex}" title="${esc(aName)} (${blend.a.hex})">${ratioBadge(blend.a.ratio)}</i>` +
+              `<div class="blendItem"><i class="blendSwatch" style="background:${blend.a.hex}" title="${esc(aName)} (${blend.a.hex})">${ratioBadge(blend.a.ratio)}</i><span class="blendName">${esc(aName)}</span></div>` +
               `<span class="blendOp">+</span>` +
-              `<i class="blendSwatch" style="background:${blend.b.hex}" title="${esc(bName)} (${blend.b.hex})">${ratioBadge(blend.b.ratio)}</i>` +
+              `<div class="blendItem"><i class="blendSwatch" style="background:${blend.b.hex}" title="${esc(bName)} (${blend.b.hex})">${ratioBadge(blend.b.ratio)}</i><span class="blendName">${esc(bName)}</span></div>` +
               `<span class="blendOp">=</span>` +
-              `<span class="blendMystery">?</span>` +
+              `<div class="blendItem"><span class="blendMystery">?</span><span class="blendName">?</span></div>` +
             `</div>` +
             `<div class="best">${esc(blendText()[1])}</div>` +
           `</div>${hintHtml}`;

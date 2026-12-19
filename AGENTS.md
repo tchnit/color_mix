@@ -483,3 +483,16 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
   - `node test.js`: **13/14 pass**, trong đó test `apps-script/Code.gs` **PASS (200ms)** (chỉ bài đo tốc độ `pickPaintsForHex("#00FF00")` chạy `876 ms` so với ngưỡng `400 ms`).
   - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, dựng đủ 9 lọ sơn.
 - Bàn giao — Đã hoàn tất. Chưa `git commit`/`push` và chưa deploy Apps Script theo đúng yêu cầu.
+
+
+**2026-12-19 14:27 UTC+7 · Antigravity · Đã xong · Nâng cấp chế độ "Trộn 2 màu mẫu": dùng màu pha (2–3 màu) và hiện tên màu bên dưới mỗi ô**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/match.js](./js/match.js): sửa `createBlendRound(paints)` để cả 2 mẫu A và B luôn được pha từ 2–3 lọ sơn khác nhau (không lấy màu đơn, tránh quá gần bất kỳ lọ đơn nào với `deltaE >= 8`), đồng thời cập nhật `renderTarget()` hiển thị tên màu (`.blendName`) ngay bên dưới từng ô màu mẫu và ô `?`.
+  - [css/match.css](./css/match.css): thêm `.blendItem`, `.blendName` căn thẳng hàng gọn gàng dưới `.blendSwatch`.
+  - [index.html](./index.html) & [match.html](./match.html): tăng `?v=20261219e`.
+  - [test.js](./test.js): bổ sung khẳng định `Object.keys(blend.a.rec).length >= 2` và `Object.keys(blend.b.rec).length >= 2`.
+- Kiểm tra —
+  - `node test.js`: **13/14 pass**, trong đó test `createBlendRound` **PASS (6ms)** (chỉ bài đo tốc độ `pickPaintsForHex("#00FF00")` chạy `875 ms` so với ngưỡng `400 ms`).
+  - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, dựng đủ 9 lọ sơn.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
