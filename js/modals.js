@@ -5,6 +5,9 @@
     CONFIG,
     JAR_ORDER,
     GLOSS_LABELS,
+    KNIFE_SIZES,
+    KNIFE_BLADE_SCALES,
+    KNIFE_SIZE_LABELS,
     LANGS,
     ABOUT,
     SEASONS,
@@ -45,9 +48,16 @@
       const sw = SEASON_SWATCHES[key];
       return `<i class="sdot" style="background:conic-gradient(${sw[0]} 0 33%,${sw[1]} 0 66%,${sw[2]} 0)"></i>`;
     }
+    const SEASON_THEME_LABELS = {
+      vi: "Chủ đề mùa", en: "Season theme", ja: "季節テーマ", zh: "季节主题", zht: "季節主題",
+      ko: "계절 테마", es: "Tema estacional", pt: "Tema sazonal", fr: "Thème saisonnier",
+      de: "Saisonthema", it: "Tema stagionale", ru: "Сезонная тема", id: "Tema musim",
+      th: "ธีมฤดูกาล", tr: "Mevsim teması"
+    };
+    const themeLabel = (lang2) => SEASON_THEME_LABELS[lang2] || SEASON_THEME_LABELS.en;
     function buttonHTML(current) {
       const lang2 = getLang2();
-      const label = current === "all" ? t2("palAll") : seasonName(current, lang2);
+      const label = current === "all" ? themeLabel(lang2) : seasonName(current, lang2);
       return `<button type="button" class="sselBtn${current === "all" ? "" : " on"}">${dotHTML(current)}<span>${label}</span><svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
     }
     function close() {
@@ -60,7 +70,7 @@
       const lang2 = getLang2();
       const { cur, cnt } = ctx;
       const fams = [[0, 3], [3, 6], [6, 9], [9, 12]];
-      pop.innerHTML = `<button type="button" data-s="all" class="sopt allopt${cur === "all" ? " on" : ""}">${dotHTML("all")}<span>${t2("palAll")}</span></button>` + fams.map(([a, b], fi) => {
+      pop.innerHTML = `<button type="button" data-s="all" class="sopt allopt${cur === "all" ? " on" : ""}">${dotHTML("all")}<span>${themeLabel(lang2)}</span></button>` + fams.map(([a, b], fi) => {
         const famKey = SEASON_FAMILIES[fi];
         const hasAny = SEASONS.slice(a, b).some((k) => cnt[k]);
         return `<div class="sfam"><button type="button" data-s="${famKey}" class="sopt sfamH${cur === famKey ? " on" : ""}${hasAny ? "" : " zero"}"><span class="sfi">${FAMILY_ICONS[fi]}</span><span>${seasonName(famKey, lang2)}</span><small>${t2("palAll")}</small></button>` + SEASONS.slice(a, b).map(
@@ -114,7 +124,7 @@
     function openFamilies(btn, ctx) {
       activeCtx = ctx;
       const lang2 = getLang2();
-      pop.innerHTML = `<button type="button" data-s="all" class="sopt allopt${ctx.cur === "all" ? " on" : ""}">${dotHTML("all")}<span>${t2("palAll")}</span></button>` + SEASON_FAMILIES.map(
+      pop.innerHTML = `<button type="button" data-s="all" class="sopt allopt${ctx.cur === "all" ? " on" : ""}">${dotHTML("all")}<span>${themeLabel(lang2)}</span></button>` + SEASON_FAMILIES.map(
         (k, i) => `<button type="button" data-s="${k}" class="sopt${ctx.cur === k ? " on" : ""}">${dotHTML(k)}<span>${FAMILY_ICONS[i]} ${seasonName(k, lang2)}</span></button>`
       ).join("");
       pop.hidden = false;
@@ -1443,6 +1453,95 @@
     return { open, close, paintButton };
   }
 
+  function createKnifeSizeController({ containers, knife, audio, getLang, onChange }) {
+    const STORAGE_KEY = "cm_knife_size";
+    const valid = (v) => KNIFE_SIZES.includes(v);
+    let size = 1;
+    let maxAllowed = null;
+    try {
+      const saved = Number(store.get(STORAGE_KEY, 1));
+      if (valid(saved)) size = saved;
+    } catch (_) {
+    }
+    const bars = (containers || []).filter(Boolean);
+    function label() {
+      const lang = getLang();
+      return KNIFE_SIZE_LABELS[lang] || KNIFE_SIZE_LABELS.en;
+    }
+    function applyScale() {
+      if (knife && knife.setBladeScale) {
+        knife.setBladeScale(KNIFE_BLADE_SCALES[size] || 1);
+      }
+    }
+    function render() {
+      const lbl = label();
+      for (const bar of bars) {
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", lbl);
+        bar.title = lbl;
+        if (!bar.children.length) {
+          bar.innerHTML = KNIFE_SIZES.map(
+            (s) => `<button type="button" data-size="${s}">${s}</button>`
+          ).join("");
+        }
+        bar.querySelectorAll("button[data-size]").forEach((btn) => {
+          const s = parseFloat(btn.dataset.size);
+          const on = s === size;
+          const over = maxAllowed !== null && s > maxAllowed + 1e-6;
+          btn.classList.toggle("on", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.disabled = over;
+          btn.title = `${lbl}: ×${s}`;
+        });
+      }
+    }
+    function setSize(v, silent = false) {
+      const n = Number(v);
+      if (!valid(n)) return;
+      if (maxAllowed !== null && n > maxAllowed + 1e-6) return;
+      size = n;
+      try {
+        store.set(STORAGE_KEY, size);
+      } catch (_) {
+      }
+      applyScale();
+      render();
+      if (!silent && audio) {
+        audio.wake();
+        audio.stickyClick(0.32 + Math.min(1, size * 0.25) * 0.22);
+      }
+      if (onChange) onChange(size);
+    }
+    function setMaxAllowed(cap) {
+      maxAllowed = cap === null || cap === undefined ? null : cap;
+      if (maxAllowed !== null && maxAllowed > 1e-6 && size > maxAllowed + 1e-6) {
+        const fit = [...KNIFE_SIZES].reverse().find((s) => s <= maxAllowed + 1e-6);
+        if (fit !== undefined) {
+          size = fit;
+          applyScale();
+          if (onChange) onChange(size);
+        }
+      }
+      render();
+    }
+    for (const bar of bars) {
+      bar.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-size]");
+        if (!btn || btn.disabled) return;
+        e.stopPropagation();
+        setSize(parseFloat(btn.dataset.size), false);
+      });
+    }
+    applyScale();
+    render();
+    return {
+      getSize: () => size,
+      setSize,
+      setMaxAllowed,
+      updateUI: render
+    };
+  }
+
   Object.assign(CM, {
     createSeasonPopover,
     createPaletteSheet,
@@ -1453,6 +1552,7 @@
     bindCopyDelegation,
     createGlossController,
     createBulkDeleteController,
-    createPhotoPicker
+    createPhotoPicker,
+    createKnifeSizeController
   });
 })(window.CM = window.CM || {});

@@ -156,8 +156,9 @@
       /**
        * Deposit a round 3D paint dab onto the field.
        */
-      deposit(paint2, gx, gy) {
-        const r = (11.5 + Math.random()) * SC * field2.dabScale;
+      deposit(paint2, gx, gy, amount = 1) {
+        const rScale = Math.sqrt(Math.max(0.15, amount));
+        const r = (11.5 + Math.random()) * SC * field2.dabScale * rScale;
         const ph = Math.random() * 6.28;
         const k1 = 0.012 + 0.01 * Math.random();
         const sw = Math.random() * 6.28;
@@ -195,8 +196,9 @@
       /**
        * Find a clean, non-overlapping spot inside the central oval for a new dab.
        */
-      pickSpot(pendingSpots, handedness) {
-        const r0 = 12 * SC * field2.dabScale;
+      pickSpot(pendingSpots, handedness, amount = 1) {
+        const rScale = Math.max(0.7, Math.min(1.3, Math.sqrt(Math.max(0.15, amount))));
+        const r0 = 12 * SC * field2.dabScale * rScale;
         const cx = field2.ovalCX();
         const cy = field2.ovalCY();
         const occAt = (gx, gy, rad) => {
@@ -281,8 +283,8 @@
       /**
        * Smudge paint along a knife stroke segment while conserving total paint mass.
        */
-      smudge(x0, y0, x1, y1, stirP, meanAbs, hasMean) {
-        const rad = 11 * SC;
+      smudge(x0, y0, x1, y1, stirP, meanAbs, hasMean, radScale = 1) {
+        const rad = 11 * SC * radScale;
         const ya = Math.max(0, Math.floor(Math.min(y0, y1) - rad - 6));
         const yb = Math.min(field2.NY, Math.ceil(Math.max(y0, y1) + rad + 6));
         const s0 = ya * N;
@@ -764,6 +766,11 @@
   function createKnifeController(knifeEl, kPaintEl, canvasEl2, opts = {}) {
     const gripY = opts.gripY ?? GRIP_Y;
     const scaleFactor = opts.scaleFactor ?? 0.62;
+    const baseBlade = opts.baseBlade ?? 1;
+    const bladeGrp = knifeEl.querySelector("#kBladeGrp");
+    const bodyGrp = knifeEl.querySelector("#kBodyGrp");
+    let targetBlade = opts.bladeScale ?? 1;
+    let appliedBlade = -1;
     const state2 = {
       x: 0,
       y: 0,
@@ -773,17 +780,39 @@
       color: "#888888",
       vx: 0,
       ready: false,
-      ov: null
+      ov: null,
+      bladeScale: targetBlade
     };
+    function applyBladeTransform(k) {
+      if (!bladeGrp && !bodyGrp) return;
+      if (Math.abs(k - appliedBlade) < 1e-4) return;
+      appliedBlade = k;
+      if (bladeGrp) {
+        bladeGrp.setAttribute("transform", `translate(0,2) scale(${(baseBlade * k).toFixed(4)}) translate(0,-2)`);
+      }
+      if (bodyGrp) {
+        const dy = baseBlade * (k - 1) * 92;
+        bodyGrp.setAttribute("transform", `translate(0,${dy.toFixed(2)})`);
+      }
+    }
+    function setBladeScale(s) {
+      if (!Number.isFinite(s) || s <= 0) return;
+      targetBlade = s;
+      if (!state2.ready) {
+        state2.bladeScale = s;
+        applyBladeTransform(s);
+      }
+    }
+    function getBladeScale() {
+      return targetBlade;
+    }
+    applyBladeTransform(state2.bladeScale);
     function scale(S) {
       return S * scaleFactor / 270;
     }
-    function tipFrom(fx, fy, ang, S, CW, CH) {
-      const a = ang * Math.PI / 180;
-      // Bring the painted tip to the pointer at the rim for precise swatch comparison.
-      const inset = Math.max(0, Math.min(fx, CW - fx, fy, CH - fy));
-      const d = Math.min((gripY - 2) * scale(S), inset / 2);
-      return [fx + Math.sin(a) * d, fy - Math.cos(a) * d];
+    function tipFrom(fx, fy) {
+      // Keep the knife blade tip anchored directly at the cursor/touch point.
+      return [fx, fy];
     }
     function restPos(HS) {
       const r = canvasEl2.getBoundingClientRect();
@@ -837,6 +866,9 @@
         pointer.y < 0 || pointer.y >= r.height);
       kPaintEl.setAttribute("opacity", comparing ? "1" : (state2.paint * 0.95).toFixed(2));
       const s2 = sc * (1 + state2.lift * 0.04);
+      state2.bladeScale += (targetBlade - state2.bladeScale) * 0.25;
+      if (Math.abs(targetBlade - state2.bladeScale) < 0.002) state2.bladeScale = targetBlade;
+      applyBladeTransform(state2.bladeScale);
       knifeEl.style.transform = `translate(${state2.x}px,${state2.y}px) rotate(${state2.ang}deg) scale(${s2 * HS},${s2}) translate(-30px,-2px)`;
       if (!state2.ready && r.width > 0) {
         state2.ready = true;
@@ -857,7 +889,9 @@
       scale,
       tipFrom,
       update,
-      resetPaint
+      resetPaint,
+      setBladeScale,
+      getBladeScale
     };
   }
 
@@ -865,10 +899,14 @@
     let AC = null;
     let master = null;
     let outGain = null;
+    let stirBed = null;
     const clickBufs = [];
+    const peelBufs = [];
     const dabBufs = [];
     const diceBufs = [];
-    let clickAcc = 0;
+    let peelAcc = 0;
+    let lastSpeed = 0;
+    let panPhase = 0;
     let lastT = performance.now();
     try {
       if (navigator.audioSession) navigator.audioSession.type = "ambient";
@@ -884,6 +922,14 @@
     function isSoundOn() {
       return !isMuted();
     }
+    function quietStirBed(tc = 0.025) {
+      if (!stirBed || !AC) return;
+      const t2 = AC.currentTime;
+      stirBed.pasteGain.gain.cancelScheduledValues(t2);
+      stirBed.bladeGain.gain.cancelScheduledValues(t2);
+      stirBed.pasteGain.gain.setTargetAtTime(0, t2, tc);
+      stirBed.bladeGain.gain.setTargetAtTime(0, t2, tc);
+    }
     function setSound(on) {
       try {
         localStorage.setItem("cm_sound", on ? "on" : "off");
@@ -891,6 +937,7 @@
       }
       if (outGain && AC) {
         const t2 = AC.currentTime;
+        if (!on) quietStirBed(0.01);
         outGain.gain.cancelScheduledValues(t2);
         outGain.gain.setTargetAtTime(on ? 0.9 : 0, t2, 0.015);
         if (on) {
@@ -955,7 +1002,7 @@
         const t2 = i / sr;
         const env = t2 < o.att ? t2 / o.att : o.a1 * Math.exp(-(t2 - o.att) / o.t1) + (1 - o.a1) * Math.exp(-(t2 - o.att) / o.t2);
         let w = Math.random() * 2 - 1;
-        if (Math.random() < o.spk * Math.exp(-t2 / 4e-3)) w *= 3;
+        if (Math.random() < o.spk * Math.exp(-t2 / 5e-3)) w *= 2.4;
         let v = bq(lp2, bq(lp1, bq(hp2, bq(hp1, w))));
         let b = 0;
         for (const f of bands) b += bq(f, w);
@@ -970,6 +1017,84 @@
       }
       return buf;
     }
+    // Seamless looping pink-ish noise buffer for realistic viscous paint smear & blade glide
+    function makePinkNoiseBuf(sr, dur) {
+      const n = Math.floor(sr * dur);
+      const buf = AC.createBuffer(1, n, sr);
+      const out = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      let pk = 0;
+      for (let i = 0; i < n; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        const v = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+        b6 = white * 0.115926;
+        out[i] = v;
+        pk = Math.max(pk, Math.abs(v));
+      }
+      const inv = pk ? 0.9 / pk : 1;
+      for (let i = 0; i < n; i++) out[i] *= inv;
+      // Short loop crossfade so playback never clicks at seam
+      const cf = Math.min(Math.floor(sr * 0.04), Math.floor(n / 8));
+      for (let i = 0; i < cf; i++) {
+        const a = i / cf;
+        out[i] = out[i] * a + out[n - cf + i] * (1 - a);
+      }
+      return buf;
+    }
+    function buildStirBed(sr) {
+      const noiseBuf = makePinkNoiseBuf(sr, 2.2);
+
+      // Layer A: Thick oil/acrylic paste shear (warm low-mid body)
+      const pasteSrc = AC.createBufferSource();
+      pasteSrc.buffer = noiseBuf;
+      pasteSrc.loop = true;
+      const pasteHP = AC.createBiquadFilter();
+      pasteHP.type = "highpass";
+      pasteHP.frequency.value = 85;
+      pasteHP.Q.value = 0.7;
+      const pasteLP = AC.createBiquadFilter();
+      pasteLP.type = "lowpass";
+      pasteLP.frequency.value = 320;
+      pasteLP.Q.value = 1.1;
+      const pastePeak = AC.createBiquadFilter();
+      pastePeak.type = "peaking";
+      pastePeak.frequency.value = 380;
+      pastePeak.Q.value = 1.2;
+      pastePeak.gain.value = 4.5;
+      const pasteGain = AC.createGain();
+      pasteGain.gain.value = 0;
+
+      // Layer B: Flat steel palette knife gliding over glass/porcelain slab
+      const bladeSrc = AC.createBufferSource();
+      bladeSrc.buffer = noiseBuf;
+      bladeSrc.loop = true;
+      const bladeBP = AC.createBiquadFilter();
+      bladeBP.type = "bandpass";
+      bladeBP.frequency.value = 1350;
+      bladeBP.Q.value = 1.3;
+      const bladeGain = AC.createGain();
+      bladeGain.gain.value = 0;
+
+      const panNode = AC.createStereoPanner ? AC.createStereoPanner() : null;
+      if (panNode) {
+        panNode.pan.value = 0;
+        pasteSrc.connect(pasteHP).connect(pasteLP).connect(pastePeak).connect(pasteGain).connect(panNode);
+        bladeSrc.connect(bladeBP).connect(bladeGain).connect(panNode);
+        panNode.connect(master);
+      } else {
+        pasteSrc.connect(pasteHP).connect(pasteLP).connect(pastePeak).connect(pasteGain).connect(master);
+        bladeSrc.connect(bladeBP).connect(bladeGain).connect(master);
+      }
+      pasteSrc.start(AC.currentTime, 0);
+      bladeSrc.start(AC.currentTime, 0.93);
+      return { pasteLP, pastePeak, pasteGain, bladeBP, bladeGain, panNode };
+    }
     function init() {
       if (isMuted()) return null;
       if (AC) return AC;
@@ -981,28 +1106,47 @@
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         AC = new AudioCtx();
         master = AC.createDynamicsCompressor();
-        master.threshold.value = -10;
-        master.ratio.value = 3;
-        master.attack.value = 5e-4;
+        master.threshold.value = -12;
+        master.ratio.value = 3.2;
+        master.attack.value = 8e-4;
+        master.release.value = 0.08;
         const mg = AC.createGain();
         outGain = mg;
         mg.gain.value = isMuted() ? 0 : 0.9;
         master.connect(mg).connect(AC.destination);
         const sr = AC.sampleRate;
         const R = (a, b) => a + Math.random() * (b - a);
-        for (let k = 0; k < 16; k++) {
+        // Softer tactile UI ticks (warmer than old 8-15kHz clicks)
+        for (let k = 0; k < 10; k++) {
           clickBufs.push(
-            synth(sr, 0.04, {
-              hp: R(1900, 2400),
-              lp: R(16500, 17800),
-              att: 4e-4,
-              a1: R(0.68, 0.8),
-              t1: R(18e-4, 26e-4),
-              t2: R(7e-3, 0.011),
-              spk: R(0.1, 0.25),
-              peaks: [R(7900, 8700), R(10300, 11600), R(12800, 14800)],
-              q: R(3, 6),
-              bmix: R(0.4, 0.8)
+            synth(sr, 0.038, {
+              hp: R(700, 1050),
+              lp: R(4200, 5600),
+              att: 1.2e-3,
+              a1: R(0.6, 0.78),
+              t1: R(3e-3, 5e-3),
+              t2: R(10e-3, 0.015),
+              spk: R(0.05, 0.14),
+              peaks: [R(1200, 1650), R(2400, 3200)],
+              q: R(2.2, 3.8),
+              bmix: R(0.4, 0.65)
+            })
+          );
+        }
+        // Wet viscous suction/fold micro-pops when blade lifts thick paint
+        for (let k = 0; k < 12; k++) {
+          peelBufs.push(
+            synth(sr, 0.068, {
+              hp: R(240, 420),
+              lp: R(2600, 4200),
+              att: R(2.2e-3, 4.5e-3),
+              a1: R(0.55, 0.75),
+              t1: R(8e-3, 14e-3),
+              t2: R(22e-3, 38e-3),
+              spk: R(0.06, 0.16),
+              peaks: [R(680, 1280), R(1650, 2550)],
+              q: R(2.6, 4.8),
+              bmix: R(0.55, 0.9)
             })
           );
         }
@@ -1022,24 +1166,27 @@
           }
           diceBufs.push(b);
         }
+        // Damp heavy paint splat bursts for dollop drop
         for (let k = 0; k < 6; k++) {
           dabBufs.push(
-            synth(sr, 0.05, {
-              hp: R(700, 1e3),
-              lp: R(11e3, 13e3),
-              att: 5e-4,
-              a1: 0.7,
-              t1: R(22e-4, 3e-3),
-              t2: R(9e-3, 0.013),
-              spk: 0.2,
-              peaks: [R(3e3, 4200), R(8e3, 9500)],
-              q: 4,
-              bmix: 0.5
+            synth(sr, 0.085, {
+              hp: R(220, 380),
+              lp: R(2800, 4200),
+              att: 3e-3,
+              a1: 0.65,
+              t1: R(10e-3, 16e-3),
+              t2: R(28e-3, 44e-3),
+              spk: 0.1,
+              peaks: [R(550, 950), R(1400, 2100)],
+              q: 2.8,
+              bmix: 0.7
             })
           );
         }
+        stirBed = buildStirBed(sr);
       } catch (_) {
         AC = null;
+        stirBed = null;
       }
       return AC;
     }
@@ -1067,16 +1214,40 @@
       node.connect(master);
       s.start(when || a.currentTime);
     }
-    function stickyClick(gain = 0.5, when) {
-      playBuf(pick(clickBufs), gain, 0.95 + Math.random() * 0.1, when, (Math.random() - 0.5) * 0.3);
+    function stickyClick(gain = 0.45, when) {
+      playBuf(pick(clickBufs), gain, 0.92 + Math.random() * 0.16, when, (Math.random() - 0.5) * 0.3);
     }
+    function wetPeelPop(gain = 0.32, when, pan = 0) {
+      playBuf(pick(peelBufs), gain, 0.84 + Math.random() * 0.32, when, pan);
+    }
+    // Realistic heavy acrylic/oil paint dollop plop on a glass/porcelain slab
     function dabSound() {
       const a = init();
       if (!a) return;
       const t0 = a.currentTime;
-      playBuf(pick(dabBufs), 0.7, 1, t0, (Math.random() - 0.5) * 0.2);
-      stickyClick(0.55, t0 + 0.06 + Math.random() * 0.012);
-      stickyClick(0.4, t0 + 0.125 + Math.random() * 0.015);
+      const pan = (Math.random() - 0.5) * 0.28;
+      // Soft thick fluid plop (warm descending sine body)
+      const osc = a.createOscillator();
+      const og = a.createGain();
+      osc.type = "sine";
+      const startF = 205 + Math.random() * 55;
+      osc.frequency.setValueAtTime(startF, t0);
+      osc.frequency.exponentialRampToValueAtTime(78 + Math.random() * 22, t0 + 0.075);
+      og.gain.setValueAtTime(1e-4, t0);
+      og.gain.linearRampToValueAtTime(0.24, t0 + 0.006);
+      og.gain.exponentialRampToValueAtTime(1e-4, t0 + 0.095);
+      let nd = osc.connect(og);
+      if (a.createStereoPanner) {
+        const p = a.createStereoPanner();
+        p.pan.value = pan;
+        nd = nd.connect(p);
+      }
+      nd.connect(master);
+      osc.start(t0);
+      osc.stop(t0 + 0.11);
+      // Damp paste spread + tiny soft settle
+      playBuf(pick(dabBufs), 0.42, 0.92 + Math.random() * 0.16, t0 + 0.004, pan);
+      wetPeelPop(0.2, t0 + 0.068 + Math.random() * 0.025, pan);
     }
     function bell(f, when, gain, dur) {
       const a = init();
@@ -1117,29 +1288,42 @@
       bell(1760, a.currentTime + 0.01, 0.08, 0.5);
       bell(2217, a.currentTime + 0.09, 0.06, 0.6);
     }
+    // Realistic flat steel palette knife scraping paint off a glass slab
     function scrapeSound() {
       const a = init();
       if (!a) return;
       const t2 = a.currentTime + 0.01;
-      const d = 0.26;
+      const d = 0.29;
       const n = Math.floor(a.sampleRate * d);
       const b = a.createBuffer(1, n, a.sampleRate);
       const x = b.getChannelData(0);
+      let lp = 0;
       for (let i = 0; i < n; i++) {
         const tt = i / a.sampleRate;
-        x[i] = (Math.random() * 2 - 1) * (0.55 + 0.45 * Math.sin(tt * 2 * Math.PI * 38)) * Math.min(1, tt / 0.015) * Math.exp(-tt * 7);
+        const w = Math.random() * 2 - 1;
+        lp += (w - lp) * 0.28;
+        const att = Math.min(1, tt / 0.02);
+        const rel = Math.exp(-tt * 5.8);
+        x[i] = lp * (0.72 + 0.28 * Math.sin(tt * 2 * Math.PI * 19)) * att * rel;
       }
       const s = a.createBufferSource();
       s.buffer = b;
-      const f = a.createBiquadFilter();
-      f.type = "bandpass";
-      f.Q.value = 2.2;
-      f.frequency.setValueAtTime(2600, t2);
-      f.frequency.exponentialRampToValueAtTime(900, t2 + d);
-      const g = a.createGain();
-      g.gain.value = 0.5;
-      s.connect(f).connect(g).connect(master);
+      const bp = a.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.Q.value = 1.9;
+      bp.frequency.setValueAtTime(2200, t2);
+      bp.frequency.exponentialRampToValueAtTime(540, t2 + d);
+      const body = a.createBiquadFilter();
+      body.type = "lowpass";
+      body.frequency.value = 520;
+      const gEdge = a.createGain();
+      gEdge.gain.value = 0.55;
+      const gBody = a.createGain();
+      gBody.gain.value = 0.42;
+      s.connect(bp).connect(gEdge).connect(master);
+      s.connect(body).connect(gBody).connect(master);
       s.start(t2);
+      wetPeelPop(0.18, t2 + d * 0.72, 0.15);
     }
     function whooshSound(dir) {
       const a = init();
@@ -1242,20 +1426,48 @@
       stickyClick(0.6);
     }
     function stirAudio(now, pointer) {
-      const dt = Math.min(0.1, (now - lastT) / 1e3);
+      const dt = Math.min(0.1, Math.max(0.001, (now - lastT) / 1e3));
       lastT = now;
-      if (!AC || !pointer.down) return;
-      if (now - pointer.lastMove > 70) pointer.speed *= 0.6;
-      if (pointer.touch < 0.5 || pointer.speed < 0.15) {
-        clickAcc = Math.min(clickAcc, 0.6);
+      if (!AC || !stirBed || isMuted()) return;
+      if (now - pointer.lastMove > 80) pointer.speed *= 0.55;
+      const active = pointer.down && AC.state === "running" && pointer.touch >= 0.35 && pointer.speed >= 0.08;
+      if (!active) {
+        quietStirBed(0.035);
+        peelAcc = Math.min(peelAcc, 0.35);
+        lastSpeed *= 0.7;
         return;
       }
-      const rate = Math.min(16.5, 9 + pointer.speed * 1.6);
-      clickAcc += rate * dt;
-      while (clickAcc >= 1) {
-        clickAcc -= 1 + (Math.random() - 0.5) * 0.35;
-        const amp = (0.7 + Math.random() * 0.5) * Math.min(1, 0.55 + pointer.touch / 6);
-        stickyClick(0.6 * amp, AC.currentTime + Math.random() * 8e-3);
+      const t2 = AC.currentTime;
+      const spd = Math.min(1, pointer.speed / 7.5);
+      const thick = Math.min(1, (pointer.touch - 0.3) / 6.5);
+      const surge = Math.max(0, pointer.speed - lastSpeed);
+      lastSpeed = pointer.speed;
+
+      // Subtle slow stereo sway mimicking circular palette knife strokes
+      panPhase += dt * (2.6 + spd * 5.2);
+      const pan = Math.sin(panPhase) * (0.14 + spd * 0.22);
+
+      // Layer A: Thick buttery paint paste shear (louder & deeper on heavy paint)
+      const pasteCut = 230 + spd * 480 + thick * 140;
+      const pasteLvl = (0.14 + spd * 0.28) * (0.55 + thick * 0.55);
+      stirBed.pasteLP.frequency.setTargetAtTime(pasteCut, t2, 0.03);
+      stirBed.pastePeak.frequency.setTargetAtTime(300 + thick * 130 + spd * 90, t2, 0.04);
+      stirBed.pasteGain.gain.setTargetAtTime(pasteLvl, t2, 0.025);
+
+      // Layer B: Thin flat steel palette knife gliding over glass/porcelain
+      const bladeFreq = 1050 + spd * 1450;
+      const bladeLvl = (0.02 + spd * 0.11) * (0.7 + thick * 0.35);
+      stirBed.bladeBP.frequency.setTargetAtTime(bladeFreq, t2, 0.028);
+      stirBed.bladeGain.gain.setTargetAtTime(bladeLvl, t2, 0.025);
+      if (stirBed.panNode) stirBed.panNode.pan.setTargetAtTime(pan, t2, 0.04);
+
+      // Sparse organic wet fold / suction peel micro-pops on thick paint or stroke surges
+      const popRate = 1.8 + spd * 4.2 + (surge > 0.6 ? 2.5 : 0);
+      peelAcc += popRate * dt * (0.4 + thick * 0.7);
+      if (peelAcc >= 1) {
+        peelAcc -= 1 + Math.random() * 0.55;
+        const popGain = (0.14 + Math.random() * 0.14) * (0.45 + thick * 0.6) * (0.6 + spd * 0.4);
+        wetPeelPop(popGain, t2 + Math.random() * 0.014, pan);
       }
     }
     ["pointerdown", "touchend", "click"].forEach((ev) => {

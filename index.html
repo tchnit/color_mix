@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <link rel="icon" href="./favicon.ico" type="image/x-icon" />
-  <title>Colormixing</title>
-  <meta name="description" content="Mix paints with a palette knife and find the name of every color you make. Palettes, HEX copy, 15 languages." />
-  <meta name="theme-color" content="#ffffff" />
-  <link rel="stylesheet" href="./css/base.css?v=20261219e" />
-  <link rel="stylesheet" href="./css/mix.css?v=20261219e" />
-  <link rel="stylesheet" href="./css/studio.css?v=20261219e" />
+  <title>Color Mix Atelier — Free Mix</title>
+  <meta name="description" content="Mix paints with a palette knife on a drafting bench. Palettes, HEX copy, 15 languages." />
+  <meta name="theme-color" content="#e1e6e2" />
+  <link rel="stylesheet" href="./css/base.css?v=20261219m" />
+  <link rel="stylesheet" href="./css/mix.css?v=20261219m" />
+  <link rel="stylesheet" href="./css/studio.css?v=20261219m" />
 </head>
-<body class="cm-loading">
+<body class="cm-loading at-page at-mix">
   <!-- Palette management bottom sheet -->
   <div id="palSheet">
     <div class="ps">
@@ -31,45 +31,62 @@
   <!-- Toast notification -->
   <div id="toast"></div>
 
-  <!-- Main mixing screen -->
-  <div id="app">
-    <header>
-      <nav class="modeNav" aria-label="Game mode"><span data-mode="mix" aria-current="page">Mix</span><a data-mode="match" href="./match.html">Match</a></nav>
-      <button type="button" class="pill" id="bookBtn">📖 <span data-t="book"></span></button>
-      <button type="button" class="pill cfMenuBtn" id="mixMenuBtn" aria-haspopup="menu" aria-expanded="false"></button>
-    </header>
-    <div id="dishWrap">
-      <div id="dishBox">
-        <canvas id="dish"></canvas>
-
-        <div id="nameCard" class="colorResult">
-          <div id="ncSw"></div>
-          <div id="ncInfo">
-            <div id="ncName" class="resultName"></div>
-            <button type="button" id="ncHex" class="resultHex"></button>
-            <div id="ncSeason"></div>
-            <div id="ncComment" class="resultComment"></div>
-          </div>
-          <button type="button" id="ncShare" title="Challenge link" aria-label="Challenge link">🔗</button>
-          <button type="button" id="ncFav">♡</button>
+  <!-- Main mixing workbench (2-column split on desktop) -->
+  <div id="app" class="atWorkbench">
+    <aside class="atRail">
+      <header class="atHeader">
+        <div class="atBrand">
+          <span class="atMark" aria-hidden="true"></span>
+          <nav class="modeNav" aria-label="Game mode">
+            <span data-mode="mix" aria-current="page">Mix</span>
+            <a data-mode="match" href="./match.html">Match</a>
+          </nav>
         </div>
+        <div class="atHeadActions">
+          <button type="button" class="pill" id="bookBtn">📖 <span data-t="book"></span></button>
+          <button type="button" class="pill cfMenuBtn" id="mixMenuBtn" aria-haspopup="menu" aria-expanded="false"></button>
+        </div>
+      </header>
 
-        <button type="button" class="pill" id="glossBtn" aria-pressed="true"></button>
+      <section class="atPanel atFormulaPanel">
+        <div id="msg"></div>
+        <div id="jars"></div>
+      </section>
 
-        <div id="coach">
-          <div class="swirl"></div>
-          <span id="coachTxt"></span>
+      <div id="controls" class="atActions">
+        <button type="button" class="btn main" id="autoMixBtn"></button>
+        <button type="button" class="btn ghost hide" id="editBtn"></button>
+        <button type="button" class="btn main" id="washBtn"></button>
+      </div>
+    </aside>
+
+    <main class="atStage">
+      <div id="dishWrap">
+        <div id="dishBox">
+          <canvas id="dish"></canvas>
+
+          <div id="nameCard" class="colorResult">
+            <div id="ncSw"></div>
+            <div id="ncInfo">
+              <div id="ncName" class="resultName"></div>
+              <button type="button" id="ncHex" class="resultHex"></button>
+              <div id="ncSeason"></div>
+              <div id="ncComment" class="resultComment"></div>
+            </div>
+            <button type="button" id="ncShare" title="Challenge link" aria-label="Challenge link">🔗</button>
+            <button type="button" id="ncFav">♡</button>
+          </div>
+
+          <div class="knifeSizeBar" id="knifeSizeBar"></div>
+          <button type="button" class="pill" id="glossBtn" aria-pressed="true"></button>
+
+          <div id="coach">
+            <div class="swirl"></div>
+            <span id="coachTxt"></span>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div id="msg"></div>
-    <div id="jars"></div>
-    <div id="controls">
-      <button type="button" class="btn main" id="autoMixBtn"></button>
-      <button type="button" class="btn ghost hide" id="editBtn"></button>
-      <button type="button" class="btn main" id="washBtn"></button>
-    </div>
+    </main>
   </div>
 
   <!-- Palette knife SVG -->
@@ -136,77 +153,93 @@
           <path d="M-5,146C-7,160 -7.4,178 -6.6,200C-6,226 -6.4,246 -5.4,258C-4.4,266 4.4,266 5.4,258C6.4,246 6,226 6.6,200C7.4,178 7,160 5,146Z" />
         </clipPath>
       </defs>
-      <!-- blade -->
-      <path d="M0,2C9,14 17,40 15.5,62C14.5,76 6,88 2.2,94L-2.2,94C-6,88 -14.5,76 -15.5,62C-17,40 -9,14 0,2Z" fill="url(#kBlade)" />
-      <g clip-path="url(#kClip)">
-        <rect x="-20" y="0" width="40" height="96" fill="url(#kSheen)" />
-        <path id="kPaint" d="M-20 0 H20 V38 C 12 44 6 33 -2 41 C -9 47 -14 37 -20 43 Z" fill="#888" opacity="0" />
-        <path d="M0,8 C-.6,34 -.6,66 0,92" stroke="rgba(40,46,52,.35)" stroke-width=".7" fill="none" />
-        <path d="M.9,8 C.4,34 .4,66 .9,92" stroke="rgba(255,255,255,.55)" stroke-width=".5" fill="none" />
-        <path d="M-9,30 L-6,58 M7,44 L9,70 M-4,70 L-3.4,82" stroke="rgba(255,255,255,.18)" stroke-width=".35" />
+      <g id="kBladeGrp">
+        <path d="M0,2C9,14 17,40 15.5,62C14.5,76 6,88 2.2,94L-2.2,94C-6,88 -14.5,76 -15.5,62C-17,40 -9,14 0,2Z" fill="url(#kBlade)" />
+        <g clip-path="url(#kClip)">
+          <rect x="-20" y="0" width="40" height="96" fill="url(#kSheen)" />
+          <path id="kPaint" d="M-20 0 H20 V38 C 12 44 6 33 -2 41 C -9 47 -14 37 -20 43 Z" fill="#888" opacity="0" />
+          <path d="M0,8 C-.6,34 -.6,66 0,92" stroke="rgba(40,46,52,.35)" stroke-width=".7" fill="none" />
+          <path d="M.9,8 C.4,34 .4,66 .9,92" stroke="rgba(255,255,255,.55)" stroke-width=".5" fill="none" />
+          <path d="M-9,30 L-6,58 M7,44 L9,70 M-4,70 L-3.4,82" stroke="rgba(255,255,255,.18)" stroke-width=".35" />
+        </g>
+        <path d="M0,2C9,14 17,40 15.5,62C14.5,76 6,88 2.2,94L-2.2,94C-6,88 -14.5,76 -15.5,62C-17,40 -9,14 0,2Z" fill="none" stroke="url(#kEdge)" stroke-width=".9" />
       </g>
-      <path d="M0,2C9,14 17,40 15.5,62C14.5,76 6,88 2.2,94L-2.2,94C-6,88 -14.5,76 -15.5,62C-17,40 -9,14 0,2Z" fill="none" stroke="url(#kEdge)" stroke-width=".9" />
-      <!-- cranked neck -->
-      <path d="M-1.9,93 C-2.2,104 -2.6,112 -3.2,118 C-3.6,123 -3.4,127 -2.8,131 L2.8,131 C3.4,127 3.6,123 3.2,118 C2.6,112 2.2,104 1.9,93 Z" fill="url(#kRod)" />
-      <ellipse cx="0" cy="117" rx="3.3" ry="1.4" fill="rgba(255,255,255,.35)" />
-      <!-- ferrule -->
-      <path d="M-5.6,129 L5.6,129 L5.2,147 L-5.2,147 Z" fill="url(#kFerr)" />
-      <rect x="-5.7" y="132" width="11.4" height="1" fill="rgba(30,34,38,.45)" />
-      <rect x="-5.5" y="135.5" width="11" height=".6" fill="rgba(255,255,255,.6)" />
-      <rect x="-5.4" y="142" width="10.8" height="1" fill="rgba(30,34,38,.45)" />
-      <!-- handle -->
-      <path d="M-5,146C-7,160 -7.4,178 -6.6,200C-6,226 -6.4,246 -5.4,258C-4.4,266 4.4,266 5.4,258C6.4,246 6,226 6.6,200C7.4,178 7,160 5,146Z" fill="url(#kWood)" />
-      <g clip-path="url(#kHandleClip)" fill="none" stroke-linecap="round">
-        <path d="M-3.8,150 C-4.6,180 -2.8,210 -3.6,262" stroke="rgba(25,10,4,.45)" stroke-width=".5" />
-        <path d="M-1.6,148 C-2.4,170 -.6,196 -1.8,230 C-2.2,244 -1.2,254 -1.6,264" stroke="rgba(25,10,4,.35)" stroke-width=".4" />
-        <path d="M2.2,148 C1.4,176 3.2,204 2,236 C1.6,250 2.6,258 2.2,264" stroke="rgba(25,10,4,.4)" stroke-width=".45" />
-        <path d="M4.4,152 C3.8,182 5.2,214 4.2,262" stroke="rgba(25,10,4,.3)" stroke-width=".4" />
-        <ellipse cx="0.6" cy="196" rx="1.6" ry="5" stroke="rgba(25,10,4,.35)" stroke-width=".35" />
-        <path d="M-3.4,152 C-4.2,184 -3.6,226 -3,258" stroke="url(#kGloss)" stroke-width="2.4" opacity=".9" />
-        <path d="M3.6,160 C4.2,190 4,224 3.6,250" stroke="rgba(255,255,255,.12)" stroke-width="1" />
+      <g id="kBodyGrp">
+        <path d="M-1.9,93 C-2.2,104 -2.6,112 -3.2,118 C-3.6,123 -3.4,127 -2.8,131 L2.8,131 C3.4,127 3.6,123 3.2,118 C2.6,112 2.2,104 1.9,93 Z" fill="url(#kRod)" />
+        <ellipse cx="0" cy="117" rx="3.3" ry="1.4" fill="rgba(255,255,255,.35)" />
+        <path d="M-5.6,129 L5.6,129 L5.2,147 L-5.2,147 Z" fill="url(#kFerr)" />
+        <rect x="-5.7" y="132" width="11.4" height="1" fill="rgba(30,34,38,.45)" />
+        <rect x="-5.5" y="135.5" width="11" height=".6" fill="rgba(255,255,255,.6)" />
+        <rect x="-5.4" y="142" width="10.8" height="1" fill="rgba(30,34,38,.45)" />
+        <path d="M-5,146C-7,160 -7.4,178 -6.6,200C-6,226 -6.4,246 -5.4,258C-4.4,266 4.4,266 5.4,258C6.4,246 6,226 6.6,200C7.4,178 7,160 5,146Z" fill="url(#kWood)" />
+        <g clip-path="url(#kHandleClip)" fill="none" stroke-linecap="round">
+          <path d="M-3.8,150 C-4.6,180 -2.8,210 -3.6,262" stroke="rgba(25,10,4,.45)" stroke-width=".5" />
+          <path d="M-1.6,148 C-2.4,170 -.6,196 -1.8,230 C-2.2,244 -1.2,254 -1.6,264" stroke="rgba(25,10,4,.35)" stroke-width=".4" />
+          <path d="M2.2,148 C1.4,176 3.2,204 2,236 C1.6,250 2.6,258 2.2,264" stroke="rgba(25,10,4,.4)" stroke-width=".45" />
+          <path d="M4.4,152 C3.8,182 5.2,214 4.2,262" stroke="rgba(25,10,4,.3)" stroke-width=".4" />
+          <ellipse cx="0.6" cy="196" rx="1.6" ry="5" stroke="rgba(25,10,4,.35)" stroke-width=".35" />
+          <path d="M-3.4,152 C-4.2,184 -3.6,226 -3,258" stroke="url(#kGloss)" stroke-width="2.4" opacity=".9" />
+          <path d="M3.6,160 C4.2,190 4,224 3.6,250" stroke="rgba(255,255,255,.12)" stroke-width="1" />
+        </g>
+        <ellipse cx="0" cy="261" rx="4.6" ry="2.2" fill="rgba(0,0,0,.25)" />
       </g>
-      <ellipse cx="0" cy="261" rx="4.6" ry="2.2" fill="rgba(0,0,0,.25)" />
     </svg>
   </div>
 
-  <!-- Color picker screen -->
-  <div id="selScreen" class="show">
-    <header>
-      <nav class="modeNav" aria-label="Game mode"><span data-mode="mix" aria-current="page">Mix</span><a data-mode="match" href="./match.html">Match</a></nav>
-      <button type="button" class="pill" id="selBook">📖 <span data-t="book"></span></button>
-      <button type="button" class="pill cfMenuBtn" id="selMenuBtn" aria-haspopup="menu" aria-expanded="false"></button>
-    </header>
-
-    <div id="selHead"><h2 id="selTitle"></h2></div>
-    <div id="rerollRow">
-      <button type="button" id="rerollBtn"><span class="ri">↻</span><span id="rerollTxt"></span></button>
-      <button type="button" id="photoPickBtn"></button>
-    </div>
-
-    <div id="selJars"></div>
-
-    <div id="selCustomWrap">
-      <div id="selCustomHead">
-        <div id="selCustomTitle"></div>
-        <div id="cSort">
-          <button type="button" data-s="new"></button>
-          <button type="button" data-s="hex"></button>
-          <button type="button" data-s="hue"></button>
+  <!-- Color picker screen (asymmetric 2-column split on desktop) -->
+  <div id="selScreen" class="show atPicker">
+    <aside class="atRail atPickerRail">
+      <header class="atHeader">
+        <div class="atBrand">
+          <span class="atMark" aria-hidden="true"></span>
+          <nav class="modeNav" aria-label="Game mode">
+            <span data-mode="mix" aria-current="page">Mix</span>
+            <a data-mode="match" href="./match.html">Match</a>
+          </nav>
         </div>
+        <div class="atHeadActions">
+          <button type="button" class="pill" id="selBook">📖 <span data-t="book"></span></button>
+          <button type="button" class="pill cfMenuBtn" id="selMenuBtn" aria-haspopup="menu" aria-expanded="false"></button>
+        </div>
+      </header>
+
+      <div id="selHead"><h2 id="selTitle"></h2></div>
+
+      <div class="atToolDeck">
+        <div id="rerollRow">
+          <button type="button" id="rerollBtn"><span class="ri">↻</span><span id="rerollTxt"></span></button>
+          <button type="button" id="photoPickBtn"></button>
+        </div>
+        <div id="selKnifeRow"><div class="knifeSizeBar" id="selKnifeSize"></div></div>
       </div>
-      <div class="palChips" id="palChips"></div>
-      <div class="palChips" id="custSeasonChips"></div>
-      <div id="selCustom"></div>
-    </div>
 
-    <div id="selChosen"></div>
+      <div id="selCustomWrap">
+        <div id="selCustomHead">
+          <div id="selCustomTitle"></div>
+          <div id="cSort">
+            <button type="button" data-s="new"></button>
+            <button type="button" data-s="hex"></button>
+            <button type="button" data-s="hue"></button>
+          </div>
+        </div>
+        <div class="palChips" id="palChips"></div>
+        <div class="palChips" id="custSeasonChips"></div>
+        <div id="selCustom"></div>
+      </div>
 
-    <div class="selCtl">
-      <button type="button" class="btn ghost" id="clearBtn"></button>
-      <button type="button" class="btn ghost" id="randBtn" aria-label="Random" title="Random">🎲</button>
-      <button type="button" class="btn ghost" id="randNewBtn" aria-label="Random new colors" title="Random new colors">✨</button>
-      <button type="button" class="btn main" id="goBtn"></button>
-    </div>
+      <div id="selChosen"></div>
+
+      <div class="selCtl">
+        <button type="button" class="btn ghost" id="clearBtn"></button>
+        <button type="button" class="btn ghost" id="randBtn" aria-label="Random" title="Random">🎲</button>
+        <button type="button" class="btn ghost" id="randNewBtn" aria-label="Random new colors" title="Random new colors">✨</button>
+        <button type="button" class="btn main" id="goBtn"></button>
+      </div>
+    </aside>
+
+    <main class="atStage atPickerStage">
+      <div id="selJars"></div>
+    </main>
   </div>
 
   <!-- Photo eyedropper modal -->
@@ -354,12 +387,12 @@
     </div>
   </div>
 
-  <script src="./js/config.js?v=20261219e"></script>
-  <script src="./js/data-colors.js?v=20261219e"></script>
-  <script src="./js/data-i18n.js?v=20261219e"></script>
-  <script src="./js/core.js?v=20261219e"></script>
-  <script src="./js/engine.js?v=20261219e"></script>
-  <script src="./js/modals.js?v=20261219e"></script>
-  <script src="./js/mix.js?v=20261219e"></script>
+  <script src="./js/config.js?v=20261219m"></script>
+  <script src="./js/data-colors.js?v=20261219m"></script>
+  <script src="./js/data-i18n.js?v=20261219m"></script>
+  <script src="./js/core.js?v=20261219m"></script>
+  <script src="./js/engine.js?v=20261219m"></script>
+  <script src="./js/modals.js?v=20261219m"></script>
+  <script src="./js/mix.js?v=20261219m"></script>
 </body>
 </html>

@@ -1,97 +1,1559 @@
-/* Shared studio frame. Keep this block in both standalone pages. */
-header {
-  flex:none; min-height:44px; padding:4px 6px;
-  background:var(--surface-soft); border:1px solid var(--border-soft); border-radius:var(--radius-btn);
-}
-.modeNav { display:flex; align-items:center; margin-right:auto; gap:2px; }
-.modeNav > * {
-  color:var(--ink); border-radius:10px; padding:7px 10px; white-space:nowrap;
-  font:700 13px/1.25 var(--font-body); text-decoration:none;
-}
-.modeNav [aria-current] { background:var(--accent-top); color:var(--ink-strong); }
-.modeNav a:hover { background:var(--surface); }
-header .pill { min-height:32px; }
-#controls, .selCtl { gap:6px; }
-:is(#controls,.selCtl) .btn { border-radius:var(--radius-btn); min-height:40px; }
-#dish { border-radius:22px; box-shadow:0 6px 18px #3c322814, 0 0 0 1px var(--line); }
-#dish.no-gloss { box-shadow:0 0 0 1px var(--line); }
-#glossBtn { right:10px; }
-@media (max-width:600px) {
-  header { gap:3px; }
-  .modeNav > * { padding:7px 5px; font-size:12px; }
-  header .pill { padding:5px 8px; }
-  header .pill > span:not(.cfVal) {
-    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
-  }
-}
-@media (min-width:900px) and (min-aspect-ratio:1/1) {
-  #app, #selScreen { max-width:var(--max-width-desktop); }
+/* ==========================================================================
+   Color Mix Atelier — Botanical Drafting Table / Colorimetry Lab Theme
+   Completely distinct frontend layout & aesthetic over identical game logic.
+   ========================================================================== */
+
+:root {
+  /* Light: Botanical Drafting Mat + Tracing Vellum + Viridian Ink */
+  --paper: #e1e6e2;
+  --mat-dot: rgba(21, 32, 28, 0.14);
+  --rail: #f1f4f1;
+  --panel: #fafcfa;
+  --surface: #d9e1dc;
+  --surface-soft: #eaf0ec;
+  --slab: #ffffff;
+
+  --ink: #15201c;
+  --ink-strong: #0c1411;
+  --muted: #4e5e57;
+  --muted-light: #6a7972;
+
+  --line: rgba(21, 32, 28, 0.16);
+  --line-strong: rgba(21, 32, 28, 0.28);
+  --border-soft: rgba(21, 32, 28, 0.11);
+
+  --accent: #0e6b5d;
+  --accent-hover: #0a5449;
+  --accent-ink: #f4faf8;
+  --accent-soft: #d7eae6;
+  --accent-top: #0e6b5d;
+  --accent-bot: #0e6b5d;
+  --accent-shadow: #083d35;
+
+  --fav: #c1324f;
+  --fav-bg: #fae8ec;
+  --fav-border: #e5b8c2;
+  --warn: #b84220;
+
+  --radius-btn: 5px;
+  --radius-card: 6px;
+  --radius-slab: 8px;
+  --radius-pill: 5px;
+
+  --shadow-hard: 2px 2px 0 rgba(21, 32, 28, 0.12);
+  --shadow-hard-lg: 4px 4px 0 rgba(21, 32, 28, 0.14);
+  --shadow-slab: 0 0 0 1.5px rgba(21, 32, 28, 0.22), 6px 6px 0 rgba(21, 32, 28, 0.1);
+  --shadow-float: 0 0 0 1.5px rgba(21, 32, 28, 0.24), 5px 5px 0 rgba(21, 32, 28, 0.16);
+
+  --font-display: "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Noto Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --rail-w: 356px;
 }
 
-/* Shared paint samples and result cards, embedded for offline play. */
-#jars .jar { flex:0 0 54px; max-width:54px; gap:4px; }
-@media (min-width:600px) {
-  #jars { max-width:640px !important; }
-  #jars .jar { flex:0 0 64px; max-width:64px; }
-}
-#jars .jar .nm {
-  display:block; max-width:100%; font:800 10px/1.25 var(--font-body);
-  text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-}
-#jars .jar .cnt {
-  top:auto; bottom:0; right:0; min-width:20px; height:20px;
-  padding:0 4px; font-size:11px; border:1px solid var(--panel);
-}
-.colorResult { --sample-size:clamp(48px,9vh,76px); }
-#app .colorResult {
-  background:var(--panel); border:1px solid var(--border-soft);
-  border-radius:var(--radius-card); padding:10px 14px;
-}
-:is(#nameCard,#mRes) .resultName { font:900 clamp(16px,2.6vw,22px)/1.15 var(--font-body); }
-:is(#nameCard,#mRes) .resultHex {
-  display:inline-flex; align-items:center; gap:4px; padding:3px 7px; border:0;
-  border-radius:7px; background:var(--surface); color:var(--ink);
-  font:700 12px/1.25 var(--font-mono); cursor:pointer;
-}
-
-#mRes .duoInfo > div { text-align:center; white-space:normal; }
-#mRes .resultHex { margin-top:3px; }
-
-#ncSw {
-  width:var(--sample-size); height:var(--sample-size);
-  border-radius:12px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
-}
-
-.colorResult .resultComment { margin-top: 3px; font-size: 13px; line-height: 1.25; }
-
+/* Dark: Night Printmaker / Deep Mineral Drafting Mat */
 :root.dark {
   color-scheme: dark;
-  --paper: #191a20;
-  --panel: #25262d;
-  --surface: #33343d;
-  --surface-soft: #2b2c34;
-  --line: #51535f;
-  --border-soft: #434550;
-  --ink: #f2efeb;
-  --ink-strong: #fffaf4;
-  --muted: #c2bac2;
-  --muted-light: #afa8b2;
+  --paper: #0d1312;
+  --mat-dot: rgba(228, 235, 232, 0.11);
+  --rail: #121918;
+  --panel: #17201e;
+  --surface: #1f2c29;
+  --surface-soft: #1a2422;
+  --slab: #ffffff;
+
+  --ink: #e4ebe8;
+  --ink-strong: #f4f8f6;
+  --muted: #93a69f;
+  --muted-light: #768a83;
+
+  --line: rgba(228, 235, 232, 0.16);
+  --line-strong: rgba(228, 235, 232, 0.26);
+  --border-soft: rgba(228, 235, 232, 0.11);
+
+  --accent: #4cc3ad;
+  --accent-hover: #64d2be;
+  --accent-ink: #0b1a17;
+  --accent-soft: #17342e;
+  --accent-top: #4cc3ad;
+  --accent-bot: #4cc3ad;
+  --accent-shadow: #0a1412;
+
+  --fav: #f06e88;
+  --fav-bg: #351d24;
+  --fav-border: #633040;
+  --warn: #ee7e59;
+
+  --shadow-hard: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  --shadow-hard-lg: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  --shadow-slab: 0 0 0 1.5px rgba(228, 235, 232, 0.26), 6px 6px 0 rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 0 0 1.5px rgba(228, 235, 232, 0.28), 5px 5px 0 rgba(0, 0, 0, 0.6);
 }
-.dark .modeNav [aria-current] { color: #302315; }
+
+/* Base overrides */
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Workbench & Drafting Stage Architecture
+   ========================================================================== */
+#app.atWorkbench,
+#selScreen.atPicker {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+#selScreen.atPicker {
+  display: none;
+  z-index: 60;
+}
+#selScreen.atPicker.show {
+  display: flex;
+}
+
+/* Left / Top Console Rail */
+.atRail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--rail);
+  border-bottom: 1.5px solid var(--line);
+  flex: none;
+  min-height: 0;
+}
+
+/* Brand mark + segmented mode header */
+.atHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--border-soft);
+  border-radius: 0;
+  flex: none;
+}
+
+.atBrand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.atMark {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 4px;
+  background: conic-gradient(from -45deg, #0e6b5d 0 50%, #e0a82e 50% 75%, #c1324f 75%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+.dark .atMark {
+  background: conic-gradient(from -45deg, #4cc3ad 0 50%, #e3b448 50% 75%, #f06e88 75%);
+}
+
+.modeNav {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+}
+.modeNav > * {
+  padding: 4px 10px;
+  border-radius: 3px;
+  font: 600 12.5px/1.2 var(--font-body);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.modeNav [aria-current] {
+  background: var(--panel);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.12);
+}
+.dark .modeNav [aria-current] {
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.modeNav a:hover {
+  color: var(--ink-strong);
+}
+
+.atHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+/* Crisp Drafting Mat Stage (subtle dot-grid) */
+.atStage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--mat-dot) 1.15px, transparent 1.15px);
+  background-size: 20px 20px;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Buttons, Pills & Hardware Controls (Technical Flat + Hard Offset)
+   ========================================================================== */
+.pill {
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 5px 10px;
+  font: 600 12px/1.2 var(--font-body);
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.08);
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s;
+}
+.pill:hover {
+  background: var(--surface-soft);
+}
+.pill:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+.cfMenuBtn {
+  padding: 5px 8px;
+}
+
+.btn {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  padding: 10px 8px;
+  font: 700 13.5px/1.2 var(--font-body);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-hard);
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s, box-shadow 0.08s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn.main {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent-shadow);
+  box-shadow: 2px 2px 0 var(--accent-shadow);
+}
+.btn.main:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.dark .btn.main {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.btn.ghost {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--shadow-hard);
+}
+
+#halfBtn[disabled],
+#doneBtn[disabled] {
+  background: var(--surface);
+  color: var(--muted);
+  border-color: var(--line);
+  box-shadow: none;
+  opacity: 0.78;
+  filter: none;
+}
+
+/* Mixing Slab Hero */
+#dishWrap {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#dish {
+  background: var(--slab);
+  border-radius: var(--radius-slab);
+  box-shadow: var(--shadow-slab);
+}
+#dish.no-gloss {
+  box-shadow: 0 0 0 1.5px var(--line-strong);
+}
+
+/* Floating slab instrument bars */
+.knifeSizeBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: var(--radius-btn);
+  background: rgba(250, 252, 250, 0.94);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 2px 2px 0 rgba(21, 32, 28, 0.12);
+  font-variant-numeric: tabular-nums;
+}
+#knifeSizeBar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+}
+.knifeSizeBar button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 700 11px/1.2 var(--font-mono);
+  padding: 4px 7px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.knifeSizeBar button:hover:not(:disabled) {
+  color: var(--ink-strong);
+  background: var(--surface-soft);
+}
+.knifeSizeBar button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.knifeSizeBar button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.knifeSizeBar.hide { display: none; }
+
+#glossBtn {
+  top: 10px;
+  right: 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: rgba(250, 252, 250, 0.94);
+  color: var(--muted);
+  font: 700 11px/1.2 var(--font-body);
+  padding: 5px 9px;
+  box-shadow: 2px 2px 0 rgba(21, 32, 28, 0.12);
+}
+#glossBtn.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.dark .knifeSizeBar,
+.dark #glossBtn {
+  background: rgba(23, 32, 30, 0.94);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.dark #glossBtn.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.dark .knifeSizeBar button.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ==========================================================================
+   Target Specimen Card & Match Controls
+   ========================================================================== */
+#mSeasonRow {
+  justify-content: flex-start;
+  margin: 0;
+  gap: 6px;
+}
+.sselBtn {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.08);
+}
+.sselBtn.on {
+  background: var(--accent);
+  border-color: var(--accent-shadow);
+  color: var(--accent-ink);
+}
+#matchTools summary {
+  border-radius: var(--radius-btn);
+}
+#matchToolList {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-float);
+}
+
+#mTarget {
+  padding: 9px 11px;
+  gap: 11px;
+  border-radius: var(--radius-card);
+  border: 1.5px solid var(--line-strong);
+  background: var(--panel);
+  box-shadow: var(--shadow-hard);
+}
+#mTarget .sq,
+#mTarget .sqWrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 4px;
+}
+#mTarget .sq {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+#mTarget .lb {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--muted);
+}
+#mTarget .nm {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+#mTarget .hx {
+  font: 700 11.5px var(--font-mono);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: var(--ink);
+}
+#mTarget .best {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#hintBtn {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.1);
+}
+#hintBtn:hover:not([disabled]) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+#hintMsg {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-btn);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: none;
+}
+#jars .jar.hint .bw {
+  box-shadow: 0 0 0 2px var(--rail), 0 0 0 4.5px var(--accent);
+}
+#halfBtn.hint,
+#doneBtn.hint {
+  box-shadow: 0 0 0 2px var(--rail), 0 0 0 4px var(--accent);
+}
+
+/* Jar Dollops & Labels */
+#jars .jar .nm {
+  font: 600 10.5px/1.2 var(--font-body);
+  text-transform: none;
+  color: var(--ink);
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#jars .jar .cnt {
+  top: auto;
+  bottom: -2px;
+  right: -2px;
+  min-width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  font: 700 10.5px/1 var(--font-mono);
+  background: var(--ink);
+  color: var(--panel);
+  border: 1px solid var(--rail);
+}
+.jar.sel .bw {
+  box-shadow: 0 0 0 2px var(--rail), 0 0 0 4.5px var(--accent);
+}
+
+/* Match Reference Recipe & Stats */
+#referenceRecipe .recipeColumn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+}
+#rkBox .rkLine {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+/* Archival Specimen Result Card (#mRes & #nameCard) */
+#mRes,
+#nameCard {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  box-shadow: var(--shadow-float);
+}
+#mRes .duo {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+#mRes .pl {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--muted);
+}
+#mRes .pct {
+  font: 800 38px/1.05 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+#mRes.gold {
+  border-color: #c9971c;
+  box-shadow: 0 0 0 2px #c9971c, 5px 5px 0 rgba(201, 151, 28, 0.28);
+}
+#ncName,
+:is(#nameCard, #mRes) .resultName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+#ncHex,
+:is(#nameCard, #mRes) .resultHex {
+  font: 700 11.5px/1.2 var(--font-mono);
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+#ncSw {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* Free-Mix Picker Elements */
+#selHead {
+  text-align: left;
+  margin: 2px 0 0;
+}
+#selHead h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-strong);
+}
+.atToolDeck {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#rerollRow {
+  justify-content: flex-start;
+  margin: 0;
+  gap: 6px;
+}
+#rerollBtn,
+#selScreen #photoPickBtn {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.08);
+}
+#selKnifeRow {
+  justify-content: flex-start;
+  margin: 0;
+}
+#selKnifeSize {
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.08);
+}
+
+#selJars {
+  margin: 0;
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 12px;
+  justify-items: center;
+  align-content: center;
+}
+#selJars .jar {
+  width: min(104px, 24vw);
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: var(--radius-card);
+  border: 1px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+#selJars .jar:hover {
+  background: rgba(250, 252, 250, 0.55);
+  border-color: var(--line);
+}
+.dark #selJars .jar:hover {
+  background: rgba(23, 32, 30, 0.6);
+  border-color: var(--line);
+}
+#selJars .jar.sel {
+  background: var(--panel);
+  border-color: var(--accent);
+  box-shadow: 2px 2px 0 var(--accent);
+}
+#selJars .jar.sel .bw {
+  box-shadow: none;
+  transform: none;
+}
+#selJars .jar .nm {
+  font: 700 11px/1.2 var(--font-body);
+  color: var(--ink);
+  width: 112%;
+  min-height: 1.3em;
+}
+
+#selCustomWrap {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 8px 10px;
+  min-height: 0;
+}
+#selCustomTitle {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+#cSort, #bSort, #bView {
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+#cSort button, #bSort button, #bView button {
+  border-radius: 3px;
+}
+#cSort button.on, #bSort button.on, #bView button.on {
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.12);
+}
+
+#selChosen i {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: var(--panel);
+  color: var(--ink);
+}
+.selCtl {
+  background: transparent;
+  border-top: 1px solid var(--border-soft);
+  padding: 8px 0 2px;
+  margin-top: auto;
+}
+#randBtn, #randNewBtn {
+  width: 44px;
+  font-size: 19px;
+}
+
+/* Modals & Dialogs */
+.ov {
+  background: rgba(13, 19, 18, 0.42);
+  backdrop-filter: blur(2px);
+}
+.card,
+.matchDialog,
+#abCard,
+#cfMenu,
+#sselPop,
+#langMenu .lm,
+#palSheet .ps {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+.card h2,
+.matchDialog h2,
+#abCard h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.matchDialog input,
+.sqField input,
+.sqUrl,
+.psNew input,
+.psRow input {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.matchDialog input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--panel);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+#rankList {
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-btn);
+}
+#rankList tr.self td {
+  background: var(--accent-soft);
+  color: var(--ink-strong);
+}
+.palChips button {
+  border-radius: var(--radius-btn);
+  border-color: var(--line);
+}
+.palChips button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+#toast,
+#warnBub {
+  border-radius: var(--radius-btn);
+  background: var(--ink);
+  color: var(--panel);
+}
+
+/* Dark mode explicit overrides */
 .dark :is(.card, #myQBtn, #rerollBtn, #ncHex, #mTarget .hx, #mAdded, #selScreen #photoPickBtn,
-  .sselBtn, .sopt, .moreBtn, .bulkBtn:not(.danger), #abCard p, #abCard li) { color: var(--ink); }
+  .sselBtn, .sopt, .moreBtn, .bulkBtn:not(.danger), #abCard p, #abCard li, #selChosen i) {
+  color: var(--ink);
+}
 .dark :is(#mTarget .best, #ncSeason, .empty, .bookSub, #mqNote:not(.bad, .reach), #cfMenu .cfMi svg,
-  #cfMenu .cfMi .cfVal, #cSort button, #bSort button, .palChips button:not(.on)) { color: var(--muted); }
+  #cfMenu .cfMi .cfVal, #cSort button, #bSort button, .palChips button:not(.on)) {
+  color: var(--muted);
+}
 .dark :is(#cfMenu .cfMi:hover, #cfMenu .cfMi:focus-visible, #cfMenu .cfSeg, #cfMenu .cfSeg b.on,
-  #glossBtn, #sselPop, #cSort button.on, #bSort button.on, #bView button.on,
-  #restoreSteps .rStep, #rkBox .rkLine, #referenceRecipe .recipeColumn,
+  #sselPop, #restoreSteps .rStep, #rkBox .rkLine, #referenceRecipe .recipeColumn,
   .sqPreview, .sqField input, .sqUrl, .photoDrop, .photoResult, .phRecParts span, .phStatus:not(.ok,.bad)) {
   background: var(--surface);
   color: var(--ink);
 }
-.dark :is(.photoDrop:hover, .photoDrop.over, #glossBtn.on, #hintBtn, #hintMsg) {
-  background: #453822; color: #ffe0a1;
+.dark :is(.photoDrop:hover, .photoDrop.over, #hintBtn:hover:not([disabled]), #hintMsg) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
 }
-.dark :is(#langMenu button.on, .sselBtn.on, .sopt.on, .sfamH.on, .palChips button.sel.on,
-  .jar .cnt, .psNew button, .psRow.on .ck, #toast, #warnBub) { background: #424451; color: #fff; }
-.dark .btn.ghost { box-shadow: 0 3px 0 #101116, 0 0 0 1px var(--line); }
+.dark #cfMenu .cfSw.on i {
+  background: var(--accent);
+}
+.dark #langMenu button.on,
+.dark .sopt.on,
+.dark .sfamH.on,
+.dark .psNew button,
+.dark .psRow.on .ck {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.dark #dish.no-gloss {
+  box-shadow: 0 0 0 1.5px var(--line-strong);
+}
+
+/* ==========================================================================
+   Desktop (>= 900px): Asymmetric 2-Column Split Workbench!
+   ========================================================================== */
+@media (min-width: 900px) and (min-height: 541px) {
+  #app.atWorkbench,
+  #selScreen.atPicker {
+    flex-direction: row;
+  }
+
+  .atRail {
+    width: var(--rail-w);
+    flex: 0 0 var(--rail-w);
+    height: 100dvh;
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1.5px solid var(--line-strong);
+    padding: 14px 14px 14px;
+    gap: 10px;
+  }
+
+  .atStage {
+    flex: 1 1 auto;
+    height: 100dvh;
+    padding: 20px;
+  }
+
+  /* Match desktop: icon-only header utility buttons so 15-language labels never collide inside 356px rail */
+  .at-match .atHeadActions .pill > span:not(.cfVal) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Match desktop: generous 3x3 pigment grid INSIDE the left rail! */
+  .at-match #jarsWrap {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+  }
+  .at-match #jars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 8px;
+    max-width: none;
+    width: 100%;
+    padding: 8px 6px;
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-card);
+    justify-items: center;
+  }
+  .at-match #jars .jar {
+    flex: none;
+    width: 72px;
+    max-width: 100%;
+    padding: 4px;
+    border-radius: 5px;
+    transition: background 0.12s;
+  }
+  .at-match #jars .jar:hover {
+    background: var(--surface-soft);
+  }
+
+  /* Match desktop: keep controls neatly anchored at bottom of left rail */
+  .at-match #controls.atActions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .at-match #undoBtn,
+  .at-match #washBtn,
+  .at-match #autoMixBtn {
+    width: 44px;
+    flex: none;
+  }
+  .at-match #halfBtn,
+  .at-match #doneBtn,
+  .at-match #editBtn,
+  .at-match #retryBtn,
+  .at-match #nextBtn {
+    flex: 1 1 42%;
+  }
+
+  /* Match desktop: centered floating specimen result card over the drafting slab */
+  .at-match #mRes {
+    position: absolute;
+    left: 50%;
+    right: auto;
+    top: 20px !important;
+    transform: translate(-50%, -12px) scale(0.97);
+    width: min(440px, calc(100% - 40px));
+    z-index: 8;
+  }
+  .at-match #mRes.show {
+    transform: translate(-50%, 0) scale(1);
+  }
+  .at-match #mRes.leave {
+    transform: translate(-50%, -10px) scale(0.97);
+  }
+
+  /* Match desktop: compact locked state inside left rail */
+  .at-match #app.locked #jars { display: none; }
+  .at-match #referenceRecipe:not([hidden]) {
+    grid-template-columns: 1fr;
+    max-height: 36dvh;
+  }
+
+  /* Free-Mix desktop: large 3x3 pigment gallery wall on right drafting stage */
+  .atPickerStage {
+    padding: 28px;
+  }
+  .atPickerStage #selJars {
+    max-width: 580px;
+    gap: 20px 22px;
+  }
+  .atPickerStage #selJars .jar {
+    width: min(148px, 16vw, 20vh);
+    padding: 12px 8px;
+  }
+  .atPickerStage #selJars .jar .nm {
+    font-size: 12px;
+  }
+
+  .atPickerRail #selCustomWrap {
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+
+  /* Free-Mix mixing stage: formula tray in left rail */
+  .at-mix .atFormulaPanel {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .at-mix #msg {
+    text-align: left;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 0 2px;
+  }
+  .at-mix #jars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 8px;
+    padding: 10px;
+    background: var(--panel);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-card);
+    justify-items: center;
+  }
+  .at-mix #jars .jar {
+    flex: none;
+    width: 72px;
+    max-width: 100%;
+  }
+  .at-mix #controls.atActions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .at-mix #controls .btn {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Phone Landscape (max-height: 540px & min-width: 560px): Compact 2-Column Split
+   ========================================================================== */
+@media (max-height: 540px) and (min-width: 560px) {
+  #app.atWorkbench,
+  #selScreen.atPicker {
+    flex-direction: row;
+  }
+  .atRail {
+    width: 284px;
+    flex: 0 0 284px;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 0;
+    border-right: 1.5px solid var(--line-strong);
+    padding: max(8px, env(safe-area-inset-top)) 10px max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    gap: 6px;
+  }
+  .atStage {
+    flex: 1 1 auto;
+    height: 100dvh;
+    padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) 10px;
+  }
+  .atHeadActions .pill > span:not(.cfVal) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .atHeader { padding-bottom: 5px; }
+  .at-match #mTarget { padding: 6px 8px; gap: 8px; }
+  .at-match #mTarget .sq,
+  .at-match #mTarget .sqWrap { width: 42px; height: 42px; }
+  .at-match #mTarget .nm { font-size: 15px; }
+  .at-match #hintBtn { padding: 4px 8px; font-size: 11px; }
+  .at-match #jarsWrap { display: flex; flex-direction: column; }
+  .at-match #jars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px 2px;
+    max-width: none;
+    width: 100%;
+    padding: 5px 4px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    justify-items: center;
+  }
+  .at-match #jars .jar { flex: none; width: 42px; max-width: 100%; gap: 1px; }
+  .at-match #jars .jar .nm { font-size: 8.5px; line-height: 1.1; }
+  .at-match #controls.atActions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .at-match #undoBtn,
+  .at-match #washBtn,
+  .at-match #autoMixBtn { width: 34px; flex: none; min-height: 32px; padding: 4px 0; font-size: 15px; }
+  .at-match #halfBtn,
+  .at-match #doneBtn,
+  .at-match #editBtn,
+  .at-match #retryBtn,
+  .at-match #nextBtn { flex: 1 1 32%; min-height: 32px; font-size: 11.5px; padding: 5px 4px; }
+  .at-match #mRes {
+    left: 50%;
+    right: auto;
+    top: 8px !important;
+    transform: translate(-50%, -10px) scale(0.97);
+    width: min(380px, calc(100% - 20px));
+    z-index: 8;
+  }
+  .at-match #mRes.show { transform: translate(-50%, 0) scale(1); }
+  .at-match #app.locked #jars { display: none; }
+  .at-match #referenceRecipe:not([hidden]) { grid-template-columns: 1fr; }
+
+  /* Free-Mix landscape split */
+  .atPickerStage { padding: 10px; }
+  .atPickerStage #selJars { max-width: 380px; gap: 8px 12px; }
+  .atPickerStage #selJars .jar { width: min(82px, 21vh); padding: 4px; gap: 3px; }
+  .atPickerStage #selJars .jar .nm { font-size: 10px; }
+  .atPickerRail #selHead h2 { font-size: 18px; }
+  .atPickerRail #selCustomWrap { flex: 1 1 auto; overflow-y: auto; padding: 6px 8px; }
+  .atPickerRail #selCustom { min-height: 44px; padding: 4px 0 0; }
+  .atPickerRail #selCustom .empty { padding: 6px 2px; font-size: 11px; }
+  .atPickerRail .selCtl { padding: 6px 0 0; gap: 5px; }
+  .atPickerRail .selCtl .btn { padding: 8px 6px; font-size: 12px; white-space: nowrap; }
+  .atPickerRail #randBtn,
+  .atPickerRail #randNewBtn { width: 36px; padding: 6px 0; font-size: 16px; }
+  .at-mix #jars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-btn);
+    justify-items: center;
+  }
+  .at-mix #jars .jar { flex: none; width: 46px; }
+  .at-mix #controls.atActions { margin-top: auto; display: flex; flex-direction: column; gap: 5px; }
+  .at-mix #controls .btn { padding: 8px 6px; font-size: 12.5px; }
+}
+
+/* ==========================================================================
+   Mobile & Tablet Portrait (max-width: 899px & min-height: 541px)
+   ========================================================================== */
+@media (max-width: 899px) and (min-height: 541px) {
+  .atHeader {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 6px;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  .atHeadActions .pill > span:not(.cfVal) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .at-match .atRail {
+    gap: 6px;
+    padding: 8px 10px;
+    border-bottom: 0;
+  }
+  .at-match .atStage {
+    order: 2;
+    padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+  }
+  .at-match #app.atWorkbench {
+    display: flex;
+    flex-direction: column;
+    background: var(--rail);
+  }
+  .at-match .atRail {
+    display: contents;
+  }
+  .at-match .atHeader { order: 1; background: var(--rail); }
+  .at-match #mSeasonRow { order: 2; padding: 4px max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); background: var(--rail); }
+  .at-match #chainProgress { order: 3; padding: 2px 10px; background: var(--rail); }
+  .at-match #rescueStatus { order: 3; padding: 2px 10px; background: var(--rail); }
+  .at-match #mTarget { order: 4; margin: 4px max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left)); }
+  .at-match #hintMsg { order: 5; margin: 4px 10px 0; }
+  .at-match #restorePanel { order: 5; margin: 4px 10px 0; }
+  .at-match .atStage { order: 6; margin: 6px 0 0; }
+  .at-match #jarsWrap {
+    order: 7;
+    padding: 6px max(10px, env(safe-area-inset-right)) 4px max(10px, env(safe-area-inset-left));
+    background: var(--rail);
+    border-top: 1px solid var(--border-soft);
+  }
+  .at-match #controls {
+    order: 8;
+    padding: 4px max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    background: var(--rail);
+  }
+  .at-match #mRes { left: 10px; right: 10px; top: 10px !important; }
+  .at-match #jars { max-width: 320px; gap: 6px 10px; }
+  .at-match #jars .jar { flex: 0 0 50px; max-width: 50px; }
+
+  /* Tablet portrait (600px–899px): all 9 Match jars sit neatly in ONE balanced row */
+  @media (min-width: 600px) {
+    .at-match #jars {
+      max-width: 720px;
+      flex-wrap: nowrap;
+      gap: 8px 12px;
+    }
+    .at-match #jars .jar {
+      flex: 0 0 60px;
+      max-width: 60px;
+    }
+    .at-match #controls {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  /* Compact phones (height <= 680px): give the mixing slab extra vertical space */
+  @media (max-height: 680px) {
+    .at-match #mTarget { padding: 7px 10px; gap: 9px; }
+    .at-match #mTarget .sq,
+    .at-match #mTarget .sqWrap { width: 48px; height: 48px; }
+    .at-match #mTarget .nm { font-size: 16.5px; }
+    .at-match #jarsWrap { padding-top: 4px; padding-bottom: 2px; }
+    .at-match #jars .jar { flex: 0 0 46px; max-width: 46px; gap: 2px; }
+    .at-match #jars .jar .nm { font-size: 9.5px; }
+    .at-mix .atPickerStage #selJars { gap: 8px 10px; }
+    .at-mix .atPickerStage #selJars .jar { width: min(88px, 23vw); padding: 5px 4px; }
+  }
+
+  /* Ultra-narrow phones (<= 350px) */
+  @media (max-width: 350px) {
+    .at-match #jars { max-width: 290px; gap: 4px 6px; }
+    .at-match #jars .jar { flex: 0 0 46px; max-width: 46px; }
+    .at-match #undoBtn, .at-match #washBtn, .at-match #autoMixBtn { width: 38px; font-size: 16px; }
+    .at-match #halfBtn, .at-match #doneBtn { font-size: 12.5px; }
+  }
+
+  /* Free-Mix mobile: display contents lets #selJars sit neatly between tools & Your colors */
+  .at-mix #selScreen.atPicker {
+    overflow-y: auto;
+    padding: 0;
+  }
+  .at-mix .atPickerRail {
+    display: contents;
+  }
+  .at-mix .atPickerRail .atHeader { order: 1; }
+  .at-mix #selHead { order: 2; padding: 6px 12px 0; text-align: center; }
+  .at-mix .atToolDeck { order: 3; padding: 6px 12px 4px; align-items: center; }
+  .at-mix #rerollRow { justify-content: center; }
+  .at-mix .atPickerStage {
+    order: 4;
+    flex: none;
+    padding: 12px;
+    border-top: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .at-mix #selCustomWrap { order: 5; margin: 10px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+  .at-mix #selChosen { order: 6; margin: 6px 12px 0; }
+  .at-mix .selCtl {
+    order: 7;
+    padding: 8px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: var(--rail);
+  }
+
+  /* Free-Mix mixing mobile */
+  .at-mix #app.atWorkbench .atRail { display: contents; }
+  .at-mix #app.atWorkbench .atHeader { order: 1; background: var(--rail); }
+  .at-mix #app.atWorkbench .atStage { order: 2; padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left)); }
+  .at-mix #app.atWorkbench .atFormulaPanel {
+    order: 3;
+    padding: 6px max(12px, env(safe-area-inset-right)) 2px max(12px, env(safe-area-inset-left));
+    background: var(--rail);
+    border-top: 1px solid var(--border-soft);
+  }
+  .at-mix #app.atWorkbench #controls {
+    order: 4;
+    padding: 4px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: var(--rail);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Gallery-Style Menus, Drawers & Modals (Atelier Drafting Lab Theme)
+   ========================================================================== */
+@keyframes atDrawerIn {
+  from { opacity: 0.4; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes atFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes atSheetUp {
+  from { opacity: 0; transform: translate(-50%, 14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes atCenterPop {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Frosted dimmed backdrop behind open edge drawer (pointer-events: none keeps click-outside close working) */
+body:has(#cfMenu.show)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  background: rgba(13, 19, 18, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  animation: atFadeIn 0.22s ease;
+}
+
+/* Smooth fade & hide palette knife cleanly while any menu, popover, modal, or result card is open */
+#knife {
+  transition: opacity 0.16s ease;
+}
+body:has(#matchTools[open], #sselPop:not([hidden]), #cfMenu.show, .ov.show, #langMenu.show, #palSheet.show, #abOv.show, dialog[open], #mRes.show, #nameCard.show, #app.locked) #knife {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 1. SETTINGS MENU (#cfMenu) -> Full-Height Flush Right-Edge Frosted Drawer */
+#cfMenu {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  z-index: 250;
+  display: none;
+  flex-direction: column;
+  width: min(320px, 86vw);
+  height: 100dvh;
+  padding: max(22px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) 16px;
+  gap: 9px;
+  border-radius: 0;
+  border: 0;
+  border-left: 1.5px solid var(--line-strong);
+  background: rgba(241, 244, 241, 0.72);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: -14px 0 42px -12px rgba(13, 19, 18, 0.28);
+  overflow-y: auto;
+  animation: atDrawerIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark #cfMenu {
+  background: rgba(18, 25, 24, 0.74);
+  box-shadow: -16px 0 48px -10px rgba(0, 0, 0, 0.65);
+}
+#cfMenu.show { display: flex; }
+#cfMenu .cfMi {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(250, 252, 250, 0.68);
+  border-radius: var(--radius-btn);
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.14s, border-color 0.14s;
+}
+.dark #cfMenu .cfMi {
+  background: rgba(23, 32, 30, 0.68);
+}
+#cfMenu .cfMi:hover,
+#cfMenu .cfMi:focus-visible {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  outline: none;
+}
+#cfMenu .cfMi svg { color: var(--accent); flex: none; }
+#cfMenu .cfMi .cfVal { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--muted); }
+#cfMenu .cfSeg { background: var(--surface); border-radius: 4px; padding: 2px; border: 1px solid var(--line); }
+#cfMenu .cfSeg b { border-radius: 3px; font-size: 11px; padding: 2px 8px; color: var(--muted); }
+#cfMenu .cfSeg b.on { background: var(--accent); color: var(--accent-ink); }
+#cfMenu .cfSw.on i { background: var(--accent); }
+#cfMenu .cfSep { height: 1px; background: var(--border-soft); margin: 3px 4px; }
+#cfMenu .cfCredit { margin-top: auto; padding: 10px 4px 2px; font-size: 11px; color: var(--muted-light); text-align: center; }
+
+/* 2. GAME MODES (#matchTools / #matchToolList) -> Bottom Command Tile Deck */
+#matchTools[open] summary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent-shadow);
+}
+#matchToolList {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 220;
+  width: min(620px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--rail);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--shadow-float);
+  animation: atSheetUp 0.2s cubic-bezier(.2,.9,.3,1);
+}
+#matchToolList button,
+#matchToolList #myQBtn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.08);
+}
+#matchToolList button:hover,
+#matchToolList #myQBtn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* 3. SEASON POPOVER (#sselPop) -> Centered 4-Column Horizontal Matrix */
+#sselPop {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 290;
+  width: min(640px, calc(100vw - 28px)) !important;
+  max-height: 82dvh;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--rail);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: var(--shadow-float);
+  animation: atCenterPop 0.18s cubic-bezier(.2,.9,.3,1);
+}
+#sselPop .sopt {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border-radius: var(--radius-btn);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow: 1px 1px 0 rgba(21, 32, 28, 0.08);
+}
+#sselPop .sopt.allopt {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  padding: 11px 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#sselPop .sopt:hover { background: var(--accent-soft); border-color: var(--accent); }
+#sselPop .sopt.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (max-width: 600px) {
+  #sselPop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 4. SWATCH BOOK (#bookOv) -> Full-Screen Archive Browser */
+#bookOv { padding: 14px; }
+#bookOv .card {
+  width: 96vw;
+  max-width: 1320px;
+  height: 92dvh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 0;
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+#bookOv .card h2 { text-align: left; font-size: clamp(24px, 3.6vw, 34px); }
+.bookSub { text-align: left; margin-bottom: 8px; }
+#bookSearch {
+  max-width: 460px;
+  margin: 4px 0 0;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-soft);
+}
+.bsRow, #seasonRow, .palChips.book { justify-content: flex-start; }
+#bookGrid {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 12px;
+  align-content: start;
+  padding: 10px 2px 16px;
+}
+#bookOv .card .row {
+  position: sticky;
+  bottom: 0;
+  margin: 0;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--border-soft);
+  background: var(--panel);
+  justify-content: flex-end;
+}
+#bookOv .card .row .btn { flex: 0 0 auto; min-width: 150px; }
+
+/* 5. LEADERBOARD & PLAYER DIALOG -> Bold Viridian Header Band */
+.matchDialog {
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-card);
+}
+.matchDialog h2 {
+  margin: 0;
+  padding: 18px 22px 15px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 24px;
+}
+.matchDialog p { margin: 12px 22px 0; }
+.matchDialog input { width: calc(100% - 44px); margin: 12px 22px 0; }
+.dialogActions { padding: 16px 22px 20px; margin: 0; }
+#rankDialog { width: min(620px, calc(100vw - 24px)); }
+#rankDialog #rankStats { margin: 12px 22px 10px; font-weight: 600; }
+#rankList {
+  margin: 0 20px;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: var(--surface-soft);
+}
+#rankList:has(table) { padding: 0; color: var(--ink); }
+#rankList td:first-child { font-weight: 800; color: var(--accent); }
+#rankList tbody tr:nth-child(even) td { background: var(--panel); }
+#rankList tr.self td { background: var(--accent-soft) !important; color: var(--ink-strong); }
+#rankList tr.self td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
+
+/* 6. LANGUAGE PICKER (#langMenu) -> Wide 3x5 Multi-Column Grid */
+#langMenu .lm {
+  width: min(640px, calc(100vw - 24px));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--rail);
+}
+@media (max-width: 520px) {
+  #langMenu .lm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#langMenu button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-btn);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+}
+#langMenu button:hover { background: var(--accent-soft); border-color: var(--accent); }
+#langMenu button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }

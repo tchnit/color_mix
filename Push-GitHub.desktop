@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Push lên GitHub
+Comment=Commit các thay đổi của Color Mix và push nhánh hiện tại
+Icon=go-up
+Path=/home/merlin/Project/color_mix
+Terminal=true
+Exec=bash -c "set -e; trap 'echo \\"Push thất bại. Xem thông báo Git ở trên.\\"; if test -t 0; then read -r -p \\"Nhấn Enter để đóng.\\"; fi' ERR; branch=\\$(git symbolic-ref --short HEAD); git add -A; if ! git diff --cached --quiet; then git commit -m \\"Cập nhật Color Mix \\$(date -Iseconds)\\"; fi; git push origin \\"HEAD:refs/heads/\\$branch\\"; echo \\"Đã đồng bộ \\$branch lên origin.\\"; if command -v notify-send >/dev/null; then notify-send \\"Color Mix\\" \\"Đã đồng bộ \\$branch lên origin.\\" || true; fi"

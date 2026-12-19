@@ -288,6 +288,7 @@
     createCopyHex,
     bindCopyDelegation,
     createGlossController,
+    createKnifeSizeController,
     createPhotoPicker,
     applySeasonPaints,
     setPaintHexList,
@@ -626,7 +627,7 @@
         const part = document.createElement("span");
         const dot = document.createElement("i");
         dot.style.backgroundColor = paint.hex;
-        part.append(dot, (paint[lang] || paint.en) + " ×" + n);
+        part.append(dot, (paint[lang] || paint.en) + " ×" + (Math.round(n * 100) / 100));
         const pi = JAR_ORDER[index];
         const delta = (counts[pi] || 0) - (target.rec[pi] || 0);
         // Mark the net difference once, even when a color appears in several steps.
@@ -646,7 +647,9 @@
     if (rescue) mine.append("+ ");
     for (const action of recipeActions) {
       if (typeof action === "number") {
-        added[JAR_ORDER.indexOf(action)]++;
+        added[JAR_ORDER.indexOf(action)] += 1;
+      } else if (Array.isArray(action)) {
+        added[JAR_ORDER.indexOf(action[0])] += action[1];
       } else {
         showParts(mine, added);
         added.fill(0);
@@ -705,7 +708,8 @@
     onSaveMixedColor,
     getCustomTagLabel,
     formatChallengeBadge,
-    layoutCanvas: layoutCanvas2
+    layoutCanvas: layoutCanvas2,
+    knifeSizeCtrl
   }) {
     const appEl = document.getElementById("app");
     const canvasEl2 = document.getElementById("dish");
@@ -1067,7 +1071,7 @@
           const ay = prevY + (gy - prevY) * (s - 1) / steps;
           const bx = prevX + (gx - prevX) * s / steps;
           const by = prevY + (gy - prevY) * s / steps;
-          touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB);
+          touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB, knife2.getBladeScale());
         }
         const vx = (gx - prevX) / Math.max(1, SC);
         knife2.state.ov = {
@@ -1108,7 +1112,7 @@
     }
     function updateButtonsState() {
       const ready = state2.totalDabs > 0 && state2.stirP >= 1 && !pendingDrops && !busy && !autoMixing;
-      doneBtn.disabled = !ready || (!!rescue && dropsLeft() !== 0);
+      doneBtn.disabled = !ready || (!!rescue && Math.abs(dropsLeft()) > 1e-6);
       halfBtn.disabled = !(ready && state2.totalDabs > 0.6);
       if (autoMixBtn) {
         autoMixBtn.disabled = !(
@@ -1123,7 +1127,7 @@
       }
       const hb = document.getElementById("hintBtn");
       if (hb) {
-        hb.disabled = state2.revealed || pendingDrops > 0 || busy || autoMixing || (!!rescue && dropsLeft() <= 0);
+        hb.disabled = state2.revealed || pendingDrops > 0 || busy || autoMixing || (!!rescue && dropsLeft() <= 1e-6);
         hb.classList.toggle("hide", CONFIG.match.hint === false || state2.revealed);
       }
       if (editBtn) {
@@ -1340,13 +1344,15 @@
       updateControls();
     }
     function updateCounts() {
+      const rem = rescue ? Math.max(0, Math.round(dropsLeft() * 100) / 100) : null;
+      if (knifeSizeCtrl) knifeSizeCtrl.setMaxAllowed(rescue ? rem : null);
       if (rescue) {
         const labels = rescueText();
         rescueStatus.textContent = labels[0] + " · " + labels[3] + " " + rescue.before + "% · " +
-          labels[2] + " " + dropsLeft() + "/" + rescueLimit;
+          labels[2] + " " + rem + "/" + rescueLimit;
       }
       jarsEl.querySelectorAll(".jar").forEach((j) => {
-        j.disabled = !!rescue && dropsLeft() <= 0;
+        j.disabled = !!rescue && dropsLeft() <= 1e-6;
         const c = state2.counts[j.dataset.pi] || 0;
         const el = j.querySelector(".cnt");
         el.textContent = "×" + Math.round(c * 100) / 100;
@@ -1379,14 +1385,15 @@
       }
     }
     function addPaint(pi, btn) {
-      if (state2.revealed || busy || (rescue && dropsLeft() <= 0)) {
+      const amt = knifeSizeCtrl ? knifeSizeCtrl.getSize() : 1;
+      if (state2.revealed || busy || (rescue && (dropsLeft() <= 1e-6 || amt > dropsLeft() + 1e-6))) {
         audio2.stickyClick(0.15);
         return;
       }
       cancelAutoMix();
       clearHint();
       audio2.wake();
-      if (CONFIG.match.maxDabs > 0 && state2.totalDabs + 1 > CONFIG.match.maxDabs + 1e-3) {
+      if (CONFIG.match.maxDabs > 0 && state2.totalDabs + amt > CONFIG.match.maxDabs + 1e-3) {
         coachSay(mt2("max10"));
         audio2.stickyClick(0.2);
         btn.classList.add("shake");
@@ -1397,7 +1404,7 @@
       for (const dep of pendingDeposits) {
         if (!dep.applied) {
           dep.applied = true;
-          field2.deposit(dep.paint, dep.gx, dep.gy);
+          field2.deposit(dep.paint, dep.gx, dep.gy, dep.amount);
         }
       }
       history.push(
@@ -1409,14 +1416,14 @@
         })
       );
       if (history.length > CONFIG.match.undoLimit) history.shift();
-      const [gx, gy] = field2.pickSpot(pendingSpots, state2.HS);
+      const [gx, gy] = field2.pickSpot(pendingSpots, state2.HS, amt);
       pendingSpots.push([gx, gy]);
-      const dep = { paint: state2.paints[pi], gx, gy, applied: false };
+      const dep = { paint: state2.paints[pi], gx, gy, amount: amt, applied: false };
       pendingDeposits.push(dep);
-      recipeActions.push(pi);
+      recipeActions.push(amt === 1 ? pi : [pi, amt]);
       const isNew = !state2.counts[pi];
-      state2.counts[pi] = (state2.counts[pi] || 0) + 1;
-      state2.totalDabs++;
+      state2.counts[pi] = Math.round(((state2.counts[pi] || 0) + amt) * 100) / 100;
+      state2.totalDabs = Math.round((state2.totalDabs + amt) * 100) / 100;
       state2.stirP = isNew ? 0 : state2.stirP * 0.5;
       recomputeMean();
       updateCounts();
@@ -1437,11 +1444,12 @@
       pendingDrops++;
       const mx = (sx + tx) / 2;
       const my = Math.min(sy, ty) - 60;
+      const ds = Math.max(0.6, Math.min(1.45, Math.sqrt(amt)));
       const anim = d.animate(
         [
-          { transform: "translate(0,0) scale(.6)" },
-          { transform: `translate(${mx - sx}px,${my - sy}px) scale(1.1)`, offset: 0.5 },
-          { transform: `translate(${tx - sx - 9}px,${ty - sy - 9}px) scale(1.3,0.8)` }
+          { transform: `translate(0,0) scale(${(0.6 * ds).toFixed(2)})` },
+          { transform: `translate(${mx - sx}px,${my - sy}px) scale(${(1.1 * ds).toFixed(2)})`, offset: 0.5 },
+          { transform: `translate(${tx - sx - 9}px,${ty - sy - 9}px) scale(${(1.3 * ds).toFixed(2)},${(0.8 * ds).toFixed(2)})` }
         ],
         { duration: 420, easing: "cubic-bezier(.45,0,.55,1)" }
       );
@@ -1454,7 +1462,7 @@
         if (dIdx >= 0) pendingDeposits.splice(dIdx, 1);
         if (!dep.applied) {
           dep.applied = true;
-          field2.deposit(dep.paint, gx, gy);
+          field2.deposit(dep.paint, gx, gy, dep.amount);
         }
         audio2.dabSound();
         updateButtonsState();
@@ -1773,7 +1781,7 @@
     doneBtn.addEventListener("click", () => {
       audio2.wake();
       if (state2.revealed || pendingDrops || busy) return;
-      if (rescue && dropsLeft() !== 0) return;
+      if (rescue && Math.abs(dropsLeft()) > 1e-6) return;
       if (!state2.totalDabs) {
         coachSay(mt2("needPaint"));
         doneBtn.classList.add("shake");
@@ -1796,7 +1804,7 @@
       if ((e.target.closest("#mTarget") && !(pointer.parked && e.target.closest(".sq"))) ||
           (e.target.closest("#restorePanel") && !(pointer.parked && e.target.closest("#restoreArt"))) ||
           e.target.closest(
-        "dialog, button, input, a, .ov, header, #mSeasonRow, #sselPop, #hintMsg, #mRes, #cfMenu, #abOv, #palSheet, #langMenu"
+        "dialog, button, input, a, .ov, .knifeSizeBar, header, #mSeasonRow, #sselPop, #hintMsg, #mRes, #cfMenu, #abOv, #palSheet, #langMenu"
       )) {
         return;
       }
@@ -1863,7 +1871,7 @@
         const ay = g0y + (g1y - g0y) * (s - 1) / steps;
         const bx = g0x + (g1x - g0x) * s / steps;
         const by = g0y + (g1y - g0y) * s / steps;
-        touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB);
+        touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB, knife2.getBladeScale());
       }
       if (state2.totalDabs && touched > steps * 1.2 * field2.SC * field2.SC) {
         const before = state2.stirP;
@@ -2072,8 +2080,14 @@
     document.getElementById("knife"),
     document.getElementById("kPaint"),
     canvasEl,
-    { gripY: MATCH_GRIP_Y, scaleFactor: MATCH_KNIFE_SCALE }
+    { gripY: MATCH_GRIP_Y, scaleFactor: MATCH_KNIFE_SCALE, baseBlade: 0.8 }
   );
+  const knifeSizeCtrl = createKnifeSizeController({
+    containers: [document.getElementById("knifeSizeBar")],
+    knife,
+    audio,
+    getLang
+  });
   function layoutCanvas() {
     renderer.layout(() => {
       const d = (MATCH_GRIP_Y - 2) * knife.scale(renderer.S) / renderer.cs;
@@ -2190,6 +2204,7 @@
     mt,
     getLang,
     seasonPopover,
+    knifeSizeCtrl,
     getTarget: ensureTarget,
     onSeasonChange(nextSeason) {
       clearChallengeQuery();
@@ -2288,6 +2303,7 @@
     });
     menuModals.paintMenu();
     glossCtrl.updateButton();
+    knifeSizeCtrl.updateUI();
     ranking.render();
     customHexModal.paintButton();
     shareModal.paintButton();

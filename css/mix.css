@@ -6,6 +6,22 @@
   bottom: 10px;
 }
 
+#nameCard.show ~ #knifeSizeBar {
+  top: auto;
+  bottom: 10px;
+}
+
+#selKnifeRow {
+  display: flex;
+  justify-content: center;
+  margin: -2px 0 2px;
+}
+
+#selKnifeSize {
+  background: var(--panel);
+  border-color: var(--line);
+}
+
 #knife.parked svg path {
   pointer-events: visiblePainted;
   cursor: grab;

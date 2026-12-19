@@ -262,6 +262,26 @@
     tr: "Oto karıştır"
   };
 
+  const KNIFE_SIZES = [0.25, 0.5, 1, 2];
+  const KNIFE_BLADE_SCALES = { 0.25: 0.62, 0.5: 0.8, 1: 1, 2: 1.32 };
+  const KNIFE_SIZE_LABELS = {
+    en: "Blade size",
+    ja: "ヘラサイズ",
+    zh: "刮刀大小",
+    zht: "刮刀大小",
+    ko: "나이프 크기",
+    es: "Tamaño de espátula",
+    pt: "Tamanho da espátula",
+    fr: "Taille de spatule",
+    de: "Spachtelgröße",
+    it: "Misura spatola",
+    ru: "Размер мастихина",
+    id: "Ukuran pisau",
+    vi: "Cỡ dao",
+    th: "ขนาดเกรียง",
+    tr: "Spatula boyutu"
+  };
+
   Object.assign(CM, {
     BASE_PAINTS,
     JAR_ORDER,
@@ -271,6 +291,9 @@
     CONFIG,
     EDIT_LABELS,
     GLOSS_LABELS,
-    AUTO_MIX_LABELS
+    AUTO_MIX_LABELS,
+    KNIFE_SIZES,
+    KNIFE_BLADE_SCALES,
+    KNIFE_SIZE_LABELS
   });
 })(window.CM = window.CM || {});

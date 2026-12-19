@@ -152,6 +152,7 @@
     createCopyHex,
     bindCopyDelegation,
     createGlossController,
+    createKnifeSizeController,
     createBulkDeleteController,
     createPhotoPicker
   } = CM;
@@ -166,7 +167,8 @@
     seasonPopover: seasonPopover2,
     onStartMix,
     onRollBase,
-    onDeleteColor
+    onDeleteColor,
+    getScoopSize = () => 1
   }) {
     const screenEl = document.getElementById("selScreen");
     const titleEl = document.getElementById("selTitle");
@@ -273,7 +275,9 @@
         audio2.stickyClick(0.2);
         return;
       }
-      state2.sel[pi] = c >= CONFIG.maxPartsPerColor ? 0 : c + 1;
+      const step = getScoopSize();
+      const next = Math.round((c + step) * 100) / 100;
+      state2.sel[pi] = next > CONFIG.maxPartsPerColor + 1e-6 ? 0 : next;
       if (c === 0) state2.selOrder.push(+pi);
       if (state2.sel[pi] === 0) state2.selOrder = state2.selOrder.filter((x) => x !== +pi);
       audio2.stickyClick(state2.sel[pi] ? 0.5 : 0.3);
@@ -285,7 +289,7 @@
         const source = j.closest("#selScreen") ? state2.sel : state2.counts;
         const c = source[j.dataset.pi] || 0;
         const el = j.querySelector(".cnt");
-        el.textContent = "×" + c;
+        el.textContent = "×" + (Math.round(c * 100) / 100);
         el.classList.toggle("on", c > 0);
       });
     }
@@ -296,7 +300,7 @@
       rerollTxt.textContent = t2("reroll");
       goBtn.textContent = "🎨 " + t2("go");
       chosenEl.innerHTML = state2.selOrder.filter((k) => state2.sel[k] > 0).map(
-        (k) => `<i style="--c:${state2.paints[k].hex}">${state2.paints[k].temp ? "✨ " : ""}${state2.paints[k][lang2] || state2.paints[k].en} ×${state2.sel[k]}</i>`
+        (k) => `<i style="--c:${state2.paints[k].hex}">${state2.paints[k].temp ? "✨ " : ""}${state2.paints[k][lang2] || state2.paints[k].en} ×${Math.round(state2.sel[k] * 100) / 100}</i>`
       ).join("");
       screenEl.querySelectorAll(".jar").forEach((j) => {
         j.classList.toggle("sel", (state2.sel[j.dataset.pi] || 0) > 0);
@@ -749,7 +753,7 @@
           const ay = prevY + (gy - prevY) * (s - 1) / steps;
           const bx = prevX + (gx - prevX) * s / steps;
           const by = prevY + (gy - prevY) * s / steps;
-          touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB);
+          touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB, knife2.getBladeScale());
         }
         const vx = (gx - prevX) / Math.max(1, SC);
         knife2.state.ov = {
@@ -917,18 +921,20 @@
       while (more) {
         more = false;
         for (const pi of state2.selOrder) {
-          if (left[pi] > 0) {
-            queue.push(pi);
-            left[pi]--;
+          if (left[pi] > 1e-6) {
+            const amt = left[pi] >= 1 ? 1 : Math.round(left[pi] * 100) / 100;
+            queue.push({ pi, amt });
+            left[pi] = Math.round((left[pi] - amt) * 100) / 100;
             more = true;
           }
         }
       }
-      field2.dabScale = Math.max(0.42, Math.min(1, Math.sqrt(4.5 / queue.length)));
+      const totalAmt = queue.reduce((a, q) => a + q.amt, 0);
+      field2.dabScale = Math.max(0.42, Math.min(1, Math.sqrt(4.5 / Math.max(1, totalAmt))));
       const spots = [];
       const pendingSpots = [];
       for (let i = 0; i < queue.length; i++) {
-        const sp = field2.pickSpot(pendingSpots, state2.HS);
+        const sp = field2.pickSpot(pendingSpots, state2.HS, queue[i].amt);
         spots.push(sp);
         pendingSpots.push(sp);
       }
@@ -952,10 +958,10 @@
       );
       const ox = field2.N / 2 - mx;
       const oy = cyT - my;
-      queue.forEach((pi, k) => {
-        field2.deposit(state2.paints[pi], spots[k][0] + ox, spots[k][1] + oy);
-        state2.counts[pi] = (state2.counts[pi] || 0) + 1;
-        state2.totalDabs++;
+      queue.forEach((item, k) => {
+        field2.deposit(state2.paints[item.pi], spots[k][0] + ox, spots[k][1] + oy, item.amt);
+        state2.counts[item.pi] = (state2.counts[item.pi] || 0) + item.amt;
+        state2.totalDabs += item.amt;
       });
       state2.stirP = 0;
       recomputeMean();
@@ -963,7 +969,7 @@
     }
     document.addEventListener("pointerdown", (e) => {
       if (state2.phase !== "mix" || pointer.down) return;
-      if (e.target.closest("dialog, button, a, .ov, #selScreen, header, #nameCard, #cfMenu, #abOv, #palSheet, #langMenu")) {
+      if (e.target.closest("dialog, button, a, .ov, .knifeSizeBar, #selScreen, header, #nameCard, #cfMenu, #abOv, #palSheet, #langMenu")) {
         return;
       }
       cancelAutoMix();
@@ -1034,7 +1040,7 @@
         const ay = g0y + (g1y - g0y) * (s - 1) / steps;
         const bx = g0x + (g1x - g0x) * s / steps;
         const by = g0y + (g1y - g0y) * s / steps;
-        touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB);
+        touched += field2.smudge(ax, ay, bx, by, state2.stirP, state2.meanAbs, !!state2.meanRGB, knife2.getBladeScale());
       }
       if (state2.totalDabs && touched > steps * 1.2 * field2.SC * field2.SC) {
         const before = state2.stirP;
@@ -1293,6 +1299,15 @@
     document.getElementById("kPaint"),
     canvasEl
   );
+  const knifeSizeCtrl = createKnifeSizeController({
+    containers: [
+      document.getElementById("knifeSizeBar"),
+      document.getElementById("selKnifeSize")
+    ],
+    knife,
+    audio,
+    getLang
+  });
   function layoutCanvas() {
     renderer.layout(() => {
       const d = (GRIP_Y - 2) * knife.scale(renderer.S) / renderer.cs;
@@ -1372,6 +1387,7 @@
     seasonPopover,
     onRollBase: rollBase,
     onDeleteColor: deleteSavedColor,
+    getScoopSize: () => knifeSizeCtrl.getSize(),
     onStartMix() {
       pickerScreen.hide();
       pickerScreen.buildJars();
@@ -1503,6 +1519,7 @@
     });
     menuModals.paintMenu();
     glossCtrl.updateButton();
+    knifeSizeCtrl.updateUI();
     photoPicker.paintButton();
     const ncShareBtn = document.getElementById("ncShare");
     if (ncShareBtn) {

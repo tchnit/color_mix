@@ -10,6 +10,10 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 ## Trạng thái hiện tại
 
+- Nhấp đúp [Push-GitHub.desktop](./Push-GitHub.desktop) từ trình quản lý tệp Linux để commit các thay đổi và push nhánh hiện tại lên origin. Launcher dùng đường dẫn /home/merlin/Project/color_mix. Hai bản thử atelier/ và gallery/ được bỏ qua trong Git.
+
+- **Bản chính hiện tại (thư mục gốc [index.html](./index.html), [match.html](./match.html), [css/studio.css](./css/studio.css)) sử dụng giao diện & bố cục Atelier** (Botanical Drafting Table / Colorimetry Lab 2 cột, nền dot-grid Sage/Viridian, tối Night Printmaker, menu cài đặt `#cfMenu` là ngăn kéo dài sát cạnh phải trượt ra + kính mờ `backdrop-filter: blur(28px)`, bộ chọn mùa ma trận 4 cột, kho màu toàn màn hình, Chế độ chơi lưới 3 cột, BXH dải tiêu đề Viridian). Mọi chỉnh sửa tiếp theo áp dụng trực tiếp lên bản chính ở thư mục gốc (`?v=20261219k`). Âm thanh pha màu dùng bộ tổng hợp Web Audio 2 tầng chân thực (`buildStirBed`, `makePinkNoiseBuf`, `peelBufs`) trong [js/engine.js](./js/engine.js).
+
 - Menu ba gạch trên Pha tự do và Match có **Chế độ tối**, lưu chung bằng khóa `cm_dark_mode`. Hai trang mặc định dùng giao diện sáng.
 
 - BXH đang dùng Apps Script phiên bản 5. Tab `Players` lưu tổng điểm và số vòng theo người chơi. `MatchScores` lưu lịch sử và mã lượt để nhận biết yêu cầu gửi lại. Chạy `setupRanking()` để đối soát từng người.
@@ -496,3 +500,199 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
   - `node test.js`: **13/14 pass**, trong đó test `createBlendRound` **PASS (6ms)** (chỉ bài đo tốc độ `pickPaintsForHex("#00FF00")` chạy `875 ms` so với ngưỡng `400 ms`).
   - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**, dựng đủ 9 lọ sơn.
 - Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 14:39 UTC+7 · Antigravity · Đã xong · Đổi nhãn "Tất cả" trong bộ chọn mùa thành "Chủ đề mùa"**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/modals.js](./js/modals.js): trong `createSeasonPopover`, thêm bảng dịch 15 ngôn ngữ `SEASON_THEME_LABELS` (`vi: "Chủ đề mùa"`, `en: "Season theme"`, ...) và hàm `themeLabel(lang2)`, thay `t2("palAll")` bằng `themeLabel(lang2)` ở `buttonHTML` (khi `current === "all"`), `open` (mục `data-s="all"`) và `openFamilies` (mục `data-s="all"`). Giữ nguyên `t2("palAll")` cho chip lọc trong Sổ màu và nhãn phụ `<small>` của 4 nhóm mùa.
+  - [index.html](./index.html) & [match.html](./match.html): tăng phiên bản asset từ `?v=20261219e` lên `?v=20261219f`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless trên `file://index.html` và `file://match.html`: **0 lỗi console**; ở locale `en` nút `.sselBtn` hiển thị `Season theme`, ở locale `vi` (`LANGUAGE=vi --lang=vi`) nút `.sselBtn` trên `match.html` hiển thị `Chủ đề mùa`.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 14:55 UTC+7 · Antigravity · Đã xong · Thêm các nấc kích thước dao trên cọ (0.25, 0.5, 1, 2) tương ứng lượng màu bốc vào**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/config.js](./js/config.js): thêm `KNIFE_SIZES` (`[0.25, 0.5, 1, 2]`), `KNIFE_BLADE_SCALES` (`0.62`, `0.8`, `1`, `1.32`) và `KNIFE_SIZE_LABELS` (15 ngôn ngữ).
+  - [js/engine.js](./js/engine.js): hỗ trợ `amount` trong `field.deposit(paint, gx, gy, amount)` / `pickSpot(..., amount)` (bán kính tỉ lệ `sqrt(amount)`), `radScale` trong `field.smudge(...)`, và `setBladeScale(s)` / `getBladeScale()` trong `createKnifeController` (scale `#kBladeGrp` quanh mũi dao `(0, 2)` và dịch `#kBodyGrp` theo `baseBlade * (k - 1) * 92` để cổ/cán dao luôn khớp liền mạch, chuyển mượt theo frame).
+  - [js/modals.js](./js/modals.js): thêm `createKnifeSizeController` dùng chung, lưu chung `cm_knife_size` (số JSON qua `store.get/set`), đồng bộ nhiều thanh chọn `.knifeSizeBar`, hỗ trợ `setMaxAllowed` cho Rescue.
+  - [index.html](./index.html) & [match.html](./match.html): tách `<g id="kBladeGrp">` và `<g id="kBodyGrp">` trong SVG dao; gắn `#knifeSizeBar` ở góc trên trái `#dishBox` (và `#selKnifeSize` trong `#selKnifeRow` trên `#selScreen` của Pha tự do); tăng phiên bản asset lên `?v=20261219g`.
+  - [css/studio.css](./css/studio.css) & [css/mix.css](./css/mix.css): thêm style gọn cho `.knifeSizeBar` (hỗ trợ cả giao diện sáng/tối và tự trượt xuống góc dưới trái khi `#nameCard.show` trong Pha tự do).
+  - [js/mix.js](./js/mix.js): dùng nấc cỡ dao làm bước cộng màu trong `onJarClick`, cập nhật `startMix` tách chunk lẻ (`{ pi, amt }`), định dạng `×0.25` / `×0.5`, bỏ qua `.knifeSizeBar` ở `pointerdown` và truyền `bladeScale` cho `smudge`.
+  - [js/match.js](./js/match.js): dùng nấc cỡ dao làm lượng màu thêm trong `addPaint`, hỗ trợ Rescue (tự khóa các nấc lớn hơn số giọt còn lại và hạ nấc khi cần, hiển thị số giọt lẻ gọn, kiểm tra `Math.abs(dropsLeft()) > 1e-6`), cập nhật `renderRecipeColumns` ghi đúng tuple `[pi, amt]`, scale giọt rơi `.drop` theo `sqrt(amt)`, bỏ qua `.knifeSizeBar` ở `pointerdown` và truyền `bladeScale` cho `smudge`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Kiểm tra Node `field.deposit`: diện tích điểm ảnh tỉ lệ gần tuyệt đối với `amount` (`0.25`: 1596 px / 0.27×, `0.5`: 2906 px / 0.50×, `1`: 5837 px / 1.00×, `2`: 11742 px / 2.01×).
+  - Kiểm tra Node `renderRecipeColumns`: hiển thị chính xác `Vàng kim ×0.25`, `Trắng ×2`, chênh lệch `-0,25` / `+0,5`.
+  - Brave headless (`LANGUAGE=vi --lang=vi`) trên `file://index.html` và `file://match.html`: **0 lỗi console**; `#knifeSizeBar` / `#selKnifeSize` render đủ 4 nút `0.25 | 0.5 | 1 | 2` nhãn `Cỡ dao` (mặc định `1`), `#kBladeGrp` và `#kBodyGrp` khởi tạo đúng (`scale(1.0000)` / `scale(0.8000)`).
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 15:18 UTC+7 · Antigravity · Đã xong · Thiết kế lại giao diện “Quiet Physical Studio” (Sáng + Tối) cho cả Mix và Match**
+
+- Phạm vi và thay đổi thực tế —
+  - [css/base.css](./css/base.css): đổi token sang hệ màu trung tính quang học **Quiet Physical Studio** (`--paper: #ecece9` nền thạch cao/đá sáng, `--panel` / `--slab: #ffffff` khay sứ trắng, `--surface: #e3e3df`, `--ink: #232528`, `--accent: #2c4057` Prussian slate, `--accent-soft: #e6ebf1`); phối `Noto Serif` (`--font-display` cho tên màu và tiêu đề) + `Noto Sans` (`--font-body` / `--font-label` thay cho `Arial Black`) + `Noto Sans Mono` chỉ cho mã HEX; bỏ đổ bóng 3D dày kiểu đồ chơi và gradient vàng ở `.btn.main` / `.btn.ghost`; bổ sung `:focus-visible` rõ nét và `@media (prefers-reduced-motion: reduce)`; thu gọn khoảng cách `#selScreen` / `#selJars` trên màn hình điện thoại; trung tính hóa bóng và màu ấm ở modal, `#nameCard`, `#glossBtn`, `#cfMenu`, `#sselPop`, `#photoPickBtn`.
+  - [css/mix.css](./css/mix.css): chỉnh `#selKnifeRow` và `#selKnifeSize` theo bảng màu phẳng trung tính.
+  - [css/match.css](./css/match.css): trung tính hóa `#mTarget`, `#hintBtn`, `#hintMsg`, `.hint` ring (chuyển từ vàng sang Prussian slate), `#mRes`, `#rkBox`, `#referenceRecipe`, `#matchToolList`, `#myQBtn`, `#rankList tr.self td` và hộp thoại `.matchDialog` (`input:focus` rõ, không còn viền đen thô); đổi `#mTarget .lb` / `#mRes .pl` sang chữ thường/vừa thay vì giãn cách chữ lớn; chỉnh lại `#halfBtn[disabled]` và `#doneBtn[disabled]` bằng token bề mặt rõ tương phản trên cả Sáng lẫn Tối.
+  - [css/studio.css](./css/studio.css): làm phẳng `header` thành thanh studio nhẹ (`border-bottom`), giữ khay trộn `#dish` là điểm nhấn vật lý duy nhất (`var(--shadow-slab)`, ẩn bóng khi `#selScreen.show` mở bằng `body:has(#selScreen.show) #dish`), sửa lỗi lọ sơn thứ 9 (`Black`) bị rớt dòng lẻ `8 + 1` trên desktop (`#jars { max-width: 780px !important; flex-wrap: nowrap !important; }`), bỏ `text-transform: uppercase` trên `#jars .jar .nm`, giới hạn độ rộng `#mTarget` / `#mRes` / `#controls` / `#restorePanel` trên màn hình rộng để nút không bị kéo dài quá cỡ; nâng cấp `:root.dark` thành **Slate Darkroom** (`#17181b`, `#212328`, `#2b2e34`, `#d7dde6` nhấn trắng đá lạnh).
+  - [index.html](./index.html) & [match.html](./match.html): cập nhật `meta[name="theme-color"]` thành `#ecece9` và tăng mã đồng bộ `?v=20261219g` → `?v=20261219h`. Không sửa bất kỳ file nào trong `js/`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless (CDP, trước và sau khi sửa): **0 lỗi console** trên cả `index.html` và `match.html`; đã xem ảnh chụp đối chiếu trên mobile `412×860` và desktop `1100×760` ở cả giao diện Sáng và Tối. Xác nhận: cả 9 lọ sơn nằm gọn 1 hàng trên desktop, không còn bóng `#dish` tràn viền sau `#selScreen`, font `Noto Serif` sắc nét, nút `Done!` / `½ Toss half` ở trạng thái disabled dễ đọc trên cả Sáng lẫn Tối.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 15:27 UTC+7 · Antigravity · Đã xong · Tạo bản clone độc lập `atelier/` thiết kế lại hoàn toàn frontend (bố cục chia 2 cột Drafting Lab + bảng màu Sage/Viridian)**
+
+- Phạm vi và thay đổi thực tế —
+  - Tạo bản clone độc lập hoàn toàn trong thư mục `atelier/` (mở trực tiếp `atelier/index.html` và `atelier/match.html` offline bằng `file://`, không đụng vào bản gốc ở thư mục gốc).
+  - Sao chép nguyên vẹn `favicon.ico` và toàn bộ 10 file `js/*.js` sang `atelier/js/` (0 dòng logic JS bị sửa; giữ nguyên vật lý canvas, toán pha màu, 15 ngôn ngữ, chế độ tối `cm_dark_mode`, Cứu màu, Phục chế, Chuỗi liên tục, Trộn 2 màu mẫu, Hút màu từ ảnh, Đố bạn, BXH).
+  - Viết lại cấu trúc HTML 2 cột (`.atRail` thanh điều khiển trái `356px` + `.atStage` bàn vẽ dot-grid phải) trong [atelier/index.html](./atelier/index.html) và [atelier/match.html](./atelier/match.html) (gắn đồng bộ `?v=20261219at1`, giữ nguyên toàn bộ ID/class/SVG dao/modal mà JS cần).
+  - Tạo hệ thống giao diện hoàn toàn mới [atelier/css/atelier.css](./atelier/css/atelier.css) (kết hợp nền CSS gốc sao chép ở `atelier/css/{base,mix,match}.css`):
+    - **Sáng (Botanical Drafting Mat):** nền bàn vẽ xanh đá nhạt `#E1E6E2` có lưới chấm dot-grid `20px`, thanh console `#F1F4F1`, giấy vellum `#FAFCFA`, mực than thông `#15201C`, nhấn Viridian `#0E6B5D`, bo góc kỹ thuật `4px–8px`, viền cấu trúc `1.5px` + bóng cứng nhẹ `2px 2px 0`.
+    - **Tối (Night Printmaker):** nền khoáng tối `#0D1312`, console `#121918`, giấy tối `#17201E`, chữ `#E4EBE8`, nhấn `#4CC3AD`.
+    - **Desktop (`>= 900px`):** Match đặt bảng 3×3 lọ sơn + thẻ màu đích + cụm nút ngay trong cột trái (nút 🏆/📖 thu gọn icon để không bao giờ đè lên `Mix | Match` ở cả 15 ngôn ngữ), thẻ kết quả `#mRes` nổi giữa bàn vẽ; Free-Mix trưng bày 9 giọt màu lớn 3×3 trên nền dot-grid bên phải.
+    - **Mobile (`< 900px`):** dùng `display: contents` + `order` xếp lại gọn gàng, khay 9 lọ Match cân đối `5 + 4`.
+- Kiểm tra —
+  - Kiểm tra tĩnh tài nguyên `atelier/index.html` (14 asset) & `atelier/match.html` (15 asset): không còn `<style>` / `<script>` nội tuyến, đồng nhất `v=20261219at1`, đủ file.
+  - Brave headless (CDP): **0 lỗi console** trên cả `atelier/index.html` và `atelier/match.html`; đã xem ảnh chụp đối chiếu desktop `1200×760` (Sáng & Tối) và mobile `412×860` (Sáng), sửa triệt để lỗi tràn nhãn header cột trái và bố cục `6 + 3` thành `5 + 4`.
+  - `node test.js` (bản gốc): **14 passed, 0 failed**.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 15:36 UTC+7 · Antigravity · Đã xong · Tối ưu responsive toàn diện cho `atelier/` (điện thoại nhỏ `360px`, điện thoại ngang `812×375` / `932×430`, tablet `768×1024`, safe-area tai thỏ)**
+
+- Phạm vi và thay đổi thực tế —
+  - [atelier/css/atelier.css](./atelier/css/atelier.css):
+    - **Desktop (`min-width: 900px` & `min-height: 541px`):** giữ bố cục 2 cột rộng `356px` + bàn vẽ dot-grid; đảm bảo điện thoại xoay ngang cỡ lớn (`932×430`) đi vào chế độ landscape gọn thay vì desktop.
+    - **Điện thoại xoay ngang (`max-height: 540px` & `min-width: 560px`):** chuyển sang chia **2 cột gọn** (`284px` rail trái cuộn được + bàn vẽ lớn bên phải ~`508×359` trên `812×375`). Trong Match đặt khay 9 lọ dạng `5 + 4` gọn (`42px`) + cụm nút nhỏ (`32px`) vừa khít không cần cuộn; trong Free-Mix hiển thị trọn 3×3 giọt màu bên phải + đủ `× Clear`, `🎲`, `✨`, `Mix!` 1 dòng (`ctlBot: 367 <= 375`).
+    - **Tablet dọc (`600px–899px` & `min-height: 541px`):** 9 lọ Match nằm gọn **1 hàng ngang** (`max-width: 720px`), mở rộng không gian khay pha (`748×672` trên `768×1024`), thanh nút căn giữa `640px`.
+    - **Điện thoại dọc nhỏ (`max-height: 680px` & `max-width: 350px`):** thu gọn thẻ đích & lọ sơn để khay pha rộng hơn (`340×250` trên `360×640`), chống tràn ngang ở máy siêu hẹp.
+    - **Safe-area (`env(safe-area-inset-*)`):** đệm tự động cho vùng tai thỏ/thanh điều hướng cạnh dưới/trái/phải trên cả dọc lẫn ngang.
+  - [atelier/index.html](./atelier/index.html) & [atelier/match.html](./atelier/match.html): thêm `viewport-fit=cover` vào `<meta name="viewport">` và nâng chuỗi chống cache đồng bộ lên `?v=20261219at2`. Không sửa `js/` và không đụng bản gốc.
+- Kiểm tra —
+  - Brave headless (CDP): **0 lỗi console**, `overflowX: false` trên toàn bộ kích thước `360×640`, `390×844`, `812×375`, `932×430`, `768×1024`.
+  - Đã xem trực tiếp ảnh chụp `match-360x640`, `match-768x1024`, `match-812x375` (`ctlBot: 370 / 375`), `index-812x375` (`ctlBot: 367 / 375`): mọi phần tử đều vừa khít, không bị cắt hay chồng lấn.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 15:43 UTC+7 · Antigravity · Đã xong · Thiết kế lại hiệu ứng âm thanh pha màu chân thực (Web Audio synthesis)**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/engine.js](./js/engine.js) & [atelier/js/engine.js](./atelier/js/engine.js) (`createAudioEngine`):
+    - **Thay hẳn tiếng `stickyClick` lặp dày kiểu metronome (`8–15 kHz` ở `9–16.5 Hz`) bằng bộ tổng hợp vật lý 2 tầng liên tục (`buildStirBed` + `makePinkNoiseBuf` loop 2.2s crossfade không khớp nối):**
+      - **Lớp A — Heavy Paste Shear (`85–710 Hz` + peaking `300–430 Hz`):** âm miết sơn dầu/acrylic dày, trầm ấm, tự động mở bộ lọc và tăng độ dày theo tốc độ dao (`pointer.speed`) và lượng sơn tiếp xúc (`pointer.touch`).
+      - **Lớp B — Steel Blade Glide (`1050–2500 Hz`, bandpass `Q: 1.3`):** tiếng lưỡi dao thép mảnh lướt mượt trên mặt khay kính/sứ, stereo pan lượn nhẹ theo nét khuấy.
+      - Tự động tắt êm (`quietStirBed`) khi nhấc dao, ngừng kéo hoặc tắt tiếng (`setSound(false)`), không rò âm.
+    - **Micro-pop tách sơn ướt (`peelBufs`, `680–2550 Hz`, 12 biến thể):** kích hoạt thưa hơn (`1.8–6 Hz`, cộng dồn khi tăng tốc `surge` qua sơn dày), tạo cảm giác lật và tách lớp sơn đặc tự nhiên.
+    - **Làm mới `dabSound()`:** tiếng *bụp* mềm rơi giọt sơn (sine trượt tần `205–260 Hz → 78–100 Hz`) + tiếng tán sơn ẩm (`dabBufs`) + 1 pop nhẹ ổn định mặt sơn.
+    - **Làm mới `scrapeSound()`:** tiếng lưỡi dao thép gạt ngang kính mượt mà (`2200 → 540 Hz` + lớp thân trầm `520 Hz`), bỏ tiếng rung `38 Hz` thô trước đó.
+    - **Làm ấm `clickBufs` (`1200–3200 Hz`):** giữ nguyên toàn bộ API trả về của `createAudioEngine`.
+  - Đồng bộ mã chống cache: [index.html](./index.html) & [match.html](./match.html) → `?v=20261219i`; [atelier/index.html](./atelier/index.html) & [atelier/match.html](./atelier/match.html) → `?v=20261219at3`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless (CDP với `--autoplay-policy=no-user-gesture-required`): gọi thực tế `wake()`, `dabSound()`, `scrapeSound()`, 20 khung `stirAudio()` (chậm → nhanh → nhấc dao → tắt/bật tiếng) trên cả `match.html` và `atelier/match.html` → **0 lỗi console**, trạng thái sạch.
+- Bàn giao — Đã hoàn tất. Hãy đeo tai nghe và kéo dao thử cả nét chậm (sơn đặc trầm) lẫn nét nhanh (lướt dao thép) để cảm nhận trực tiếp (bản tự động trong Node/headless không phát loa vật lý). Chưa `git commit`/`push`.
+
+**2026-12-19 16:04 UTC+7 · Antigravity · Đã xong · Tạo bản clone độc lập thứ 2 `gallery/` (Cobalt Floating Gallery — bố cục nổi hoàn toàn khác biệt)**
+
+- Phạm vi và thay đổi thực tế —
+  - Tạo bản clone độc lập thứ 2 tại thư mục `gallery/` (mở trực tiếp [gallery/index.html](./gallery/index.html) và [gallery/match.html](./gallery/match.html) offline qua `file://`, không đụng vào bản gốc hay `atelier/`).
+  - Sao chép nguyên vẹn `favicon.ico` và toàn bộ 10 file `js/*.js` (đã gồm bộ âm thanh pha màu 2 tầng mới) vào `gallery/js/` — 0 dòng logic JS bị sửa; đồng bộ chống cache `?v=20261219gl2`.
+  - Kiến trúc HTML & CSS hoàn toàn mới ([gallery/index.html](./gallery/index.html), [gallery/match.html](./gallery/match.html), [gallery/css/gallery.css](./gallery/css/gallery.css)) khác hẳn cả bản gốc lẫn `atelier/`:
+    - **Không thanh header, không sidebar trái:** thay bằng **2 cụm pill kính mờ nổi** ở 2 góc trên (`backdrop-filter: blur(22px)`).
+    - **Khay trộn gốm bo lớn nổi giữa spotlight (`border-radius: 34px` desktop / `24px` mobile)** trên nền sáng `#F0F2F7` hoặc tối Midnight Gallery `#0A0D14`, nhấn **Yves Klein Cobalt** `#2348E8` (tối `#6B8AFF`), font điêu khắc **`Yrsa`** + `Noto Sans`.
+    - **Tấm mẫu màu Pantone dọc cao nổi bên PHẢI** trong Match (desktop & landscape).
+    - **Floating Glass Capsule Dock** ở đáy màn hình gom trọn cả 9 lọ sơn + vạch chia + cụm nút hành động (desktop/tablet/landscape nằm 1 thanh ngang gọn, mobile dọc `5 + 4` dễ chạm).
+    - **Free-Mix Picker:** tiêu đề `Yrsa` lớn chính giữa phía trên **kệ kính ngang** trưng bày 9 giọt màu lớn (mobile tự xếp `3×3`) và thanh hành động nổi dưới đáy.
+- Kiểm tra —
+  - Kiểm tra tĩnh `gallery/index.html` (14 asset) & `gallery/match.html` (15 asset): hợp lệ, không inline `<style>`/`<script>`, đồng bộ `?v=20261219gl2`.
+  - Brave headless (CDP): **0 lỗi console**, `overflowX: false` trên toàn bộ kích thước `1280×780` (Sáng & Tối), `768×1024`, `390×844`, `812×375`.
+  - Đã xem trực tiếp ảnh chụp trước/sau trên cả 6 khung hình: sửa dứt điểm lỗi lọ cắt nửa ở `gallery-match-mobile-light` (`5 + 4` trọn vẹn), lỗi lọ cạ mép pill ở `gallery-match-landscape` (vừa khít `dock [78..734]`, `jars [93..431]`) và `1` hàng 9 lọ gọn trên tablet `768×1024`.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:14 UTC+7 · Antigravity · Đã xong · Xóa sạch CSS cũ trong `gallery/` và viết lại từ đầu 1 file `chroma.css` (kể cả bố cục mới cho toàn bộ menu/modal/drawer)**
+
+- Phạm vi và thay đổi thực tế —
+  - **Xóa bỏ hoàn toàn** `gallery/css/{base,mix,match,gallery}.css` (không còn 1 dòng CSS kế thừa nào).
+  - **Viết mới từ số 0 duy nhất [gallery/css/chroma.css](./gallery/css/chroma.css)** (gồm reset, token Sáng/Tối, hiệu ứng, màn chính, khay dock nổi và toàn bộ menu/modal/drawer với kiến trúc mới hoàn toàn):
+    - `#cfMenu` (Cài đặt): **Studio Inspector Drawer** toàn chiều cao bám cạnh phải màn hình (`backdrop-filter: blur(28px)`).
+    - `#matchToolList` (Chế độ chơi): **Command Tile Deck** lưới 3 cột nổi phía trên dock đáy thay vì cụm pill thả xuống.
+    - `#sselPop` (Chọn mùa): **Ma trận 4 cột ngang** (`Spring | Summer | Autumn | Winter`) dạng thẻ dọc dưới dải Cobalt `Season theme`, căn giữa màn hình (mobile tự xuống 2×2).
+    - `#bookOv` (Sổ màu): **Trình duyệt kho màu toàn màn hình** (`96vw × 92dvh`) kiểu gallery archive, tiêu đề `Yrsa` lớn.
+    - `#rankDialog` & `#playerDialog` (BXH / Tên người chơi): dải tiêu đề Cobalt đậm phủ kín cạnh trên, dòng tự thân ghim có vạch Cobalt dọc trái, khoảng đệm rõ cho thông báo lỗi/rỗng.
+    - `#langMenu` (Ngôn ngữ): lưới đa cột rộng `3×5` (mobile `2` cột).
+    - Tự ẩn dao `#knife` (`opacity: 0; pointer-events: none`) khi bất kỳ menu/popover/modal nào đang mở để không bao giờ đè lên chữ.
+  - [gallery/index.html](./gallery/index.html) & [gallery/match.html](./gallery/match.html): chỉ nạp **1 file CSS duy nhất** `./css/chroma.css?v=20261219cr2` (đồng bộ `?v=20261219cr2` cho toàn bộ script). Không sửa `js/`, bản gốc hay `atelier/`.
+- Kiểm tra —
+  - Brave headless (CDP) ở `1280×780`: **0 lỗi console**; đã mở và kiểm tra ảnh chụp trực tiếp cả **6 menu/modal** (`#cfMenu`, `#matchToolList`, `#sselPop`, `#bookOv`, `#rankDialog`, `#langMenu`). Xác nhận không còn dao đè lên menu, ma trận 4 mùa sắc nét, khoảng đệm `#rankList` gọn đẹp.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:18 UTC+7 · Antigravity · Đã xong · Áp dụng bố cục của bản `atelier/` làm bản gốc (root)**
+
+- Phạm vi và thay đổi thực tế —
+  - [css/studio.css](./css/studio.css): sao chép nguyên vẹn `atelier/css/atelier.css` (bố cục 2 cột desktop `356px` rail trái + bàn vẽ dot-grid phải, chế độ tối Night Printmaker `#0D1312` / `#4CC3AD`, landscape 2 cột gọn `284px`, tablet 9 lọ 1 hàng, mobile `5 + 4`, safe-area `env(safe-area-inset-*)`).
+  - [index.html](./index.html) & [match.html](./match.html): sao chép khung HTML 2 cột từ `atelier/`, trỏ CSS cuối sang `./css/studio.css` và đồng bộ mã chống cache `?v=20261219j`.
+  - Xác nhận `js/*.js` và `css/{base,mix,match}.css` vốn đã giống hệt giữa bản gốc và `atelier/` (bao gồm bộ âm thanh pha màu 2 tầng mới). Giữ nguyên cả `atelier/` và `gallery/`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless (CDP): **0 lỗi console**, `overflowX: false`, `hasRail: true`, `hasStage: true`, `jars: 9` trên cả `index.html` và `match.html` (`1200×760`, `390×844`, `812×375`); đã xem ảnh chụp desktop của cả 2 trang xác nhận đúng bố cục Atelier.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:24 UTC+7 · Antigravity · Đã xong · Áp dụng bố cục menu/modal của `gallery/` cho bản `atelier/` (giữ bảng màu Sage/Viridian của Atelier)**
+
+- Phạm vi và thay đổi thực tế —
+  - [atelier/css/atelier.css](./atelier/css/atelier.css): bổ sung trọn bộ bố cục menu/popover/modal kiểu `gallery/` theo đúng chất liệu kỹ thuật của Atelier (bo góc `4px–8px`, viền `1.5px`, bóng cứng lệch nhẹ, màu Viridian `#0E6B5D` / tối `#4CC3AD`):
+    - `#cfMenu`: **Inspector Drawer** toàn chiều cao bám cạnh phải màn hình.
+    - `#matchToolList`: **Command Tile Deck** lưới 3 cột nổi ở đáy màn hình.
+    - `#sselPop`: **Ma trận 4 cột ngang** căn giữa dưới dải Viridian `Season theme` (mobile `2×2`).
+    - `#bookOv`: **Kho màu toàn màn hình** (`96vw × 92dvh`) có thanh nút `Close` dính đáy phải.
+    - `#rankDialog` & `#playerDialog`: dải tiêu đề Viridian đậm phủ kín cạnh trên, khoảng đệm rõ trong `#rankList`, dòng tự thân có vạch dọc Viridian trái.
+    - `#langMenu`: lưới đa cột rộng `3×5` (mobile `2` cột).
+    - Tự ẩn dao `#knife` khi bất kỳ menu/popover/modal nào đang mở.
+  - [atelier/index.html](./atelier/index.html) & [atelier/match.html](./atelier/match.html): tăng mã đồng bộ lên `?v=20261219at4`. Không sửa `js/`, bản gốc hay `gallery/`.
+- Kiểm tra —
+  - Brave headless (CDP) ở `1200×760`: **0 lỗi console**; đã chụp và kiểm tra trực tiếp cả 5 màn menu/modal (`#cfMenu`, `#matchToolList`, `#sselPop`, `#bookOv`, `#rankDialog`) — toàn bộ hiển thị sắc nét, không đè dao lên chữ.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:27 UTC+7 · Antigravity · Đã xong · Nâng cấp menu `#cfMenu` trong `atelier/` thành ngăn kéo dài sát cạnh phải trượt ra + kính mờ backdrop-filter**
+
+- Phạm vi và thay đổi thực tế —
+  - [atelier/css/atelier.css](./atelier/css/atelier.css): đổi `#cfMenu` từ hộp nổi cách viền `12px` sang **ngăn kéo dài sát cạnh phải** (`top: 0; right: 0; bottom: 0; height: 100dvh; width: min(320px, 86vw); border-radius: 0`), trượt mượt từ ngoài mép (`translateX(100%) → 0`), nền kính mờ xuyên thấu (`rgba(241,244,241,0.72)` / tối `rgba(18,25,24,0.74)` + `backdrop-filter: blur(28px) saturate(165%)`), các thẻ nút bên trong bán trong suốt (`0.68`), kèm lớp phủ mờ phía sau `body:has(#cfMenu.show)::after` (`blur(6px)`, `pointer-events: none` để bấm ra ngoài vẫn đóng menu bình thường).
+  - [atelier/index.html](./atelier/index.html) & [atelier/match.html](./atelier/match.html): tăng mã chống cache đồng bộ lên `?v=20261219at5`.
+- Kiểm tra —
+  - Brave headless (CDP): **0 lỗi console**; đã chụp và kiểm tra trực tiếp trên desktop `1200×760` và mobile `390×844` — hiệu ứng kính mờ xuyên qua giọt màu và lớp nền mờ phía sau sắc nét, dễ đọc.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:30 UTC+7 · Antigravity · Đã xong · Chọn `atelier/` làm bản chính ở thư mục gốc (`?v=20261219k`)**
+
+- Phạm vi và thay đổi thực tế —
+  - Sao chép trọn bộ bản `atelier/` mới nhất (bố cục 2 cột Drafting Lab, responsive điện thoại dọc/ngang/tablet/safe-area, toàn bộ menu/modal kiểu Gallery, ngăn kéo `#cfMenu` sát cạnh phải trượt kính mờ `blur(28px)`) lên bản chính ở thư mục gốc: [css/studio.css](./css/studio.css), [index.html](./index.html), [match.html](./match.html), nâng đồng bộ `?v=20261219k`.
+  - Xác nhận `diff -q css/studio.css atelier/css/atelier.css` và `diff -qr js atelier/js` đều khớp 100% (bao gồm bộ âm thanh pha màu 2 tầng mới).
+  - Cập nhật **Trạng thái hiện tại** trong `AGENTS.md` để ghi nhận bản chính hiện tại ở thư mục gốc và quy ước sửa trực tiếp trên bản chính từ giờ.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless (CDP): **0 lỗi console** trên `match.html`, ngăn kéo `#cfMenu` mở mượt (`h: 760 === vh`, `backdropFilter: blur(28px) saturate(1.65)`).
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`. Hai thư mục clone `atelier/` và `gallery/` vẫn giữ nguyên.
+
+**2026-12-19 16:38 UTC+7 · Antigravity · Đã xong · Đặt mũi dao trùng đúng vị trí trỏ chuột thay vì thân/cán dao**
+
+- Phạm vi và thay đổi thực tế —
+  - [js/engine.js](./js/engine.js) (`createKnifeController.tipFrom`): trước đây `tipFrom` đẩy mũi dao lệch khỏi con trỏ chuột về phía thân/cán (`d = Math.min((gripY - 2) * scale(S), inset / 2)`), chỉ kéo mũi về chuột ở sát mép khay. Nay trả thẳng `[fx, fy]` để mũi dao `(0, 2)` (tương ứng `translate(-30px, -2px)`) luôn bám chính xác 100% vào vị trí trỏ chuột/ngón tay ở mọi nơi trong và ngoài khay (áp dụng cho cả Pha tự do và Match trên bản chính).
+  - [index.html](./index.html) & [match.html](./match.html): nâng đồng bộ `?v=20261219k` → `?v=20261219l`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless (CDP) kéo chuột giữa khay trên `match.html`: con trỏ `[738, 350]`, CSS transform `#knife` là `translate(738px, 350px) ... translate(-30px, -2px)` (sai số **0 px**), **0 lỗi console**.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:41 UTC+7 · Antigravity · Đã xong · Ẩn dao `#knife` khi hiện thẻ kết quả / làm xong**
+
+- Phạm vi và thay đổi thực tế —
+  - [css/studio.css](./css/studio.css): bổ sung `transition: opacity 0.16s ease` cho `#knife` và thêm `#mRes.show, #nameCard.show, #app.locked` vào bộ chọn `body:has(...) #knife { opacity: 0; pointer-events: none; z-index: 1; }`. Khi bấm **Chấm điểm** (Match) hoặc khi thẻ tên màu hiện lên (Pha tự do), dao tự mờ biến mất để không che ô màu kết quả; khi bấm **Sửa lại** / **Chơi lại** / **Màn tiếp** dao tự hiện lại mượt mà.
+  - [index.html](./index.html) & [match.html](./match.html): nâng đồng bộ `?v=20261219l` → `?v=20261219m`.
+- Kiểm tra —
+  - `node test.js`: **14 passed, 0 failed**.
+  - Brave headless (CDP) trên `match.html`: khi `#mRes.show` + `#app.locked` thì `opacity: 0, pointerEvents: none`; khi đóng thẻ / mở khóa thì `opacity: 1`; **0 lỗi console**.
+- Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
+
+**2026-12-19 16:47 UTC+7 · Codex · Đã xong · Nút push nhanh**
+
+- Tạo launcher Linux trong thư mục gốc và thêm các bản thử cùng file tạm vào .gitignore. Kiểm thử bằng remote Git cục bộ.
+- Đã xác thực launcher và thử qua GIO với remote cục bộ: tạo commit, bỏ qua prototype/file tạm và push cả commit đã có khi cây làm việc sạch. Chưa push repo thật.

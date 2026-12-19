@@ -1,2 +1,12 @@
 /README.md
 /.vite/
+
+# Local design prototypes; the playable version is at the repository root.
+/atelier/
+/gallery/
+
+# Editor backups and temporary files
+*~
+*.swp
+*.tmp
+.DS_Store
