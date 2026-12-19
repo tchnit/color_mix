@@ -427,6 +427,7 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 - Thêm lựa chọn trong menu ba gạch của index.html và match.html, dùng chung logic js/modals.js và màu giao diện trong css/studio.css.
 - Đã thử trên Brave: bật ở Pha tự do, tải lại, sang Match, tắt bằng phím Space và kiểm tra tab kia cập nhật. Màu đích giữ cùng giá trị RGB. 14/14 kiểm thử đạt. Chưa push.
 
-**2026-12-18 17:55 UTC+7 · Codex · Đang làm · Xuất bản và kiểm tra chế độ tối trên Pages**
+**2026-12-18 17:55 UTC+7 · Codex · Đã xong · Xuất bản và kiểm tra chế độ tối trên Pages**
 
 - Thử bật, tắt ở từng trang, tải lại và chuyển giữa Pha tự do với Match.
+- Đã push edd5cad. Brave trên Pages xác nhận bật và tắt ở mỗi trang, tải lại, chuyển trang và quay về đều giữ đúng màu nền và trạng thái nút. Khi push, 13/14 kiểm thử đạt; bài hiệu năng giải HEX cũng vượt ngưỡng trên bản trước thay đổi.
