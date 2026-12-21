@@ -12,9 +12,9 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 - Nhấp đúp [Push-GitHub.desktop](./Push-GitHub.desktop) từ trình quản lý tệp Linux để commit các thay đổi và push nhánh hiện tại lên origin. Launcher dùng đường dẫn /home/merlin/Project/color_mix. Hai bản thử atelier/ và gallery/ được bỏ qua trong Git.
 
-- **Bản chính hiện tại (thư mục gốc [index.html](./index.html), [match.html](./match.html), [css/studio.css](./css/studio.css)) sử dụng giao diện & bố cục Atelier** (Botanical Drafting Table / Colorimetry Lab 2 cột, nền dot-grid Sage/Viridian, tối Night Printmaker, menu cài đặt `#cfMenu` là ngăn kéo dài sát cạnh phải trượt ra + kính mờ `backdrop-filter: blur(28px)`, bộ chọn mùa ma trận 4 cột, kho màu toàn màn hình, menu Chế độ chơi mở giữa màn hình theo lưới, BXH dải tiêu đề Viridian). Mọi chỉnh sửa tiếp theo áp dụng trực tiếp lên bản chính ở thư mục gốc (`?v=20261221c`). Âm thanh pha màu dùng bộ tổng hợp Web Audio 2 tầng chân thực (`buildStirBed`, `makePinkNoiseBuf`, `peelBufs`) trong [js/engine.js](./js/engine.js).
+- **Bản chính hiện tại (thư mục gốc [index.html](./index.html), [match.html](./match.html), [css/studio.css](./css/studio.css)) sử dụng giao diện & bố cục Atelier** (Botanical Drafting Table / Colorimetry Lab 2 cột, nền dot-grid Sage/Viridian, tối Night Printmaker, menu cài đặt `#cfMenu` là ngăn kéo dài sát cạnh phải trượt ra + kính mờ `backdrop-filter: blur(28px)`, bộ chọn mùa ma trận 4 cột, kho màu toàn màn hình, menu Chế độ chơi mở giữa màn hình theo lưới, BXH dải tiêu đề Viridian). Mọi chỉnh sửa tiếp theo áp dụng trực tiếp lên bản chính ở thư mục gốc (`?v=20261221e`). Âm thanh pha màu dùng bộ tổng hợp Web Audio 2 tầng chân thực (`buildStirBed`, `makePinkNoiseBuf`, `peelBufs`) trong [js/engine.js](./js/engine.js).
 
-- Menu ba gạch trên Pha tự do và Match có **Chế độ tối**, lưu chung bằng khóa `cm_dark_mode`. Hai trang mặc định dùng giao diện sáng. Menu bên cho chọn Atelier, Indigo hoặc Terracotta và màu nền bàn pha, lưu chung qua `cm_theme` và `cm_background`.
+- Menu ba gạch trên Pha tự do và Match có **Chế độ tối**, lưu chung bằng khóa `cm_dark_mode`. Hai trang mặc định dùng giao diện sáng. Menu bên cho chọn Atelier, Indigo, Terracotta, Gallery, Sakura, Forest, Lagoon hoặc Amber và màu nền bàn pha, lưu chung qua `cm_theme` và `cm_background`.
 
 - BXH đang dùng Apps Script phiên bản 5. Tab `Players` lưu tổng điểm và số vòng theo người chơi. `MatchScores` lưu lịch sử và mã lượt để nhận biết yêu cầu gửi lại. Chạy `setupRanking()` để đối soát từng người.
 
@@ -661,7 +661,7 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
   - Brave headless (CDP): **0 lỗi console**; đã chụp và kiểm tra trực tiếp trên desktop `1200×760` và mobile `390×844` — hiệu ứng kính mờ xuyên qua giọt màu và lớp nền mờ phía sau sắc nét, dễ đọc.
 - Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
 
-**2026-12-19 16:30 UTC+7 · Antigravity · Đã xong · Chọn `atelier/` làm bản chính ở thư mục gốc (`?v=20261221c`)**
+**2026-12-19 16:30 UTC+7 · Antigravity · Đã xong · Chọn `atelier/` làm bản chính ở thư mục gốc (`?v=20261221e`)**
 
 - Phạm vi và thay đổi thực tế —
   - Sao chép trọn bộ bản `atelier/` mới nhất (bố cục 2 cột Drafting Lab, responsive điện thoại dọc/ngang/tablet/safe-area, toàn bộ menu/modal kiểu Gallery, ngăn kéo `#cfMenu` sát cạnh phải trượt kính mờ `blur(28px)`) lên bản chính ở thư mục gốc: [css/studio.css](./css/studio.css), [index.html](./index.html), [match.html](./match.html), nâng đồng bộ `?v=20261219k`.
@@ -714,3 +714,11 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 **2026-12-21 10:38 UTC+7 · Codex · Đã xong · Giao diện và màu nền trong menu bên**
 
 - Thêm bộ chọn giao diện, màu nền tùy chỉnh và nút Mặc định dùng chung trong hai trang. Đã thử Brave ở 320×568, đổi màu trên Pha tự do, chuyển sang Match, bật tối, đổi theme, khôi phục nền và tải lại. Node đạt 14/14.
+
+**2026-12-21 11:59 UTC+7 · Codex · Đã xong · Thêm năm giao diện**
+
+- Hai trang có thêm Gallery (theo bảng màu cobalt và phông tiêu đề của bản thử gallery), Sakura, Forest, Lagoon và Amber. Trên Brave đã kiểm tra cả 5 bảng màu ở sáng/tối trên cả hai trang, giữ theme khi chuyển trang và giữ nền tùy chỉnh khi đổi theme rồi tải lại. Node đạt 14/14.
+
+**2026-12-21 12:00 UTC+7 · Codex · Đã xong · Chữ thanh điều hướng máy tính**
+
+- Thanh tiêu đề desktop cho nhóm nút xuống dòng khi thiếu chỗ, hiển thị chữ Bảng xếp hạng và Bảng màu. Brave đã kiểm tra hai mép nhãn tiếng Việt trên Match, màn chọn màu và bàn pha ở 900×600, 1366×768 và 1920×1080. Node đạt 14/14.

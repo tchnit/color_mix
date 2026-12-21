@@ -95,7 +95,7 @@
 }
 
 /* Accent palettes share the existing light/dark switch. */
-:root[data-theme="indigo"], :root[data-theme="terracotta"] {
+:root[data-theme]:not([data-theme="atelier"]) {
   --accent: light-dark(var(--theme-ink), var(--theme-light));
   --accent-hover: color-mix(in srgb, var(--accent), var(--ink) 18%);
   --accent-top: var(--accent);
@@ -114,6 +114,40 @@
   --theme-night: #221915;
   --theme-ink: #984728;
   --theme-light: #ffa985;
+}
+:root[data-theme="gallery"] {
+  --theme-paper: #eef1f6;
+  --theme-night: #080b12;
+  --theme-ink: #2146e8;
+  --theme-light: #6c8bff;
+  --font-display: "Yrsa", "Noto Serif", Georgia, serif;
+  --panel: light-dark(#ffffff, #121724);
+  --surface-soft: light-dark(#f4f6fb, #181f30);
+  --mat-dot: transparent;
+}
+:root[data-theme="sakura"] {
+  --theme-paper: #f9e8ee;
+  --theme-night: #27151f;
+  --theme-ink: #9b3762;
+  --theme-light: #ffa6c7;
+}
+:root[data-theme="forest"] {
+  --theme-paper: #e7eedc;
+  --theme-night: #111e13;
+  --theme-ink: #37653b;
+  --theme-light: #a1cf88;
+}
+:root[data-theme="lagoon"] {
+  --theme-paper: #dff0f5;
+  --theme-night: #0b1f2c;
+  --theme-ink: #136388;
+  --theme-light: #7bd4ed;
+}
+:root[data-theme="amber"] {
+  --theme-paper: #f6edd6;
+  --theme-night: #251d10;
+  --theme-ink: #805614;
+  --theme-light: #edc275;
 }
 :root:not(.dark) { color-scheme: light; }
 
@@ -872,13 +906,14 @@ html, body {
     padding: 20px;
   }
 
-  /* Match desktop: icon-only header utility buttons so 15-language labels never collide inside 356px rail */
-  .at-match .atHeadActions .pill > span:not(.cfVal) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .atHeader {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .atHeadActions {
+    flex-wrap: wrap;
+    max-width: 100%;
+    margin-inline-start: auto;
   }
 
   /* Match desktop: generous 3x3 pigment grid INSIDE the left rail! */
