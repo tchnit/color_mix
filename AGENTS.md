@@ -12,9 +12,9 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 - Nhấp đúp [Push-GitHub.desktop](./Push-GitHub.desktop) từ trình quản lý tệp Linux để commit các thay đổi và push nhánh hiện tại lên origin. Launcher dùng đường dẫn /home/merlin/Project/color_mix. Hai bản thử atelier/ và gallery/ được bỏ qua trong Git.
 
-- **Bản chính hiện tại (thư mục gốc [index.html](./index.html), [match.html](./match.html), [css/studio.css](./css/studio.css)) sử dụng giao diện & bố cục Atelier** (Botanical Drafting Table / Colorimetry Lab 2 cột, nền dot-grid Sage/Viridian, tối Night Printmaker, menu cài đặt `#cfMenu` là ngăn kéo dài sát cạnh phải trượt ra + kính mờ `backdrop-filter: blur(28px)`, bộ chọn mùa ma trận 4 cột, kho màu toàn màn hình, Chế độ chơi lưới 3 cột, BXH dải tiêu đề Viridian). Mọi chỉnh sửa tiếp theo áp dụng trực tiếp lên bản chính ở thư mục gốc (`?v=20261219k`). Âm thanh pha màu dùng bộ tổng hợp Web Audio 2 tầng chân thực (`buildStirBed`, `makePinkNoiseBuf`, `peelBufs`) trong [js/engine.js](./js/engine.js).
+- **Bản chính hiện tại (thư mục gốc [index.html](./index.html), [match.html](./match.html), [css/studio.css](./css/studio.css)) sử dụng giao diện & bố cục Atelier** (Botanical Drafting Table / Colorimetry Lab 2 cột, nền dot-grid Sage/Viridian, tối Night Printmaker, menu cài đặt `#cfMenu` là ngăn kéo dài sát cạnh phải trượt ra + kính mờ `backdrop-filter: blur(28px)`, bộ chọn mùa ma trận 4 cột, kho màu toàn màn hình, menu Chế độ chơi mở giữa màn hình theo lưới, BXH dải tiêu đề Viridian). Mọi chỉnh sửa tiếp theo áp dụng trực tiếp lên bản chính ở thư mục gốc (`?v=20261221c`). Âm thanh pha màu dùng bộ tổng hợp Web Audio 2 tầng chân thực (`buildStirBed`, `makePinkNoiseBuf`, `peelBufs`) trong [js/engine.js](./js/engine.js).
 
-- Menu ba gạch trên Pha tự do và Match có **Chế độ tối**, lưu chung bằng khóa `cm_dark_mode`. Hai trang mặc định dùng giao diện sáng.
+- Menu ba gạch trên Pha tự do và Match có **Chế độ tối**, lưu chung bằng khóa `cm_dark_mode`. Hai trang mặc định dùng giao diện sáng. Menu bên cho chọn Atelier, Indigo hoặc Terracotta và màu nền bàn pha, lưu chung qua `cm_theme` và `cm_background`.
 
 - BXH đang dùng Apps Script phiên bản 5. Tab `Players` lưu tổng điểm và số vòng theo người chơi. `MatchScores` lưu lịch sử và mã lượt để nhận biết yêu cầu gửi lại. Chạy `setupRanking()` để đối soát từng người.
 
@@ -661,7 +661,7 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
   - Brave headless (CDP): **0 lỗi console**; đã chụp và kiểm tra trực tiếp trên desktop `1200×760` và mobile `390×844` — hiệu ứng kính mờ xuyên qua giọt màu và lớp nền mờ phía sau sắc nét, dễ đọc.
 - Bàn giao — Đã hoàn tất. Chưa `git commit`/`push`.
 
-**2026-12-19 16:30 UTC+7 · Antigravity · Đã xong · Chọn `atelier/` làm bản chính ở thư mục gốc (`?v=20261219k`)**
+**2026-12-19 16:30 UTC+7 · Antigravity · Đã xong · Chọn `atelier/` làm bản chính ở thư mục gốc (`?v=20261221c`)**
 
 - Phạm vi và thay đổi thực tế —
   - Sao chép trọn bộ bản `atelier/` mới nhất (bố cục 2 cột Drafting Lab, responsive điện thoại dọc/ngang/tablet/safe-area, toàn bộ menu/modal kiểu Gallery, ngăn kéo `#cfMenu` sát cạnh phải trượt kính mờ `blur(28px)`) lên bản chính ở thư mục gốc: [css/studio.css](./css/studio.css), [index.html](./index.html), [match.html](./match.html), nâng đồng bộ `?v=20261219k`.
@@ -696,3 +696,21 @@ Cả hai agent dùng file này làm báo cáo chung. Đọc **Trạng thái hi�
 
 - Tạo launcher Linux trong thư mục gốc và thêm các bản thử cùng file tạm vào .gitignore. Kiểm thử bằng remote Git cục bộ.
 - Đã xác thực launcher và thử qua GIO với remote cục bộ: tạo commit, bỏ qua prototype/file tạm và push cả commit đã có khi cây làm việc sạch. Chưa push repo thật.
+
+**2026-12-19 17:02 UTC+7 · Codex · Đã xong · Thẻ kết quả trên điện thoại nhỏ**
+
+- Điều chỉnh bố cục kết quả trong css/studio.css và phiên bản CSS trên hai trang. Ở khung ngang ngắn, thẻ kết quả chừa chỗ cho các nút dưới khay. Ở Match dọc hẹp, thu nhỏ dải so màu và cho cuộn nội dung kết quả.
+- Đã thử trên Brave giả lập cảm ứng với bản cục bộ. Ở 568×320 chạm được cả bốn cỡ dao và đổi trạng thái Bóng. Ở 320×568 đã sao chép cả hai mã HEX và đối chiếu clipboard. Cả hai trang đều bấm được Sửa lại. `node test.js` đạt 14/14.
+
+**2026-12-21 10:33 UTC+7 · Codex · Đã xong · Hiển thị điểm và đánh giá Match**
+
+- css/studio.css dành đủ chiều cao cho thẻ sau khi chấm trong bố cục một cột. Người chơi có thể cuộn tiếp xuống công thức và nút chơi.
+- Brave giả lập đã kiểm tra điểm, lời đánh giá và hai mã HEX ở 14 kích thước từ 320×568 đến 1366×768, gồm màn hình ngang thấp 520×360. Đã thử Sửa lại và chấm lần hai ở 320×568. Bộ kiểm thử Node đạt 14/14.
+
+**2026-12-21 10:36 UTC+7 · Codex · Đã xong · Căn giữa menu Chế độ chơi**
+
+- Menu dùng cùng hiệu ứng mở giữa màn hình với bộ chọn mùa và cuộn được khi thiếu chiều cao. Đã đo tâm menu và thử vào/thoát Cứu màu trên Brave ở 320×568, 568×320, 768×1024 và 1366×768. Kiểm thử Node đạt 14/14.
+
+**2026-12-21 10:38 UTC+7 · Codex · Đã xong · Giao diện và màu nền trong menu bên**
+
+- Thêm bộ chọn giao diện, màu nền tùy chỉnh và nút Mặc định dùng chung trong hai trang. Đã thử Brave ở 320×568, đổi màu trên Pha tự do, chuyển sang Match, bật tối, đổi theme, khôi phục nền và tải lại. Node đạt 14/14.

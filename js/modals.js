@@ -857,9 +857,49 @@
     const darkSwitch = document.getElementById("cfMiDarkVal");
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     const darkLabels = {vi:"Chế độ tối", en:"Dark mode", ja:"ダークモード", zh:"深色模式", zht:"深色模式", ko:"다크 모드", es:"Modo oscuro", pt:"Modo escuro", fr:"Mode sombre", de:"Dunkelmodus", it:"Modalità scura", ru:"Тёмная тема", id:"Mode gelap", th:"โหมดมืด", tr:"Koyu mod"};
+    const themeSelect = document.getElementById("cfTheme");
+    const backgroundInput = document.getElementById("cfBackground");
+    const backgroundReset = document.getElementById("cfBackgroundReset");
+    const appearanceLabels = {
+      vi: ["Giao diện", "Màu nền", "Mặc định"], en: ["Theme", "Background", "Reset"],
+      ja: ["テーマ", "背景色", "リセット"], zh: ["主题", "背景色", "重置"], zht: ["主題", "背景色", "重設"],
+      ko: ["테마", "배경색", "초기화"], es: ["Tema", "Fondo", "Restablecer"], pt: ["Tema", "Fundo", "Restaurar"],
+      fr: ["Thème", "Fond", "Rétablir"], de: ["Design", "Hintergrund", "Zurücksetzen"],
+      it: ["Tema", "Sfondo", "Ripristina"], ru: ["Тема", "Цвет фона", "Сброс"],
+      id: ["Tema", "Latar", "Reset"], th: ["ธีม", "สีพื้นหลัง", "รีเซ็ต"], tr: ["Tema", "Arka plan", "Sıfırla"]
+    };
+    let theme = store.get("cm_theme", "atelier");
+    let background = store.get("cm_background", "");
+    function paintAppearance() {
+      const root = document.documentElement;
+      themeSelect.value = theme;
+      if (!themeSelect.value) themeSelect.value = "atelier";
+      root.dataset.theme = themeSelect.value;
+      const custom = /^#[0-9a-f]{6}$/i.test(background);
+      root.style.setProperty("--custom-background", custom ? background : "");
+      backgroundInput.value = custom ? background : getComputedStyle(root).getPropertyValue("--paper").trim();
+      backgroundReset.disabled = !custom;
+      themeMeta.content = backgroundInput.value;
+      const labels = appearanceLabels[getLang2()] || appearanceLabels.en;
+      document.getElementById("cfThemeLabel").textContent = labels[0];
+      document.getElementById("cfBackgroundLabel").textContent = labels[1];
+      backgroundReset.textContent = labels[2];
+    }
+    themeSelect.addEventListener("change", () => {
+      theme = themeSelect.value;
+      store.set("cm_theme", theme);
+      paintAppearance();
+    });
+    function setBackground(value) {
+      background = value;
+      store.set("cm_background", value);
+      paintAppearance();
+    }
+    backgroundInput.addEventListener("input", () => setBackground(backgroundInput.value));
+    backgroundReset.addEventListener("click", () => setBackground(""));
     function applyDarkMode(on) {
       document.documentElement.classList.toggle("dark", on);
-      themeMeta.content = on ? "#191a20" : "#ffffff";
+      paintAppearance();
       miDark.setAttribute("aria-checked", String(on));
       darkLabel.textContent = darkLabels[getLang2()] || darkLabels.en;
       darkSwitch.classList.toggle("on", on);
@@ -872,6 +912,11 @@
       applyDarkMode(darkMode);
     });
     window.addEventListener("storage", e => {
+      if (e.key === "cm_theme" || e.key === "cm_background" || e.key === null) {
+        theme = store.get("cm_theme", "atelier");
+        background = store.get("cm_background", "");
+        paintAppearance();
+      }
       if (e.key === "cm_dark_mode" || e.key === null) {
         darkMode = store.get("cm_dark_mode", false) === true;
         applyDarkMode(darkMode);

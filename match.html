@@ -7,9 +7,9 @@
   <title>Color Mix Atelier — Match</title>
   <meta name="description" content="Mix paints with a palette knife to match the target specimen. 4-season modes, custom HEX challenges, Swatch Book." />
   <meta name="theme-color" content="#e1e6e2" />
-  <link rel="stylesheet" href="./css/base.css?v=20261219m" />
-  <link rel="stylesheet" href="./css/match.css?v=20261219m" />
-  <link rel="stylesheet" href="./css/studio.css?v=20261219m" />
+  <link rel="stylesheet" href="./css/base.css?v=20261221c" />
+  <link rel="stylesheet" href="./css/match.css?v=20261221c" />
+  <link rel="stylesheet" href="./css/studio.css?v=20261221c" />
 </head>
 <body class="cm-loading at-page at-match">
   <!-- Palette management bottom sheet -->
@@ -388,6 +388,19 @@
       <span id="cfMiDarkTxt"></span>
       <span class="cfVal cfSw" id="cfMiDarkVal"><i></i><b></b></span>
     </button>
+    <label class="cfMi" for="cfTheme">
+      <span id="cfThemeLabel">Theme</span>
+      <select id="cfTheme">
+        <option value="atelier">Atelier</option>
+        <option value="indigo">Indigo</option>
+        <option value="terracotta">Terracotta</option>
+      </select>
+    </label>
+    <div class="cfMi cfBackground">
+      <label for="cfBackground" id="cfBackgroundLabel">Background</label>
+      <input type="color" id="cfBackground">
+      <button type="button" id="cfBackgroundReset">Reset</button>
+    </div>
     <button type="button" class="cfMi" id="cfMiHand">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" id="cfMiHandIco">
         <path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10.5V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.6 0-4.2-1.3-5.6-3.4L3.6 14a1.5 1.5 0 0 1 2.5-1.6L8 15" />
@@ -430,14 +443,14 @@
     </div>
   </div>
 
-  <script src="./js/config.js?v=20261219m"></script>
-  <script src="./js/data-colors.js?v=20261219m"></script>
-  <script src="./js/data-i18n.js?v=20261219m"></script>
-  <script src="./js/core.js?v=20261219m"></script>
-  <script src="./js/engine.js?v=20261219m"></script>
-  <script src="./js/modals.js?v=20261219m"></script>
-  <script src="./js/match-data.js?v=20261219m"></script>
-  <script src="./js/match-logic.js?v=20261219m"></script>
-  <script src="./js/match.js?v=20261219m"></script>
+  <script src="./js/config.js?v=20261221c"></script>
+  <script src="./js/data-colors.js?v=20261221c"></script>
+  <script src="./js/data-i18n.js?v=20261221c"></script>
+  <script src="./js/core.js?v=20261221c"></script>
+  <script src="./js/engine.js?v=20261221c"></script>
+  <script src="./js/modals.js?v=20261221c"></script>
+  <script src="./js/match-data.js?v=20261221c"></script>
+  <script src="./js/match-logic.js?v=20261221c"></script>
+  <script src="./js/match.js?v=20261221c"></script>
 </body>
 </html>
