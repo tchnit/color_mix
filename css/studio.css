@@ -94,8 +94,11 @@
   --shadow-float: 0 0 0 1.5px rgba(228, 235, 232, 0.28), 5px 5px 0 rgba(0, 0, 0, 0.6);
 }
 
-/* Accent palettes share the existing light/dark switch. */
+/* Theme typography and geometry apply in both light and dark mode. */
 :root[data-theme]:not([data-theme="atelier"]) {
+  --font-label: var(--font-body);
+  --radius-pill: var(--radius-btn);
+  --radius-slab: var(--radius-card);
   --accent: light-dark(var(--theme-ink), var(--theme-light));
   --accent-hover: color-mix(in srgb, var(--accent), var(--ink) 18%);
   --accent-top: var(--accent);
@@ -104,18 +107,35 @@
   --rail: color-mix(in srgb, var(--panel), var(--paper) 52%);
 }
 :root[data-theme="indigo"] {
+  --font-body: "Noto Sans Mono", Consolas, monospace;
+  --font-display: var(--font-body);
+  --radius-btn: 2px;
+  --radius-card: 2px;
+  --mat-pattern: linear-gradient(var(--mat-dot) 1px, transparent 1px), linear-gradient(90deg, var(--mat-dot) 1px, transparent 1px);
   --theme-paper: #e2e5f5;
   --theme-night: #151627;
   --theme-ink: #464b93;
   --theme-light: #afb4ff;
 }
 :root[data-theme="terracotta"] {
+  --font-body: Georgia, "Liberation Serif", serif;
+  --font-display: "Noto Serif Display", Georgia, serif;
+  --radius-btn: 8px 3px;
+  --radius-card: 16px 5px;
+  --mat-pattern: repeating-linear-gradient(135deg, transparent 0 8px, var(--mat-dot) 8px 9px);
+  --mat-size: auto;
   --theme-paper: #f3e4da;
   --theme-night: #221915;
   --theme-ink: #984728;
   --theme-light: #ffa985;
 }
 :root[data-theme="gallery"] {
+  --font-body: Arial, "Liberation Sans", sans-serif;
+  --radius-btn: 6px;
+  --radius-card: 12px;
+  --shadow-hard: 0 3px 12px var(--line);
+  --shadow-slab: 0 16px 40px var(--line-strong);
+  --shadow-float: 0 10px 30px var(--line-strong);
   --theme-paper: #eef1f6;
   --theme-night: #080b12;
   --theme-ink: #2146e8;
@@ -126,24 +146,50 @@
   --mat-dot: transparent;
 }
 :root[data-theme="sakura"] {
+  --font-body: "Yrsa", "Palatino Linotype", Georgia, serif;
+  --font-display: var(--font-body);
+  --radius-btn: 18px;
+  --radius-card: 22px;
+  --shadow-hard: 0 3px 8px var(--line);
+  --mat-pattern: radial-gradient(ellipse at center, var(--mat-dot) 1px, transparent 2px);
+  --mat-size: 16px 24px;
   --theme-paper: #f9e8ee;
   --theme-night: #27151f;
   --theme-ink: #9b3762;
   --theme-light: #ffa6c7;
 }
 :root[data-theme="forest"] {
+  --font-body: "Trebuchet MS", "DejaVu Sans", sans-serif;
+  --font-display: "DejaVu Serif", Cambria, serif;
+  --radius-btn: 3px 12px;
+  --radius-card: 4px 20px;
+  --mat-pattern: repeating-linear-gradient(0deg, transparent 0 23px, var(--mat-dot) 23px 24px);
+  --mat-size: auto;
   --theme-paper: #e7eedc;
   --theme-night: #111e13;
   --theme-ink: #37653b;
   --theme-light: #a1cf88;
 }
 :root[data-theme="lagoon"] {
+  --font-body: Verdana, "DejaVu Sans", sans-serif;
+  --font-display: "Noto Sans Display", Verdana, sans-serif;
+  --radius-btn: 24px;
+  --radius-card: 14px;
+  --shadow-hard: 0 2px 5px var(--line-strong);
+  --mat-pattern: radial-gradient(ellipse at 50% 0%, transparent 65%, var(--mat-dot) 68%, transparent 73%);
+  --mat-size: 40px 12px;
   --theme-paper: #dff0f5;
   --theme-night: #0b1f2c;
   --theme-ink: #136388;
   --theme-light: #7bd4ed;
 }
 :root[data-theme="amber"] {
+  --font-body: "Noto Serif", Cambria, serif;
+  --font-display: "Courier New", "Liberation Mono", monospace;
+  --radius-btn: 0px;
+  --radius-card: 0px;
+  --shadow-hard: 3px 3px 0 var(--line-strong);
+  --mat-pattern: none;
   --theme-paper: #f6edd6;
   --theme-night: #251d10;
   --theme-ink: #805614;
@@ -204,6 +250,7 @@ html, body {
 /* Brand mark + segmented mode header */
 .atHeader {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -283,8 +330,8 @@ html, body {
   justify-content: center;
   padding: 12px;
   background-color: var(--custom-background, var(--paper));
-  background-image: radial-gradient(circle, var(--mat-dot) 1.15px, transparent 1.15px);
-  background-size: 20px 20px;
+  background-image: var(--mat-pattern, radial-gradient(circle, var(--mat-dot) 1.15px, transparent 1.15px));
+  background-size: var(--mat-size, 20px 20px);
   overflow: hidden;
 }
 
@@ -906,10 +953,7 @@ html, body {
     padding: 20px;
   }
 
-  .atHeader {
-    flex-wrap: wrap;
-    height: auto;
-  }
+  .atHeader { height: auto; }
   .atHeadActions {
     flex-wrap: wrap;
     max-width: 100%;
