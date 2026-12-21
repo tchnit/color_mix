@@ -1345,8 +1345,31 @@ html, body {
   }
 }
 
-/* Leave the tools accessible below the result on short, split-screen workbenches. */
-@media (orientation: landscape) and (max-width: 680px) and (max-height: 400px) {
+@media (max-width: 899px), (max-height: 540px) {
+  #jars .jar .nm, #selJars .jar .nm {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+  .at-match #controls { flex-wrap: wrap; }
+  .at-match #controls :is(#halfBtn, #doneBtn) {
+    min-width: 0;
+    white-space: normal;
+  }
+  .at-match .atStage:has(#mRes.show) {
+    --tool-space: 54px;
+    padding-bottom: var(--tool-space);
+  }
+  .at-match .atStage:has(#mRes.show) #dishWrap { position: absolute; inset: 0; }
+  .at-match .atStage:has(#mRes.show) #dishBox {
+    position: static;
+    will-change: auto;
+    transform: none !important;
+  }
+  .at-match .atStage:has(#mRes.show) :is(#glossBtn, #knifeSizeBar) {
+    top: auto;
+    bottom: 10px;
+  }
   .at-mix #nameCard {
     display: grid;
     grid-template-columns: 40px minmax(0, 1fr) 38px;
@@ -1361,14 +1384,23 @@ html, body {
   .at-mix #ncFav { position: static; }
 }
 
-/* On stacked workbenches the result determines the stage height after grading. */
-@media (max-width: 899px) and (min-height: 541px), (max-width: 559px) {
-  .at-match #app.locked:has(#mRes.show) {
+@media (min-width: 560px) and (max-height: 540px) {
+  .at-match #mRes.show {
+    max-height: calc(100% - var(--tool-space) - 8px);
     overflow-y: auto;
     touch-action: pan-y;
   }
+}
+
+/* On stacked workbenches the result determines the stage height after grading. */
+@media (max-width: 899px) and (min-height: 541px), (max-width: 559px) {
+  .at-match #app.atWorkbench {
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+  /* The canvas renderer uses a minimum height of 160px. */
+  .at-match .atStage { min-height: calc(160px + 16px); }
   .at-match .atStage:has(#mRes.show) { flex: 1 0 auto; }
-  .at-match .atStage:has(#mRes.show) #dishWrap { position: absolute; inset: 0; }
   .at-match #mRes.show {
     position: relative;
     inset: auto !important;
