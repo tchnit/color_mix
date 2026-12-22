@@ -107,7 +107,7 @@
   --rail: color-mix(in srgb, var(--panel), var(--paper) 52%);
 }
 :root[data-theme="indigo"] {
-  --font-body: "Noto Sans Mono", Consolas, monospace;
+  --font-body: "JetBrains Mono Variable", "Noto Sans Mono", Consolas, monospace;
   --font-display: var(--font-body);
   --radius-btn: 2px;
   --radius-card: 2px;
@@ -118,8 +118,8 @@
   --theme-light: #afb4ff;
 }
 :root[data-theme="terracotta"] {
-  --font-body: Georgia, "Liberation Serif", serif;
-  --font-display: "Noto Serif Display", Georgia, serif;
+  --font-body: "Lora Variable", Georgia, "Liberation Serif", serif;
+  --font-display: var(--font-body);
   --radius-btn: 8px 3px;
   --radius-card: 16px 5px;
   --mat-pattern: repeating-linear-gradient(135deg, transparent 0 8px, var(--mat-dot) 8px 9px);
@@ -130,7 +130,7 @@
   --theme-light: #ffa985;
 }
 :root[data-theme="gallery"] {
-  --font-body: Arial, "Liberation Sans", sans-serif;
+  --font-body: "Playfair Display Variable", Arial, "Liberation Sans", sans-serif;
   --radius-btn: 6px;
   --radius-card: 12px;
   --shadow-hard: 0 3px 12px var(--line);
@@ -140,13 +140,13 @@
   --theme-night: #080b12;
   --theme-ink: #2146e8;
   --theme-light: #6c8bff;
-  --font-display: "Yrsa", "Noto Serif", Georgia, serif;
+  --font-display: var(--font-body);
   --panel: light-dark(#ffffff, #121724);
   --surface-soft: light-dark(#f4f6fb, #181f30);
   --mat-dot: transparent;
 }
 :root[data-theme="sakura"] {
-  --font-body: "Yrsa", "Palatino Linotype", Georgia, serif;
+  --font-body: "Nunito Variable", "Yrsa", "Palatino Linotype", Georgia, serif;
   --font-display: var(--font-body);
   --radius-btn: 18px;
   --radius-card: 22px;
@@ -159,8 +159,8 @@
   --theme-light: #ffa6c7;
 }
 :root[data-theme="forest"] {
-  --font-body: "Trebuchet MS", "DejaVu Sans", sans-serif;
-  --font-display: "DejaVu Serif", Cambria, serif;
+  --font-body: "Source Serif 4 Variable", "Trebuchet MS", "DejaVu Sans", sans-serif;
+  --font-display: var(--font-body);
   --radius-btn: 3px 12px;
   --radius-card: 4px 20px;
   --mat-pattern: repeating-linear-gradient(0deg, transparent 0 23px, var(--mat-dot) 23px 24px);
@@ -171,8 +171,8 @@
   --theme-light: #a1cf88;
 }
 :root[data-theme="lagoon"] {
-  --font-body: Verdana, "DejaVu Sans", sans-serif;
-  --font-display: "Noto Sans Display", Verdana, sans-serif;
+  --font-body: "Manrope Variable", Verdana, "DejaVu Sans", sans-serif;
+  --font-display: var(--font-body);
   --radius-btn: 24px;
   --radius-card: 14px;
   --shadow-hard: 0 2px 5px var(--line-strong);
@@ -184,7 +184,7 @@
   --theme-light: #7bd4ed;
 }
 :root[data-theme="amber"] {
-  --font-body: "Noto Serif", Cambria, serif;
+  --font-body: "Bitter Variable", "Noto Serif", Cambria, serif;
   --font-display: "Courier New", "Liberation Mono", monospace;
   --radius-btn: 0px;
   --radius-card: 0px;
@@ -1178,7 +1178,7 @@ html, body {
   .at-match #referenceRecipe:not([hidden]) { grid-template-columns: 1fr; }
 
   /* Free-Mix landscape split */
-  .atPickerStage { padding: 10px; }
+  .atPickerStage { padding: 10px; overflow-y: auto; align-items: safe center; touch-action: pan-y; }
   .atPickerStage #selJars { max-width: 380px; gap: 8px 12px; }
   .atPickerStage #selJars .jar { width: min(82px, 21vh); padding: 4px; gap: 3px; }
   .atPickerStage #selJars .jar .nm { font-size: 10px; }
@@ -1346,10 +1346,44 @@ html, body {
 }
 
 @media (max-width: 899px), (max-height: 540px) {
-  #jars .jar .nm, #selJars .jar .nm {
+  :is(#selJars, #selCustom, #jars) .jar {
+    justify-content: flex-start;
+    min-inline-size: 0;
+  }
+  :is(#selJars, #selCustom, #jars) .jar .nm {
+    order: 1;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: center;
+    line-height: 1.3;
+    overflow: visible;
+  }
+  :is(#selJars, #selCustom, #jars) .jar .cnt {
+    top: 2px;
+    bottom: auto;
+    right: 0;
+  }
+  #selChosen i, #mTarget .tMain, #mRes .duoInfo > div, #ncInfo, .phResInfo {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  #mRes .duoInfo > div, .phName, .bk .bkr i {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :root[data-theme]:not([data-theme="atelier"]) :is(#selJars, #selCustom, #jars) .jar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+  }
+  :root[data-theme]:not([data-theme="atelier"]) :is(#selJars, #selCustom, #jars) .jar:is(.sel, .hint) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
   .at-match #controls { flex-wrap: wrap; }
   .at-match #controls :is(#halfBtn, #doneBtn) {
